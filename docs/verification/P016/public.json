@@ -1,0 +1,20 @@
+{
+  "release": "https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.7",
+  "draft": false,
+  "prerelease": false,
+  "tag_object": "5e2b98e94bd22fe1a8980d562003cee28ce07658",
+  "main": "014fd31cc9a20e71336e7132efeb9066a78f4745",
+  "peeled_tag": "014fd31cc9a20e71336e7132efeb9066a78f4745",
+  "anonymous_install": {
+    "commit": "014fd31cc9a20e71336e7132efeb9066a78f4745",
+    "version": "0.2.7",
+    "agent": "claude",
+    "files": 59,
+    "payload_sha256": "1403dfd334d92f0cfe0dcf30227430dabe61fd109b65b943170cfe24cb483075",
+    "preview": "no writes",
+    "apply": "all tracked payload bytes matched",
+    "keep": "identical",
+    "customized": "refused and preserved",
+    "standalone_cli": "pass"
+  }
+}
