@@ -10,3 +10,12 @@
 기존 사용자 지정 설치에서는 원래 installer 옵션으로 업그레이드를 먼저 검토하고, 기존 두 역할 checkout이 모두 있을 때 `--connect-existing --personal-name NAME`으로 경로와 브랜치를 확인한다. 동일 인자로 적용하면 기존 작업과 hook 설정을 보존한다. 연결 전에는 기존 실제 위임의 현재 범위를 확인한다.
 
 역할 경로는 Git common-dir의 개인 설정에 저장된다. 실제 사용자 위임이 있으면 해당 clone에서만 `git config --local harness.personalPlanToDevReference '사용자 지시 참조'` 또는 `harness.personalDevToPlanReference`를 설정하고 해당 방향 전달에 같은 참조를 사용한다. 개인 브랜치 push 위임은 별도로 `harness.personalPushReference`에 기록한다. 다른 사용자의 기록을 복사하지 않는다. 세션 연결은 기존 configure_sessions 절차로 실제 역할과 상대를 확인한다. 팀의 브랜치 보호와 서버 검사는 계속 적용된다.
+
+## 터미널 시작 안내
+
+설정 적용 직후와 개인 설정 재실행 시 각 역할의 실제 경로와 터미널 명령을 확인한다.
+`--host claude` 또는 `--host codex`로 사용 도구를 지정할 수 있다. 일반 셸은 두 명령을 보여준다.
+관찰할 수 없는 역할은 해당 경로의 기존 터미널을 먼저 확인하고 없을 때만 연다. 중지나 writer 충돌이 표시되면 기존 상태를 확인한다.
+
+호스트가 공식 도구로 관찰한 결과를 제공하는 경우 `--host-observation FILE`로 읽을 수 있다.
+기존 host/source/observed_at/sessions 형식에 정확한 절대 경로의 `worktrees` 객체(plan, dev)를 포함한다. 그 두 경로에서 해당 호스트의 전체 세션을 확인한 경우에만 `complete`를 true로 기록한다. 목록을 볼 수 없거나 일부만 보이면 생략한다. 시작 안내는 읽기 전용이며 세션을 자동으로 열지 않는다.

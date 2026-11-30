@@ -15,7 +15,10 @@ import session_registry as registry
 
 def host_rows(path, host, now=None):
     """A host agent may export official tool observations; this is not authentication."""
-    item=registry.read_json(Path(path),registry.LIMIT)
+    return validate_host_observation(registry.read_json(Path(path),registry.LIMIT),host,now)
+
+
+def validate_host_observation(item, host, now=None):
     if not isinstance(item,dict) or item.get('host')!=host or item.get('source')!={'codex':'codex_app_tools','claude':'claude_native_tools'}[host]:
         raise ValueError('Wrong host observation source')
     if not isinstance(item.get('observed_at'),str):raise ValueError('Host observation timestamp required')

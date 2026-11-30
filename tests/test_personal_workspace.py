@@ -166,6 +166,46 @@ class PersonalWorkspaceTests(unittest.TestCase):
         self.setup_pair(*args,'--plan-branch','mina/design','--dev-branch','mina/build','--apply')
         self.assertIn('mina/design',self.setup_pair())
 
+    def test_installed_terminal_guidance(self):
+        import datetime
+        import shlex
+        self.seed()
+        workspace = self.root / "space ' and $shell"
+        workspace.mkdir()
+        output = self.setup_pair('--personal-name','mina','--workspace',str(workspace),'--apply',
+                                 env={'CLAUDECODE':'','CODEX_THREAD_ID':''})
+        paths = {role:str(workspace/'personal/mina'/role) for role in ('plan','dev')}
+        self.assertIn('cd '+shlex.quote(paths['dev'])+' && codex',output)
+        self.assertIn('cd '+shlex.quote(paths['dev'])+' && claude',output)
+        self.assertIn('세션 확인 불가',output)
+        export=self.root/'inventory.json'
+        def inspect(roles, host='codex', stale=False, wrong_pair=False):
+            observed=datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(seconds=100 if stale else 0)
+            rows=[dict(sessionId='fixture-'+str(index),cwd=paths[role],status='idle') for index,role in enumerate(roles)]
+            scope=paths if not wrong_pair else dict(paths,plan=str(self.a))
+            export.write_text(json.dumps(dict(host=host,source={'codex':'codex_app_tools','claude':'claude_native_tools'}[host],
+                observed_at=observed.isoformat(),sessions=rows,complete=True,worktrees=scope)))
+            return self.setup_pair('--host',host,'--host-observation',str(export))
+        for host in ('claude','codex'):
+            for opened in [[],['plan'],['dev'],['dev','plan']]:
+                output=inspect(opened,host)
+                for role in paths:
+                    command='cd '+shlex.quote(paths[role])+' && '+host
+                    self.assertEqual(command in output, role not in opened)
+                self.assertEqual(output.count('세션이 없습니다'),2-len(opened))
+        self.assertIn('세션 확인 불가',inspect([],stale=True))
+        self.assertIn('세션 확인 불가',inspect([],wrong_pair=True))
+        output=inspect(['dev','dev'])
+        self.assertIn('writer 충돌',output)
+        self.assertNotIn('cd '+shlex.quote(paths['dev']),output)
+        dev=Path(paths['dev'])
+        self.run_at(dev,sys.executable,'-B','scripts/workflow_control.py','pause','--scope','role','--request','Existing stop')
+        before=self.run_at(dev,'git','status','--porcelain')
+        output=inspect([])
+        self.assertIn('dev · 사용자 중지',output)
+        self.assertNotIn('cd '+shlex.quote(paths['dev']),output)
+        self.assertEqual(before,self.run_at(dev,'git','status','--porcelain'))
+
     def test_legacy_upgrade(self):
         old=self.root/'old';old.mkdir()
         raw=subprocess.check_output(['git','archive','cb5b529d082c204325b0222f02c5b24a1cf5f275'],cwd=BASE)

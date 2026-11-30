@@ -21,6 +21,8 @@ python3 -B scripts/personal_workspace.py --repo "$PWD"
 python3 -B scripts/personal_workspace.py --repo "$PWD" --personal-name mina --apply
 ```
 
+적용 직후에는 실제 경로에서 Claude 또는 Codex를 시작할 명령을 표시합니다. 확인 불가로 표시되면 해당 경로의 기존 터미널부터 확인하세요.
+
 기본 위치는 checkout 옆의 `personal/mina/plan`과 `personal/mina/dev`입니다. [사용자 지정 브랜치와 기존 설치 연결 안내](assets/docs/process/personal-workspace.md)
 
 ```mermaid

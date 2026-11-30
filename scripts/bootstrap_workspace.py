@@ -21,7 +21,9 @@ def main():
     if "--repo" in sys.argv[1:]:
         import personal_workspace
         return personal_workspace.main()
+    import terminal_start
     p = argparse.ArgumentParser(description=__doc__)
+    terminal_start.add_options(p)
     p.add_argument('--parent', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--plan-branch', default='plan')
@@ -60,6 +62,7 @@ def main():
         print('CREATE',root/(a.name+'_'+role))
     print('Create initial infrastructure commit, exact dev adoption, then activate local Git hooks. No remotes/push.')
     if not a.apply:
+        print('적용 후 실제 역할 경로의 터미널 시작 안내가 표시됩니다.')
         print('Preview only; repeat with --apply.')
         return
     root.mkdir()
@@ -92,7 +95,8 @@ def main():
     run(sys.executable,'scripts/contract_guard.py','install',cwd=dev)
     run(sys.executable,'scripts/contract_guard.py','check',cwd=dev)
     print('Created',root,'adopted plan',sha)
-    print('Open the container in either agent; initialize plan/dev roles explicitly. Queue is empty.')
+    terminal_start.guidance({'plan': plan, 'dev': dev}, {'plan': a.plan_branch, 'dev': a.dev_branch},
+                            a.host, a.host_observation)
 
 
 if __name__ == '__main__':

@@ -77,7 +77,9 @@ def worktrees(root):
 
 
 def main(argv=None):
+    import terminal_start
     p = argparse.ArgumentParser(description=__doc__)
+    terminal_start.add_options(p)
     p.add_argument('--repo', required=True)
     p.add_argument('--workspace')
     p.add_argument('--personal-name')
@@ -103,6 +105,7 @@ def main(argv=None):
             if not any(t.get('worktree')==path and t.get('branch')=='refs/heads/'+saved['branches'][role] for t in trees):
                 raise ValueError('Existing mapping changed; review manually')
             print('KEEP',role,path,saved['branches'][role])
+        terminal_start.guidance(saved['paths'], saved['branches'], a.host, a.host_observation)
         return
     name = a.personal_name
     if name is None and sys.stdin.isatty():
@@ -159,6 +162,7 @@ def main(argv=None):
         print(role,paths[role],branches[role],'upstream:',upstream,'hooks:', 'preserve' if a.connect_existing else 'worktree .githooks')
     data=dict(schema_version=1,name=name,workspace=str(workspace),base=base,branches=branches,paths=paths,legacy=a.connect_existing)
     if not a.apply:
+        print('적용 후 실제 역할 경로의 터미널 시작 안내가 표시됩니다.')
         print('Preview only. Repeat with --personal-name ' + name + ' and --apply.')
         return
     with record_path.with_suffix('.lock').open('x') as lock:
@@ -170,6 +174,7 @@ def main(argv=None):
                 write_record(record_path,data)
         finally:
             Path(lock.name).unlink()
+    terminal_start.guidance(paths, branches, a.host, a.host_observation)
 
 
 def write_record(path,data):

@@ -11,6 +11,7 @@
     ".harness/policy.json",
     "scripts/contract_guard.py",
     "scripts/personal_workspace.py",
+    "scripts/terminal_start.py",
     ".githooks",
     "docs/planning/plans",
     "scripts/work_queue.py",
