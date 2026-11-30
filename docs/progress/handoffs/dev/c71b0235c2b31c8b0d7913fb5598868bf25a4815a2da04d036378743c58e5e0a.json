@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "ebec9bc182449875b1822ffc89b5c7629e8dedde",
+  "document": "docs/feedback/dev/reviews/P012-personal-workspace.md",
+  "summary": "P012-personal-workspace 0.2.7, C1–C5 verified in independent clones, 116 tests",
+  "next_action": "Review the committed evidence and manifest; P013 follows separately.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-11-30T08:38:02.748728+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
