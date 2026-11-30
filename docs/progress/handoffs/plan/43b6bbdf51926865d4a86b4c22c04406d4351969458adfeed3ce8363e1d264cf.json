@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "cc47e40bcd7a2f93cd610a9816937348a85aa747",
+  "document": "docs/planning/plans/P014.md",
+  "summary": "P014 우선 0.2.6 정식 릴리스",
+  "next_action": "P013 이관보다 우선해 0.2.6 후보 검증·발행·공개 설치 확인",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-11-30T08:38:47.092068+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
