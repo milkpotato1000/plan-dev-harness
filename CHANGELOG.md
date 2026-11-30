@@ -1,23 +1,8 @@
-# 0.2.6 (unreleased)
-
-Add an optional Claude Agent SDK relay for committed handoffs. Live receipt verification is pending.
-
-# 0.2.5 (unreleased)
-
-- Add explicit project-local role mapping, bounded private lifecycle registry, atomic updates, conflict/old-end protection and conservative host-verified reconnect.
-- Add preserving hook configuration preview/apply/KEEP and read-only discovery/exact handoff adapter; Codex queue acceptance remains separate from delivery.
-- Preserve current P, user stops, existing work/global installs and released v0.2.3. Actual two-session host verification is a separate gate; unsupported transport stays pending.
-
 # Changelog
 
-## 0.2.4 — Unreleased
+## 0.2.6 — 2026-11-30
 
-- Independent plan/dev sessions are the default; sequential mode needs an explicit human choice.
-- Plan execution approval is distinct from internal exact-SHA application by dev; no repeated adoption input.
-- Native Claude ListAgents/SendMessage procedure and read-only worker doctor distinguish missing, ambiguous, busy, held and unknown states.
-- Codex delivery, existing controls/adopt/event formats and plan review gateway remain compatible.
-- Live Claude evidence and limitations are recorded in docs/verification/P009; no new public release is implied.
-
+This release includes independent plan/dev workers, project-local lifecycle registration and an optional Claude Agent SDK relay for committed handoffs. On macOS, Claude Code 2.1.332 with SDK 0.2.189 delivered work through an existing plan session to an existing dev session. The company installation guide pins v0.2.6. See [verification and limits](docs/releases/v0.2.6.md).
 
 ## 0.2.3 — 2026-11-24
 

@@ -5,8 +5,8 @@ Git worktree로 plan/dev를 분리하고, 준비된 P카드와 정확한 계획 
 새 요구 접수부터 검증 증거·완료 처리까지 파일로 남겨 도구를 바꿔도 같은 작업을 이어갈 수 있습니다.
 
 Python 표준 라이브러리 + Git만 사용합니다. 계정 토큰, API 키, MCP 서버, 유료 모델 호출이 설치에 필요하지 않습니다.
-현재 소스: **0.2.6 개발 버전 / MIT**. 정식 배포: **0.2.3**, 배포일 **2026-11-24 (Asia/Seoul)**.
-[정식 릴리스 v0.2.3](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.3)과
+정식 배포는 **0.2.6 / MIT**, 배포일은 **2026-11-30 (Asia/Seoul)**.
+[정식 릴리스 v0.2.6](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.6)과
 [회사 Claude Code 설치 안내](docs/claude-code-install.md)를 제공합니다. Python **3.9 이상**, Git **2.31 이상**, POSIX shell 환경을 대상으로 합니다.
 macOS에서 실제 검증했습니다. Linux/WSL 사용 절차는 같지만 이 릴리스에서 직접 검증하지 않았고,
 네이티브 Windows 지원은 확인하지 않았습니다. 모델이 모든 규칙을 준수한다고 보장하는 도구는 아닙니다.
@@ -70,26 +70,26 @@ dev에 푸시한 상태, GitHub 기본 브랜치에 보이는 상태를 각각 �
 확장 보존, 정확한 채택을 수행하고, Git 밖의 outer AGENTS.md도 검토해 반영하세요.
 개인 스킬은 실제 로드 경로를 확인해 백업 후 검증한 새 사본으로 전환합니다.
 같은 세션이 이미 읽은 지침까지 자동 교체됐다고 가정하지 말고 새 세션에서 재확인하세요.
-위 0.2.1·0.2.2 변경은 이번 v0.2.3에 함께 배포됩니다. 중간 버전별 GitHub Release를 발행했다는 뜻은 아닙니다.
+위 0.2.1·0.2.2 변경은 v0.2.3에 함께 배포됐습니다. 중간 버전별 GitHub Release를 발행했다는 뜻은 아닙니다.
 
-## 회사 Claude Code에 v0.2.3 설치
+## 회사 Claude Code에 v0.2.6 설치
 
 이 배포는 **SKILL.md + Python CLI**입니다. marketplace의 `/plugin install`로 설치하지 않습니다.
 공개 소스를 고정 태그로 내려받아 개인 스킬 위치에 설치합니다. 아래 clone 목적지는 없어야 합니다.
 
 ```sh
 mkdir -p "$HOME/tools"
-git clone --branch v0.2.3 --single-branch \
+git clone --branch v0.2.6 --single-branch \
   https://github.com/milkpotato1000/plan-dev-harness.git \
-  "$HOME/tools/plan-dev-harness-v0.2.3"
-cd "$HOME/tools/plan-dev-harness-v0.2.3"
+  "$HOME/tools/plan-dev-harness-v0.2.6"
+cd "$HOME/tools/plan-dev-harness-v0.2.6"
 python3 scripts/install_skill.py --agent claude
 # 미리보기의 목적지를 확인한 뒤 적용
 python3 scripts/install_skill.py --agent claude --apply
 cat "$HOME/.claude/skills/plan-dev-harness/VERSION"
 ```
 
-`0.2.3`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
+`0.2.6`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
 기존 설치와 같으면 `KEEP`, 다르면 기존 파일을 보존하고 거절합니다. `install_skill.py`에는
 `--upgrade`가 없습니다. [프로젝트 범위 설치·충돌 처리·확인 방법](docs/claude-code-install.md)을 따르세요.
 공개 소스 다운로드와 이 설치에는 별도 GitHub 토큰이나 MCP 연결이 필요하지 않습니다.
@@ -98,8 +98,8 @@ Claude Code 계정·회사 네트워크 및 조직의 스킬 허용 정책은 �
 ## 빠른 시작: 새 프로젝트
 
 ```sh
-git clone --branch v0.2.3 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.3
-cd plan-dev-harness-v0.2.3
+git clone --branch v0.2.6 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.6
+cd plan-dev-harness-v0.2.6
 mkdir -p "$HOME/projects"
 python3 scripts/bootstrap_workspace.py --parent "$HOME/projects" --name demo
 # 출력 경로를 확인한 뒤 적용 (parent는 먼저 존재해야 합니다)
@@ -266,10 +266,9 @@ install_skill.py에는 --upgrade가 없습니다. Codex 기본 ~/.agents/skills�
 확인된 기존 dev에 직접 전달하고, dev는 기존 작업·실패를 보존해 통합·정확 채택·커밋·guard/큐
 확인 후 승인 범위를 시작합니다. 설치 자체는 위임이 아니며 초기화는 읽기 전용 대기를 유지합니다.
 
-## 독립 plan/dev worker — 0.2.4 개발 버전
+## 독립 plan/dev worker
 
-공개 정식 릴리스와 기본 설치 명령은 **v0.2.3**에 고정되어 있습니다. 독립 worker는
-0.2.4에서 도입했고 현재 0.2.5 소스에도 포함됩니다. 두 개발 버전은 아직 main/tag/Release로 발행하지 않았습니다.
+0.2.6에는 독립 plan/dev 세션과 읽기 전용 worker 진단이 포함됩니다.
 [독립 Claude worker 설정](references/claude-workers.md)을 읽고 프로젝트 로컬 preview 후 설치하세요.
 Plan은 실행 승인을 기록하고 독립 dev에 전달한 뒤 다음 기획으로 돌아갑니다. Dev는 정확 SHA를
 내부 수신·적용해 순차 실행하며 사용자에게 채택 문장을 다시 요구하지 않습니다. 연결이 없거나
@@ -282,9 +281,9 @@ python3 scripts/worker_doctor.py --repo "/absolute/workspace/project_dev" --json
 진단은 읽기 전용이며 unbound/unknown 결과가 정상일 수 있습니다. 실제 host 도구와 역할·writer·위임
 확인이 필요합니다. CLI 목록만으로 메시지 전달이나 병렬 성공을 주장하지 않습니다.
 
-## 세션 자동 등록·재연결 — 0.2.5 개발 소스
+## 역할별 세션 등록과 재연결
 
-정식 설치 기준은 **v0.2.3**입니다. 미발행 0.2.5 소스에는 프로젝트별 역할 설정,
+프로젝트별 역할 설정,
 공식 시작 hook을 통한 로컬 세션 등록, 상대 발견·보수적인 재연결이 추가됩니다.
 [설정 절차와 host별 한계](assets/docs/process/session-registration.md)를 확인하세요.
 
@@ -300,7 +299,7 @@ python3 scripts/configure_sessions.py --plan /absolute/project_plan --dev /absol
 Codex CLI 0.160.1에는 문서화된 JSON inventory와 queue resume이 없어 확인할 수 없는
 재연결은 대기로 남깁니다. 기존 P009 fixture와 개인 설치는 이 소스 변경으로 갱신되지 않습니다.
 
-## Codex에서 기존 Claude 세션으로 인계하기 (0.2.6 개발 소스)
+## Codex에서 기존 Claude 세션으로 인계하기
 
 등록한 두 역할과 커밋된 PENDING 인계가 있는 프로젝트에서 실행합니다.
 전달 전용 Python 가상환경에 `claude-agent-sdk==0.2.189`를 설치하고 평소 사용하는
@@ -312,5 +311,4 @@ python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVEN
 
 중계는 모델을 한 번 실행하며 예산은 0.50 USD, 제한 시간은 60초입니다.
 중복 키와 불명확한 결과는 수신 기록을 검토해야 합니다. 수신 세션의 hold 또는
-refuse 정책이 적용됩니다. 현재 실제 환경에서는 도구 노출과 사전 거부를 확인했고
-첫 P901의 수신과 후속 인계는 검증 중입니다.
+refuse 정책이 적용됩니다. macOS의 Claude Code 2.1.332와 Claude Agent SDK 0.2.189에서 기존 plan의 수신, 후속 dev 인계와 정확한 채택·완료를 확인했습니다. P009의 작업 중 후속 수신 시점과 P010의 전체 재접속 및 Codex 두 세션 전달은 미검증입니다.
