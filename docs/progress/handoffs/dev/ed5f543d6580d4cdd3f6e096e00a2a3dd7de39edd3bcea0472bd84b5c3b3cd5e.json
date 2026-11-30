@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "7dffed347e1cb8cd6d73f2135b749a7bd4102610",
+  "document": "docs/feedback/dev/reviews/P016-release-rollout.md",
+  "summary": "P016-release-0.2.7 verified public release; P013-existing-installations actual per-target outcomes and pending decisions",
+  "next_action": "Review release and rollout separately; retain existing personal name question and reconcile upstream history before migration.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-11-30T11:05:26.395121+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
