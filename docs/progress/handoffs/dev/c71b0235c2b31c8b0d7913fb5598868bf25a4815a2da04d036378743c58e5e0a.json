@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P012-personal-workspace.md",
   "summary": "P012-personal-workspace 0.2.7, C1–C5 verified in independent clones, 116 tests",
   "next_action": "Review the committed evidence and manifest; P013 follows separately.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-11-30T08:38:02.748728+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-11-30T08:38:32.091417+00:00",
+      "evidence": "Existing project plan chat accepted the committed P012 review packet via Codex messaging."
     }
   ]
 }
