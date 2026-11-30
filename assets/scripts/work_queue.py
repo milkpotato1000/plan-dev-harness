@@ -2,6 +2,7 @@
 """Read-only plan/dev queue. Standard library only; never fetches, merges or runs work."""
 import argparse
 import hashlib
+import personal_workspace
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -162,6 +163,9 @@ def evaluate(document, records, source, evidence_sources):
 
 
 def latest_ref(root, development_branch):
+    binding = personal_workspace.profile(root)
+    if binding and development_branch in binding['branches'].values():
+        return 'refs/heads/' + development_branch
     upstream = git(root, 'rev-parse', '--abbrev-ref', development_branch + '@{upstream}', required=False)
     remote_ref = upstream.stdout.strip() if upstream.returncode == 0 else 'origin/' + development_branch
     refs = [r for r in dict.fromkeys((development_branch, remote_ref)) if git(root, 'rev-parse', '--verify', r, required=False).returncode == 0]
@@ -187,8 +191,13 @@ def main():
     args = parser.parse_args()
     root = Path(git(Path(__file__).resolve().parent, 'rev-parse', '--show-toplevel').stdout.strip())
     branch = git(root, 'branch', '--show-current').stdout.strip()
-    config = json.loads(git(root, 'show', 'HEAD:.harness/policy.json').stdout)
+    config = personal_workspace.policy(root, json.loads(git(root, 'show', 'HEAD:.harness/policy.json').stdout))
     roles = {config['planning_branch']: 'plan', config['development_branch']: 'dev'}
+    if not config['planning_branch']:
+        output = dict(branch=branch, owner=None, next={}, tasks=[], notices=['Ordinary team checkout'],
+                      paused_sessions=[], pending_decisions=[], plan_requests=[], handoffs=[])
+        print(json.dumps(output) if args.json else 'Ordinary team checkout: use your feature branch and team PR workflow.')
+        return 0
     if branch not in roles:
         raise ValueError('Run from a configured planning or development worktree')
     role = roles[branch]
@@ -212,6 +221,13 @@ def main():
     plan_tip = latest_ref(root, config['planning_branch']) if role == 'dev' else None
     control_sources = {'plan': local if role == 'plan' else (Source(root, plan_tip) if plan_tip else None), 'dev': dev_source}
     pauses = workflow_control.paused_sessions(control_sources)
+    binding = personal_workspace.profile(root)
+    if binding and not binding.get('legacy'):
+        defaults = json.loads(git(root, 'show', binding['base'] + ':.harness/policy.json').stdout)
+        for owner, field in [('plan', 'planning_branch'), ('dev', 'development_branch')]:
+            ref = latest_ref(root, defaults[field]) or binding['base']
+            pauses.extend(item for item in workflow_control.paused_sessions({owner: Source(root, ref)})
+                          if item['scope'] == 'all')
     pending = workflow_control.pending_decisions(local, dev_source, baseline_file)
     handoffs = workflow_control.handoffs(control_sources)
     if pauses: notices.append('사용자 중지 기록이 적용됩니다. 명시적 재개 전에는 해당 역할을 선택하지 않습니다.')

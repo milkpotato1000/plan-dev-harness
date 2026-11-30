@@ -18,6 +18,9 @@ def run(*cmd, cwd=None):
 
 
 def main():
+    if "--repo" in sys.argv[1:]:
+        import personal_workspace
+        return personal_workspace.main()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--parent', required=True)
     p.add_argument('--name', required=True)

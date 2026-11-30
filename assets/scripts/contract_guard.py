@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local contract guard. No dependencies, network access, or semantic approval."""
 import argparse
+import personal_workspace
 import json
 import pathlib
 import re
@@ -31,7 +32,7 @@ def ancestor(older, newer):
 
 def policy():
     # Use the committed policy: editing a working/index policy must not disable checks.
-    return json.loads(git("show", "HEAD:.harness/policy.json").stdout)
+    return personal_workspace.policy(pathlib.Path.cwd(), json.loads(git("show", "HEAD:.harness/policy.json").stdout))
 
 
 def baseline(target, config):
@@ -138,6 +139,8 @@ def check_plan_controls(target):
 
 
 def install():
+    if personal_workspace.profile(pathlib.Path.cwd()):
+        raise ValueError('Personal worktree hooks are managed by personal_workspace.py')
     desired = ".githooks"
     current = git("config", "--get", "core.hooksPath", check=False).stdout.strip()
     if current and current != desired:
@@ -193,6 +196,10 @@ def main():
             local_ref, sha, remote_ref, _ = line.split()
             if sha == "0" * 40:
                 continue
+            binding = personal_workspace.profile(root)
+            if binding and remote_ref in {'refs/heads/'+b for b in binding['branches'].values()}:
+                if not personal_workspace.git(root, 'config', '--local', '--get', 'harness.personalPushReference', optional=True):
+                    raise ValueError('Personal push requires a clone-local human grant reference')
             if remote_ref == "refs/heads/" + config["development_branch"]:
                 check_contracts(sha, config)
             elif remote_ref == "refs/heads/" + config["planning_branch"]:

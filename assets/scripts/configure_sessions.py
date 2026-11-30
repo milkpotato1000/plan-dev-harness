@@ -3,6 +3,7 @@
 import argparse
 import copy
 import hashlib
+import personal_workspace
 import json
 import os
 from pathlib import Path
@@ -29,6 +30,10 @@ def install(plan, dev, role_reference, hosts=('claude','codex'), apply=False):
     plan, common, pb=registry.repository(plan);dev, other, db=registry.repository(dev)
     if common!=other or plan==dev or pb==db:raise ValueError('Require distinct role worktrees in one Git common-dir')
     policy=registry.read_json(plan/'.harness/policy.json',65536)
+    policy=personal_workspace.policy(plan,policy)
+    binding=personal_workspace.profile(plan)
+    if binding and binding['paths']['dev']!=str(dev):
+        raise ValueError('Wrong personal dev worktree')
     if pb!=policy.get('planning_branch') or db!=policy.get('development_branch'):
         raise ValueError('Explicit mapping conflicts with project role/branch policy')
     if not role_reference or len(role_reference)>1024:raise ValueError('Explicit human role reference required')

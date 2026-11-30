@@ -1,3 +1,7 @@
+# 0.2.7 (unreleased)
+
+ 개인별 plan/dev 브랜치와 worktree를 기존 clone에 선택적으로 구성할 수 있습니다. 참여 정보와 위임 참조는 clone 로컬에 저장됩니다.
+
 # 0.2.6 (unreleased)
 
 Add an optional Claude Agent SDK relay for committed handoffs. Live receipt verification is pending.

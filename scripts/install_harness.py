@@ -10,9 +10,9 @@ import sys
 BASE = Path(__file__).resolve().parents[1]
 ASSETS = BASE / 'assets'
 VERSION = (BASE / 'VERSION').read_text().strip()
-EXECUTABLE = ('scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'scripts/contract_guard.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'scripts/workflow_control.py', '.githooks/pre-commit', '.githooks/pre-push')
-GENERATED = (*EXECUTABLE, 'docs/process/session-registration.md', 'docs/process/worker-adapters.md', 'scripts/plan_cards.py', 'docs/planning/plans/_TEMPLATE.md', 'docs/process/work-queue.md', 'docs/process/plan-intake.md', 'docs/process/workflow-controls.md', 'docs/process/optional-adapters.md', 'docs/process/checkpoint-template.md', 'docs/process/handoff-template.md', 'docs/process/user-review-template.md')
-GOVERNANCE = ('scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'AGENTS.md', 'CLAUDE.md', 'docs/process', '.harness/policy.json', '.harness/installation.json', 'scripts/contract_guard.py', 'scripts/plan_cards.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'docs/planning/plans', 'docs/planning/request-decisions', 'docs/planning/decision-scopes', 'scripts/workflow_control.py', 'docs/progress/sessions/plan.md', 'docs/progress/handoffs/plan', '.githooks')
+EXECUTABLE = ('scripts/personal_workspace.py', 'scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'scripts/contract_guard.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'scripts/workflow_control.py', '.githooks/pre-commit', '.githooks/pre-push')
+GENERATED = (*EXECUTABLE, 'docs/process/personal-workspace.md', 'docs/process/session-registration.md', 'docs/process/worker-adapters.md', 'scripts/plan_cards.py', 'docs/planning/plans/_TEMPLATE.md', 'docs/process/work-queue.md', 'docs/process/plan-intake.md', 'docs/process/workflow-controls.md', 'docs/process/optional-adapters.md', 'docs/process/checkpoint-template.md', 'docs/process/handoff-template.md', 'docs/process/user-review-template.md')
+GOVERNANCE = ('scripts/personal_workspace.py', 'scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'AGENTS.md', 'CLAUDE.md', 'docs/process', '.harness/policy.json', '.harness/installation.json', 'scripts/contract_guard.py', 'scripts/plan_cards.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'docs/planning/plans', 'docs/planning/request-decisions', 'docs/planning/decision-scopes', 'scripts/workflow_control.py', 'docs/progress/sessions/plan.md', 'docs/progress/handoffs/plan', '.githooks')
 BASELINE = '.harness/adopted-plan.json'
 MANIFEST = '.harness/installation.json'
 
@@ -72,7 +72,12 @@ def main(argv=None):
         git(root, 'check-ref-format', '--branch', branch)
     branch = git(root, 'branch', '--show-current').stdout.strip()
     has_head = git(root, 'rev-parse', '--verify', 'HEAD', required=False).returncode == 0
-    if has_head and branch != args.plan_branch:
+    from personal_workspace import profile
+    mapping = profile(root)
+    install_branch = args.plan_branch
+    if mapping and str(root) == mapping['paths']['plan']:
+        install_branch = mapping['branches']['plan']
+    if has_head and branch != install_branch:
         raise ValueError('Install/upgrade governance on the configured planning branch; integrate/adopt on dev')
     paths = list(dict.fromkeys([protected_path(p) for p in args.protect] + list(GOVERNANCE)))
     config = dict(planning_branch=args.plan_branch, development_branch=args.dev_branch,
@@ -134,7 +139,7 @@ def main(argv=None):
         if name in EXECUTABLE:
             dest.chmod(dest.stat().st_mode | 0o111)
     print('Applied local files.' if args.apply else 'Preview only; repeat with --apply to write files.')
-    print('Commit/integrate, adopt exact plan SHA on dev, then install hooks in every clone.')
+    print('Commit/integrate on the authorized planning branch. Personal participants preview scripts/personal_workspace.py; ordinary clones use the team PR flow.')
     print('No Git configuration, branch, remote, task approval or agent session was changed.')
 
 

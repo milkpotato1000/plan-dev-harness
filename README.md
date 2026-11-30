@@ -5,11 +5,23 @@ Git worktree로 plan/dev를 분리하고, 준비된 P카드와 정확한 계획 
 새 요구 접수부터 검증 증거·완료 처리까지 파일로 남겨 도구를 바꿔도 같은 작업을 이어갈 수 있습니다.
 
 Python 표준 라이브러리 + Git만 사용합니다. 계정 토큰, API 키, MCP 서버, 유료 모델 호출이 설치에 필요하지 않습니다.
-현재 소스: **0.2.6 개발 버전 / MIT**. 정식 배포: **0.2.3**, 배포일 **2026-11-24 (Asia/Seoul)**.
+현재 소스: **0.2.7 개발 버전 / MIT**. 정식 배포: **0.2.3**, 배포일 **2026-11-24 (Asia/Seoul)**.
 [정식 릴리스 v0.2.3](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.3)과
 [회사 Claude Code 설치 안내](docs/claude-code-install.md)를 제공합니다. Python **3.9 이상**, Git **2.31 이상**, POSIX shell 환경을 대상으로 합니다.
 macOS에서 실제 검증했습니다. Linux/WSL 사용 절차는 같지만 이 릴리스에서 직접 검증하지 않았고,
 네이티브 Windows 지원은 확인하지 않았습니다. 모델이 모든 규칙을 준수한다고 보장하는 도구는 아닙니다.
+
+## 공동 저장소에서 개인 plan/dev 사용하기
+
+동료는 clone 후 평소처럼 feature 브랜치에서 작업하고 팀 통합 브랜치로 PR을 엽니다.
+개인 하네스를 원하는 사람은 0.2.7 개발 소스가 설치된 clone에서 다음 명령으로 이름을 입력하고 경로와 브랜치를 확인합니다.
+
+```sh
+python3 -B scripts/personal_workspace.py --repo "$PWD"
+python3 -B scripts/personal_workspace.py --repo "$PWD" --personal-name mina --apply
+```
+
+기본 위치는 checkout 옆의 `personal/mina/plan`과 `personal/mina/dev`입니다. [사용자 지정 브랜치와 기존 설치 연결 안내](assets/docs/process/personal-workspace.md)
 
 ```mermaid
 flowchart LR

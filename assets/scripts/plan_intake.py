@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import personal_workspace
 import json
 from pathlib import Path
 import re
@@ -103,7 +104,7 @@ def main():
     root = Path(git(Path(__file__).resolve().parent, 'rev-parse', '--show-toplevel').stdout.strip())
     import os
     os.chdir(root)
-    config = json.loads(git(root, 'show', 'HEAD:.harness/policy.json').stdout)
+    config = personal_workspace.policy(root, json.loads(git(root, 'show', 'HEAD:.harness/policy.json').stdout))
     branch = git(root, 'branch', '--show-current').stdout.strip()
     role = {config['planning_branch']: 'plan', config['development_branch']: 'dev'}.get(branch)
     if role is None:

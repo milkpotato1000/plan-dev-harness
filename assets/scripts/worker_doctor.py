@@ -2,6 +2,7 @@
 """Read-only worker preflight. Never approves, sends, adopts, starts or retries work."""
 import argparse
 import datetime
+import personal_workspace
 import json
 import os
 from pathlib import Path
@@ -34,6 +35,7 @@ def diagnose(repo, binding=None, live_inventory=None, now=None):
     """Supplied binding is an observation, not a trust/authorization certificate."""
     state = repository(repo)
     policy = json.loads((Path(state['root']) / '.harness/policy.json').read_text())
+    policy = personal_workspace.policy(state['root'], policy)
     queue = json.loads(command([sys.executable, '-B', 'scripts/work_queue.py', '--owner', 'all', '--json'], state['root']))
     problems, notes = [], []
     result = dict(schema_version=1, repository=state, mode='unbound',

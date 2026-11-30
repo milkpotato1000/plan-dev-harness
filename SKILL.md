@@ -21,6 +21,12 @@ push alone is not completed delivery. See
 for role, writer, target-ref and pause boundaries. Put these rules in actual
 outer/child entrypoints during setup or reviewed upgrades, not only this skill.
 
+For a personal pair in a shared repository, default to ordinary feature/PR work until opt-in.
+Ask “개인 브랜치에 사용할 이름” once, unless provided or already saved. Pass the answer
+to the installed `scripts/personal_workspace.py --repo ROOT --personal-name NAME` and show
+both resolved paths and refs before applying the same arguments with `--apply`. Preserve
+existing local bindings. See [personal setup](assets/docs/process/personal-workspace.md).
+
 1. Inspect project AGENTS.md/CLAUDE.md, status, worktrees, branches, remotes, adoption,
    hooks and active writers. Preserve existing work. Infer existing destinations;
    ask only for missing identifiers or decisions. Setup is not product approval.

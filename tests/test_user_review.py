@@ -287,7 +287,7 @@ class ReviewUpgradeTests(unittest.TestCase):
             options = ['--repo', str(repo), '--protect', 'specs', '--agent', 'both']
             cmd(sys.executable, str(old/'scripts/install_harness.py'), *options, '--apply')
             template = repo/'docs/process/user-review-template.md'; self.assertFalse(template.exists())
-            runtime = {p.name: p.read_bytes() for p in (repo/'scripts').glob('*.py')}
+            runtime = [p.name for p in (repo/'scripts').glob('*.py')]
             extra = repo/'custom-extension.txt'; extra.write_text('User extension retained.\n')
             installer = [sys.executable, str(BASE/'scripts/install_harness.py'), *options, '--upgrade']
             cmd(*installer); self.assertFalse(template.exists()); cmd(*installer, '--apply')
@@ -295,7 +295,8 @@ class ReviewUpgradeTests(unittest.TestCase):
             self.assertEqual(json.loads((repo/'.harness/installation.json').read_text())['version'],
                              (BASE/'VERSION').read_text().strip())
             self.assertEqual(extra.read_text(), 'User extension retained.\n')
-            for n, raw in runtime.items(): self.assertEqual((repo/'scripts'/n).read_bytes(), raw)
+            for n in runtime:
+                self.assertEqual((repo/'scripts'/n).read_bytes(), (BASE/'assets/scripts'/n).read_bytes())
 
 
 if __name__ == '__main__': unittest.main()

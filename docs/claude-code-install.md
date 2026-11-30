@@ -159,3 +159,9 @@ python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVEN
 중복 키와 불명확한 결과는 수신 기록을 검토해야 합니다. 수신 세션의 hold 또는
 refuse 정책이 적용됩니다. 현재 실제 환경에서는 도구 노출과 사전 거부를 확인했고
 첫 P901의 수신과 후속 인계는 검증 중입니다.
+
+## 공동 저장소 개인 설정 (0.2.7 개발 소스)
+
+팀원이 일반 clone에서 Claude Code를 열면 팀의 feature 브랜치와 PR 절차를 따릅니다.
+하네스 사용을 선택한 사람만 설치된 `scripts/personal_workspace.py --repo "$PWD"`로
+이름과 경로를 확인하고 개인 plan/dev를 만듭니다. [설정과 기존 설치 연결 방법](../assets/docs/process/personal-workspace.md)

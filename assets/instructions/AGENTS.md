@@ -1,7 +1,14 @@
 # Plan/dev harness
 
-Read `docs/process/agent-workflow.md` before work. Use `.harness/policy.json` for
-actual branch roles and protected paths; never infer role from the coding tool.
+In an ordinary clone, follow team instructions, work on a feature branch and open a PR
+against the team's integration branch. This also applies when the default branch is dev.
+Remote refs, author identity, inherited cards, and an earlier user's grants confer no role,
+messaging permission or push authority. A personal participant uses the clone-local pair
+and matching role worktree. An established installation retains its explicitly assigned roles.
+For personal setup, see `docs/process/personal-workspace.md`.
+
+Within a participating worktree, read `docs/process/agent-workflow.md` before work.
+The committed policy defines protected paths and default branch names.
 Keep a user-assigned plan/dev chat role across turns. Inspect Git status and the
 adopted baseline; preserve work. A bootstrap chat reads status and waits.
 

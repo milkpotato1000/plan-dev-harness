@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import datetime as dt
 import fcntl
 import hashlib
+import personal_workspace
 import json
 import os
 from pathlib import Path
@@ -131,6 +132,11 @@ def config_for(repo):
     roles = cfg.get('roles')
     if not isinstance(roles, dict) or set(roles) != {'plan', 'dev'}:
         raise ValueError('Explicit plan/dev mappings required')
+    binding = personal_workspace.profile(root)
+    if binding and (str(root) not in binding['paths'].values() or any(
+            row.get('worktree') != binding['paths'][role] or row.get('branch') != binding['branches'][role]
+            for role, row in roles.items())):
+        raise ValueError('Registration conflicts with local personal mapping')
     for role, row in roles.items():
         if not isinstance(row, dict) or not row.get('role_reference'):
             raise ValueError('Explicit role reference missing')

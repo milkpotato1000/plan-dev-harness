@@ -216,7 +216,7 @@ class AsyncHandoffTests(unittest.TestCase):
 
 
 class AsyncUpgradeTests(unittest.TestCase):
-    def test_n8_real_021_upgrade_delivers_async_docs_without_runtime_change(self):
+    def test_n8_real_021_upgrade_delivers_managed_runtime_and_async_docs(self):
         import tempfile
         with tempfile.TemporaryDirectory(prefix='async-upgrade-') as tmp:
             root = Path(tmp); old = root/'old'; old.mkdir()
@@ -228,7 +228,6 @@ class AsyncUpgradeTests(unittest.TestCase):
             options = ['--repo', str(repo), '--protect', 'specs', '--agent', 'both']
             cmd(sys.executable, str(old/'scripts/install_harness.py'), *options, '--apply')
             files = ('contract_guard.py', 'work_queue.py', 'plan_cards.py', 'plan_intake.py', 'workflow_control.py')
-            before = {f: (repo/'scripts'/f).read_bytes() for f in files}
             extension = repo/'local-extension.md'; extension.write_text('Retain user extension.\n')
             installer = [sys.executable, str(BASE/'scripts/install_harness.py'), *options, '--upgrade']
             old_version = (repo/'.harness/installation.json').read_bytes()
@@ -236,7 +235,8 @@ class AsyncUpgradeTests(unittest.TestCase):
             cmd(*installer, '--apply')
             self.assertEqual(json.loads((repo/'.harness/installation.json').read_text())['version'],
                              (BASE/'VERSION').read_text().strip())
-            for f, raw in before.items(): self.assertEqual((repo/'scripts'/f).read_bytes(), raw)
+            for f in files:
+                self.assertEqual((repo/'scripts'/f).read_bytes(), (BASE/'assets/scripts'/f).read_bytes())
             self.assertEqual(extension.read_text(), 'Retain user extension.\n')
             self.assertEqual((repo/'docs/process/agent-workflow.md').read_bytes(), (BASE/'assets/instructions/agent-workflow.md').read_bytes())
             self.assertIn('Asynchronous handoff and parallel planning', (repo/'AGENTS.md').read_text())

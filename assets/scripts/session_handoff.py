@@ -3,6 +3,7 @@
 import argparse
 import datetime
 import hashlib
+import personal_workspace
 import json
 import re
 import plan_cards
@@ -38,6 +39,11 @@ def prepare(repo, host, event_file, authority_reference, inventory=None, relay_p
     source=event.get('source_role');target=event.get('target_role')
     if source not in ('plan','dev') or target not in ('plan','dev') or source==target:
         raise ValueError('Distinct explicit roles required')
+    if personal_workspace.profile(root):
+        setting = 'harness.personal' + source.title() + 'To' + target.title() + 'Reference'
+        grant = personal_workspace.git(root, 'config', '--local', '--get', setting, optional=True)
+        if grant != authority_reference:
+            raise ValueError('No matching clone-local directional grant')
     if Path(cfg['roles'][source]['worktree'])!=root:raise ValueError('Wrong source role')
     sha=event.get('commit','');doc=event.get('document','')
     if len(sha)!=40 or any(c not in '0123456789abcdef' for c in sha):raise ValueError('Full exact commit required')
