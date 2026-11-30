@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "17ec0c282a276dae6e02f48c3fe3e4d955775cec",
+  "document": "docs/feedback/dev/reviews/P015-terminal-start.md",
+  "summary": "P015-terminal-start installed role guidance verified in simulated host states and actual CLI startup",
+  "next_action": "Review committed terminal evidence, regression and release boundary.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-11-30T08:52:33.541308+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
