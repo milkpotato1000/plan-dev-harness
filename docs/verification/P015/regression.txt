@@ -1,0 +1,12 @@
+Full suite: python3 -m unittest discover -s tests -v
+Ran 117 tests in 268.808s
+
+OK
+
+Final generic shell assertion in focused suite:
+test_installed_terminal_guidance (test_personal_workspace.PersonalWorkspaceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 16.610s
+
+OK
