@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P021-marketplace-release.md",
   "summary": "v0.2.9 public release and both marketplace channels verified",
   "next_action": "Review exact public release result and commands",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T01:19:01.412964+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T01:19:36.046431+00:00",
+      "evidence": "Delivered exact release, verified commands and evidence hash to the existing project plan chat"
     }
   ]
 }
