@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "0b734b0f231e05103dcaf5e94106e543017cbe3f",
+  "document": "docs/feedback/dev/reviews/P025-marketplace-release.md",
+  "summary": "P025 public v0.2.11 release and both real marketplace installations verified.",
+  "next_action": "Review committed results, scope and limits using the existing common key.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T05:27:16.492716+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
