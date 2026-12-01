@@ -102,6 +102,13 @@ def main(argv=None):
         desired['CLAUDE.md'] = b'@AGENTS.md\n'
     manifest_path = safe(root, MANIFEST)
     old = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
+    # A pre-existing project hook remains owned by the project. Committed reports
+    # can still be recovered by plan and inspected by dev at the normal turn end.
+    hook_name = '.githooks/post-commit'
+    post_commit = safe(root, hook_name)
+    if post_commit.is_file() and (not old or hook_name not in old.get('files', {})):
+        desired.pop(hook_name)
+        print('PRESERVE existing post-commit hook; dev can run scripts/result_inbox.py after-commit.')
     if old is not None and (old.get('schema_version') != 1 or not isinstance(old.get('files'), dict)):
         raise ValueError('Invalid installation manifest')
     if old and set(old['files']) - set(desired):

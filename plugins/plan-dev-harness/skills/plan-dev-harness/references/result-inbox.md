@@ -17,3 +17,5 @@ Plan은 매 턴 `python3 scripts/result_inbox.py list`로 미처리 버전을 �
 | reply | 조회한 상태나 검증 근거에 따라 위임 범위 안에서 회신을 남긴다. |
 
 Plan은 원장을 커밋한다. Dev는 `replies KEY`로 커밋된 답을 확인한다. 구현 변경은 기존 plan 결정과 정확 커밋 채택 절차를 따른다. 관련 결정에 의존하는 작업만 보류한다. 기본 동작은 단일 plan writer가 담당한다. 큰 증거는 지원되는 호스트의 읽기 전용 검토자에게 위임할 수 있다. 사용자 질문과 최종 판단은 plan이 맡는다.
+
+기존 프로젝트가 post-commit hook을 소유하면 설치기는 그 파일을 보존한다. Dev는 결과 커밋 후 `python3 scripts/result_inbox.py after-commit`으로 알림 버전을 확인한다. Plan은 커밋에서 그대로 회수한다.
