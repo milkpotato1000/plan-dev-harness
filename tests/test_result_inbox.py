@@ -134,3 +134,31 @@ class ResultInboxTests(unittest.TestCase):
         res=result_inbox.transport(f.dev,latest['version'],'codex',inventory)
         self.assertEqual(res['state'],'available_in_inbox')
         self.assertIn('workflow_stops_or_open_require_scoped_review',res['issues'])
+
+    def test_existing_completion_and_decision_commands(self):
+        import test_numbered_queue as fixtures
+        sys.path.insert(0,str(ROOT/'scripts'))
+        import handoff_grant
+        import result_inbox
+        f=fixtures.NumberedQueueTests()
+        f.setUp()
+        self.addCleanup(f.doCleanups)
+        handoff_grant.result_choice(f.plan,'allow')
+        f.test_dev_completion_visible_without_merge_back()
+        packet,=result_inbox.inspect(f.plan,'plan')
+        self.assertEqual(packet['key'],'P001-completion')
+        self.assertIn('docs/verification/p001.md',packet['artifacts'])
+        q=f.root/'question.txt'
+        q.write_text('Confirm the new scope.')
+        f.run_cmd('python3','scripts/workflow_control.py','decision','--task','P001','--question-file',str(q),cwd=f.dev)
+        f.git('add','docs/feedback/dev',cwd=f.dev)
+        f.git('commit','-m','Record scope decision',cwd=f.dev)
+        rows=result_inbox.inspect(f.plan,'plan')
+        decision=next(r for r in rows if r['kind']=='decision')
+        ledger=f.plan/'docs/planning/reviews/user-reviews'/(decision['key']+'.md')
+        ledger.parent.mkdir(parents=True,exist_ok=True)
+        ledger.write_text('The user already chose the scope in the previous planning turn.')
+        with self.assertRaisesRegex(ValueError,'existing review'):
+            result_inbox.process(f.plan,decision['key'],decision['version'],'ask','Confirm scope?')
+        result_inbox.process(f.plan,decision['key'],decision['version'],'reuse','Earlier plan turn: chosen scope')
+        self.assertFalse(result_inbox.process(f.plan,decision['key'],decision['version'],'ask','Confirm scope?')['new'])

@@ -11,9 +11,12 @@ import sys
 
 import handoff_grant as grants
 import session_registry as registry
+import plan_cards
 
 REPORTS = 'docs/feedback/dev'
 LEDGER = 'docs/planning/reviews/user-reviews'
+CARDS = 'docs/planning/plans'
+CARD = re.compile(r'docs/planning/plans/(P[0-9]{3,})\.md\Z')
 RESULT = re.compile(r'docs/feedback/dev/(?:reviews/(P[0-9]{3,})[A-Za-z0-9_.-]*|(P[0-9]{3,})-decision-[A-Za-z0-9_-]+)\.md\Z')
 KEY = re.compile(r'P[0-9]{3,}(?:[-_.][A-Za-z0-9_-]+)*\Z')
 
@@ -29,6 +32,24 @@ def active(repo, role):
     return grant
 
 
+def completed_card(repo, commit, path):
+    raw = git(repo,'show',commit+':'+path)
+    card = plan_cards.parse(raw.decode())
+    if card['execution'] != '완료':
+        return None
+    def evidence(name):
+        if not git(repo,'ls-tree',commit,'--',name).startswith(b'100644 blob '):
+            raise ValueError('Expected committed verification file '+name)
+        return git(repo,'show',commit+':'+name)
+    plan_cards.validate_execution(card,evidence)
+    latest = {e['criterion']:e for e in card['events'] if e['criterion']!='STATE'}
+    artifacts = {e['evidence']:hashlib.sha256(evidence(e['evidence'])).hexdigest() for e in latest.values()}
+    digest = hashlib.sha256(raw).hexdigest()
+    version = hashlib.sha256(json.dumps([path,digest,artifacts],sort_keys=True).encode()).hexdigest()
+    return dict(key=card['id']+'-completion',task=card['id'],commit=commit,document=path,sha256=digest,
+                version=version,artifacts=artifacts,scope=list(latest),kind='result')
+
+
 def history(repo, grant, single=None):
     branch = grant['pair']['branches']['dev']
     base = grant['baseline']
@@ -40,11 +61,18 @@ def history(repo, grant, single=None):
             return []
         commits = [tip]
     else:
-        commits = git(repo,'rev-list','--reverse','--first-parent',base+'..'+tip,'--',REPORTS).decode().split()
+        commits = git(repo,'rev-list','--reverse','--first-parent',base+'..'+tip,'--',REPORTS,CARDS).decode().split()
     rows = []
     for commit in commits:
-        paths = git(repo,'diff','--name-only','--no-renames','--diff-filter=AM',commit+'^1',commit,'--',REPORTS).decode().splitlines()
+        paths = git(repo,'diff','--name-only','--no-renames','--diff-filter=AM',commit+'^1',commit,'--',REPORTS,CARDS).decode().splitlines()
+        reported = {m.group(1) for p in paths if (m := RESULT.fullmatch(p)) and m.group(1)}
         for path in paths:
+            card_match = CARD.fullmatch(path)
+            if card_match and card_match[1] not in reported:
+                packet = completed_card(repo,commit,path)
+                if packet:
+                    rows.append(packet)
+                continue
             match = RESULT.fullmatch(path)
             if not match:
                 continue
@@ -185,6 +213,8 @@ def transport(repo,version,host,observation,outcome=None,enqueue=False):
         action=({'tool':'SendMessage','arguments':dict(to=peer['session_id'],message=msg)} if host=='claude' else
                 {'tool':'send_message_to_thread','arguments':dict(threadId=peer['session_id'],prompt=msg)})
         if enqueue:
+            if os.environ.get('CODEX_THREAD_ID')!=doctor['peers']['dev']['session_id']:
+                raise ValueError('Queue sender must be the registered dev session')
             if host!='codex' or not observation:
                 raise ValueError('Codex CLI queue needs a fresh official Codex host observation')
             help_result=subprocess.run(['codex','queue','--help'],capture_output=True,text=True,timeout=5)
