@@ -12,7 +12,7 @@ python3 scripts/role_connection.py disconnect
 
 ### 건별 전달
 
-Plan이 검토한 P의 PENDING 이벤트에 `python3 scripts/role_connection.py send EVENT offer`를 실행한다. 반환된 `ask`가 참일 때만 “이 작업을 dev에 전달할까요?”라고 묻는다. 승인하면 `send EVENT approve --key KEY --host codex --host-observation FILE`로 정확 버전과 공식 수신자를 확인한다. Claude는 `--host claude`를 사용한다. 반환된 native action을 현재 호스트에서 한 번 실행하고 실제 도구 결과로 SENT를 기록한다. 발송 결과가 불명이면 기존 시도를 확인한다. 거절·보류는 `send EVENT decline --key KEY`로 기록한다. 사용자가 그 정확한 작업을 직접 보내 달라고 요청했다면 `approve --direct`를 사용할 수 있다.
+Plan이 검토한 P의 PENDING 이벤트에 `python3 scripts/role_connection.py send EVENT offer`를 실행한다. 반환된 `ask`가 참일 때만 “이 작업을 dev에 전달할까요?”라고 묻는다. 승인하면 `send EVENT approve --key KEY --host codex --host-observation FILE`로 정확 버전과 공식 수신자를 확인한다. Codex CLI가 queue를 지원하면 같은 명령에 `--enqueue`를 붙여 실제 큐에 한 번 전달한다. queued는 큐 접수를 뜻한다. Claude는 `--host claude`를 사용한다. 반환된 native action을 현재 호스트에서 한 번 실행하고 실제 도구 결과로 SENT를 기록한다. 발송 결과가 불명이면 기존 시도를 확인한다. 거절·보류는 `send EVENT decline --key KEY`로 기록한다. 사용자가 그 정확한 작업을 직접 보내 달라고 요청했다면 `approve --direct`를 사용할 수 있다.
 
 ### 건별 확인
 

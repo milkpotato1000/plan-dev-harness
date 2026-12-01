@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import subprocess
 import uuid
 
 import handoff_grant as grants
@@ -175,7 +176,7 @@ def read_task(repo, sha, task):
     return reports
 
 
-def manual(repo, operation, target, decision, expected=None, host=None, observation=None, direct=False):
+def manual(repo, operation, target, decision, expected=None, host=None, observation=None, direct=False, enqueue=False):
     import session_handoff
     directory = grants.location(repo)
     with registry.locked(directory):
@@ -205,11 +206,29 @@ def manual(repo, operation, target, decision, expected=None, host=None, observat
             raise ValueError('Select the official host for the existing peer')
         inventory = session_handoff.host_rows(observation,host) if observation else (
             registry.inventory_for_claude() if host=='claude' else None)
+        if enqueue:
+            if host!='codex' or observation is None:
+                raise ValueError('Queue delivery needs the Codex host and a fresh official observation')
+            help_result=subprocess.run(['codex','queue','--help'],capture_output=True,text=True,timeout=5)
+            if help_result.returncode or not all(flag in help_result.stdout for flag in ('--thread','--message')):
+                raise ValueError('Installed Codex CLI queue unavailable')
         registry.atomic_json(path,dict(state='approved',event=target))
         packet = session_handoff.prepare(repo,host,target,inventory=inventory,manual_key=key)
-        registry.atomic_json(directory/('manual-attempt-'+packet['key']+'.json'),
-                             dict(event=target,commit=sha,state='reserved_unknown'))
+        if observation and session_handoff.host_rows(observation,host)!=inventory:
+            raise ValueError('Host observation changed before dispatch')
+        if scope(repo,operation,target)[0]!=key:
+            raise ValueError('Work or permission changed before dispatch')
+        attempt=directory/('manual-attempt-'+packet['key']+'.json')
+        registry.atomic_json(attempt,dict(event=target,commit=sha,state='reserved_unknown'))
         registry.atomic_json(path,dict(state='consumed',delivery='reserved_unknown',event=target))
+        if enqueue:
+            try:
+                sent=subprocess.run(packet['action']['cli_argv'],cwd=repo,capture_output=True,timeout=10)
+                outcome='queued' if sent.returncode==0 else 'failed_or_unknown'
+            except (OSError, subprocess.SubprocessError):
+                outcome='unknown'
+            registry.atomic_json(attempt,dict(event=target,commit=sha,state=outcome))
+            return dict(key=key,commit=sha,state=outcome)
         return dict(key=key,commit=sha,state='reserved_unknown',action=packet['action'])
 
 
@@ -227,9 +246,11 @@ def main():
         cmd.add_argument('--direct',action='store_true',help='Use only for an explicit human request for this exact case')
         cmd.add_argument('--host',choices=('claude','codex'))
         cmd.add_argument('--host-observation')
+        if operation=='send':
+            cmd.add_argument('--enqueue',action='store_true',help='Execute the supported Codex queue command once')
     a=p.parse_args()
     if a.cmd in ('read','send'):
-        value=manual(a.repo,a.cmd,a.target,a.decision,a.key,a.host,a.host_observation,a.direct)
+        value=manual(a.repo,a.cmd,a.target,a.decision,a.key,a.host,a.host_observation,a.direct,getattr(a,'enqueue',False))
     else:
         if a.cmd!='status':
             select(a.repo,a.cmd)

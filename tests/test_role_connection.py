@@ -1,3 +1,4 @@
+import os
 import json
 from pathlib import Path
 import sys
@@ -87,6 +88,12 @@ class RoleConnectionTests(unittest.TestCase):
             run('approve',direct=True)
 
     def test_single_native_delivery(self):
+        self.exercise_delivery(False)
+
+    def test_single_queue_delivery(self):
+        self.exercise_delivery(True)
+
+    def exercise_delivery(self, enqueue):
         f=self.f
         configure_sessions.install(self.plan,self.dev,'fixture roles',apply=True)
         connection.select(self.plan,'later')
@@ -104,9 +111,27 @@ class RoleConnectionTests(unittest.TestCase):
         observation=f.root/'host.json'
         observation.write_text(json.dumps(dict(host='codex',source='codex_app_tools',observed_at=registry.moment().isoformat(),sessions=rows)))
         offer=connection.manual(self.plan,'send',event,'offer')
-        packet=connection.manual(self.plan,'send',event,'approve',offer['key'],'codex',observation)
-        self.assertEqual(packet['action']['app_arguments']['threadId'],'dev')
-        self.assertIn(sha,packet['action']['app_arguments']['prompt'])
+        if enqueue:
+            log=f.root/'argv.jsonl'
+            shim=f.root/'codex'
+            shim.write_text('#!'+sys.executable+'\nimport json,sys\nif "--help" in sys.argv: print("--message --thread")\nelse:\n with open('+repr(str(log))+', "a") as f: print(json.dumps(sys.argv[1:]),file=f)\n')
+            shim.chmod(0o755)
+            with patch.dict(os.environ,PATH=str(f.root)+':'+os.environ['PATH']):
+                f.run_cmd('python3','scripts/workflow_control.py','pause','--scope','role','--request','fixture pause',cwd=self.dev)
+                with self.assertRaisesRegex(ValueError,'Stop/OPEN'):
+                    connection.manual(self.plan,'send',event,'approve',offer['key'],'codex',observation,enqueue=True)
+                self.assertFalse(log.exists())
+                f.run_cmd('python3','scripts/workflow_control.py','resume','--request','fixture user resumed',cwd=self.dev)
+                observation.write_text(json.dumps(dict(host='codex',source='codex_app_tools',observed_at=registry.moment().isoformat(),sessions=rows)))
+                packet=connection.manual(self.plan,'send',event,'approve',offer['key'],'codex',observation,enqueue=True)
+                self.assertEqual(packet['state'],'queued')
+                argv=json.loads(log.read_text())
+                self.assertEqual(argv[:4],['queue','--thread','dev','--message'])
+                self.assertIn(sha,argv[4])
+        else:
+            packet=connection.manual(self.plan,'send',event,'approve',offer['key'],'codex',observation)
+            self.assertEqual(packet['action']['app_arguments']['threadId'],'dev')
+            self.assertIn(sha,packet['action']['app_arguments']['prompt'])
         self.assertFalse(connection.manual(self.plan,'send',event,'approve',offer['key'])['new'])
         self.assertFalse(connection.status(self.plan)['connected'])
         connection.select(self.plan,'connect')
