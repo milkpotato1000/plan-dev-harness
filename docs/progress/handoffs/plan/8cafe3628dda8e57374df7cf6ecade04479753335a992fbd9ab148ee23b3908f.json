@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P029.md",
   "summary": "프로젝트 공통 runtime 단일 업데이트",
   "next_action": "P028 안전 경계 후 정확 채택하고 양쪽 설치형에서 실제 실행 버전 검증",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T08:50:30.891209+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T08:51:09.277425+00:00",
+      "evidence": "기존 dev에 P029 정확 SHA 및 구현 범위 전달 성공"
     }
   ]
 }
