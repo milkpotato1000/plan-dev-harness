@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P029-shared-runtime.md",
   "summary": "P029 committed verification and installation results.",
   "next_action": "Review committed results, scope and limits using the existing common key.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T09:30:09.808005+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T09:30:53.605042+00:00",
+      "evidence": "Delivered the P029 result and exact evidence digest to the existing authorized plan chat."
     }
   ]
 }
