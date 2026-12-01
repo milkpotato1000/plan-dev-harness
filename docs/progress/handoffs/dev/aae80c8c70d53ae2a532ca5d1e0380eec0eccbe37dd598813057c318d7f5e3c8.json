@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "0b7b277e818b43cb4efa661d699228f248095d93",
+  "document": "docs/feedback/dev/reviews/P030-personal-push.md",
+  "summary": "P030 committed verification and installation results.",
+  "next_action": "Review committed results, scope and limits using the existing common key.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T09:31:05.981296+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
