@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "0111deacaf7d25b2dc409b4972647161848c5a9b",
+  "document": "docs/feedback/dev/reviews/P028-role-connection.md",
+  "summary": "P028 committed verification and installation results.",
+  "next_action": "Review committed results, scope and limits using the existing common key.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T08:56:03.015985+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
