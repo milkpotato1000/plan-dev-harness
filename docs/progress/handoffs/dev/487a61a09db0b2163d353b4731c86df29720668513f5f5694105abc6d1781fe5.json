@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P024-root-selective-deploy.md",
   "summary": "P024 root role entry and verified main-only deployment passed",
   "next_action": "Review implementation and bounded host evidence",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T05:17:05.805747+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T05:17:34.463880+00:00",
+      "evidence": "Delivered P024 source, results and host limits to project plan"
     }
   ]
 }
