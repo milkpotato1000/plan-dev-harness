@@ -351,3 +351,5 @@ python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVEN
 중계는 모델을 한 번 실행하며 예산은 0.50 USD, 제한 시간은 60초입니다.
 중복 키와 불명확한 결과는 수신 기록을 검토해야 합니다. 수신 세션의 hold 또는
 refuse 정책이 적용됩니다. macOS의 Claude Code 2.1.332와 Claude Agent SDK 0.2.189에서 기존 plan의 수신, 후속 dev 인계와 정확한 채택·완료를 확인했습니다. P009의 작업 중 후속 수신 시점과 P010의 전체 재접속 및 Codex 두 세션 전달은 미검증입니다.
+
+새 프로젝트와 기존 빈 폴더 설정 예시, 첫 plan 대화와 dev 세션 연결 방법은 [설치 대상 선택](references/first-session.md)을 참조하세요.

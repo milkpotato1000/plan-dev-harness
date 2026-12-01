@@ -90,6 +90,14 @@ class MarketplaceTests(unittest.TestCase):
                     '--parent',str(base),'--name','preview',cwd=project)
                 self.assertFalse((base/'preview').exists())
                 installed = cache / SKILL
+                selected = base / ('selected-' + version)
+                selected.mkdir()
+                run(sys.executable,'-B',str(installed/'scripts/bootstrap_workspace.py'),
+                    '--target','current','--directory',str(selected),'--personal-name','tester',
+                    '--author-name','Fixture','--author-email','test@example.invalid',
+                    '--confirm-path',str(selected),'--apply',cwd=project)
+                self.assertEqual(run('git','branch','--show-current',cwd=selected/'personal/tester/dev').strip(),
+                                 'personal/tester/dev')
                 for link in re.findall(r'\]\(([^)]+)\)', (installed/'SKILL.md').read_text()):
                     target = link.split('#')[0]
                     if target and '://' not in target:

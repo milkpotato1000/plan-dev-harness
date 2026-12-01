@@ -93,7 +93,8 @@ class PersonalWorkspaceTests(unittest.TestCase):
             os.close(slave)
         folder=self.root/'personal/mina'
         self.assertFalse(folder.exists())
-        self.setup_pair(*args,'--apply')
+        self.run_at(self.b,sys.executable,'-B',str(BASE/'scripts/bootstrap_workspace.py'),
+                    '--target','current','--directory',str(self.b),'--confirm-path',str(self.b),*args,'--apply')
         plan,dev=folder/'plan',folder/'dev'
         self.assertEqual(self.setup_pair().count('KEEP'),2)
         self.assertEqual(self.queue(dev)['tasks'],[])

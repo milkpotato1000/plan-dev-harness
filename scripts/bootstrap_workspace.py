@@ -24,8 +24,12 @@ def main():
     import terminal_start
     p = argparse.ArgumentParser(description=__doc__)
     terminal_start.add_options(p)
-    p.add_argument('--parent', required=True)
-    p.add_argument('--name', required=True)
+    p.add_argument('--target', choices=('inspect','new','current','cancel'))
+    p.add_argument('--directory', default='.', help='Selected directory or parent for a new project')
+    p.add_argument('--confirm-path', help='Exact absolute target shown in preview')
+    p.add_argument('--personal-name')
+    p.add_argument('--parent')
+    p.add_argument('--name')
     p.add_argument('--plan-branch', default='plan')
     p.add_argument('--dev-branch', default='dev')
     p.add_argument('--release-branch', default='main')
@@ -33,9 +37,20 @@ def main():
     p.add_argument('--author-email')
     p.add_argument('--apply', action='store_true')
     a = p.parse_args()
+    import setup_target
+    if a.target:
+        selection = setup_target.select(a)
+        if selection is None:
+            return
+        parent, root, existing = selection
+    else:
+        if not a.parent or not a.name:
+            p.error('Select --target inspect/new/current or supply --parent and --name')
+        parent = Path(a.parent).expanduser().resolve()
+        root = parent / a.name
+        existing = False
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', a.name):
         raise ValueError('Use a short project name containing letters, digits, hyphens or underscores')
-    parent = Path(a.parent).expanduser().resolve()
     if not parent.is_dir():
         raise ValueError('Parent directory must exist')
     # Do not silently create nested repositories in another checkout.
@@ -49,8 +64,7 @@ def main():
         run('git','check-ref-format','--branch',branch)
     if bool(a.author_name) != bool(a.author_email):
         raise ValueError('Supply both author fields or neither; global identity is never changed')
-    root = parent/a.name
-    if root.exists() or root.is_symlink():
+    if not existing and (root.exists() or root.is_symlink()):
         raise ValueError('Destination must be absent; existing work is never replaced')
     hook = subprocess.run(['git','config','--get','core.hooksPath'],cwd=parent,capture_output=True,text=True)
     if hook.returncode == 0:
@@ -58,15 +72,33 @@ def main():
     if not a.author_name:
         run('git','var','GIT_AUTHOR_IDENT',cwd=parent)
         run('git','var','GIT_COMMITTER_IDENT',cwd=parent)
-    for role in ('main','plan','dev'):
-        print('CREATE',root/(a.name+'_'+role))
+    primary = root / (a.name + '_main')
+    role_parent = root / 'personal' / a.personal_name if a.target else root
+    plan = role_parent / ('plan' if a.target else a.name + '_plan')
+    dev = role_parent / ('dev' if a.target else a.name + '_dev')
+    destinations = [root/'AGENTS.md', root/'CLAUDE.md', primary, plan, dev]
+    if a.target:
+        destinations.append(role_parent)
+    for path in destinations:
+        setup_target.available(path)
+        print('CREATE', path)
+    print('REFS', a.release_branch, a.plan_branch, a.dev_branch)
     print('Create initial infrastructure commit, exact dev adoption, then activate local Git hooks. No remotes/push.')
     if not a.apply:
         print('적용 후 실제 역할 경로의 터미널 시작 안내가 표시됩니다.')
         print('Preview only; repeat with --apply.')
         return
-    root.mkdir()
-    primary=root/(a.name+'_main'); plan=root/(a.name+'_plan');dev=root/(a.name+'_dev')
+    if existing:
+        if setup_target.inspect(root)[0] or setup_target.personal.checked_path(root) != root:
+            raise ValueError('Selected target changed before apply')
+        for path in destinations:
+            setup_target.available(path)
+    else:
+        root.mkdir()
+    if a.target:
+        role_parent.mkdir(parents=True)
+    primary.mkdir()
+
     run('git','init','-b',a.release_branch,str(primary))
     if a.author_name:
         run('git','config','user.name',a.author_name,cwd=primary)
@@ -75,12 +107,17 @@ def main():
         '--plan-branch',a.plan_branch,'--dev-branch',a.dev_branch,'--release-branch',a.release_branch,
         '--protect','docs/planning','--protect','docs/architecture','--agent','both','--apply')
     workspace=(BASE/'assets/workspace/AGENTS.md.template').read_text()
+    if a.target:
+        for role,path in [('plan',plan),('dev',dev)]:
+            workspace = workspace.replace('{{PROJECT}}_'+role, str(path.relative_to(root)))
     for key,value in {'PROJECT':a.name,'PLAN_BRANCH':a.plan_branch,'DEV_BRANCH':a.dev_branch,
-        'RELEASE_BRANCH':a.release_branch,'PLAN_DIR_QUOTED':shlex.quote(a.name+'_plan'),
-        'DEV_DIR_QUOTED':shlex.quote(a.name+'_dev')}.items():
+        'RELEASE_BRANCH':a.release_branch,'PLAN_DIR_QUOTED':shlex.quote(str(plan.relative_to(root))),
+        'DEV_DIR_QUOTED':shlex.quote(str(dev.relative_to(root)))}.items():
         workspace=workspace.replace('{{'+key+'}}',value)
-    (root/'AGENTS.md').write_text(workspace)
-    (root/'CLAUDE.md').write_text('@AGENTS.md\n')
+    with (root/'AGENTS.md').open('x') as stream:
+        stream.write(workspace)
+    with (root/'CLAUDE.md').open('x') as stream:
+        stream.write('@AGENTS.md\n')
     (primary/'docs/process/workspace-AGENTS.md').write_text(workspace)
     (primary/'README.md').write_text('# '+a.name+'\n\nProject workspace initialized; no product work is approved.\n')
     (primary/'.gitignore').write_text('__pycache__/\n*.pyc\n.venv/\n.DS_Store\n')
@@ -92,9 +129,22 @@ def main():
     run(sys.executable,'scripts/contract_guard.py','adopt',sha,'--review-reference','Local workspace bootstrap infrastructure only; no product approval',cwd=dev)
     run('git','add','.harness/adopted-plan.json',cwd=dev)
     run('git','commit','-m','Record initial plan adoption',cwd=dev)
-    run(sys.executable,'scripts/contract_guard.py','install',cwd=dev)
+    if a.target:
+        run('git','config','--local','extensions.worktreeConfig','true',cwd=primary)
+        for path in (plan, dev):
+            run('git','config','--worktree','core.hooksPath','.githooks',cwd=path)
+    else:
+        run(sys.executable,'scripts/contract_guard.py','install',cwd=dev)
     run(sys.executable,'scripts/contract_guard.py','check',cwd=dev)
+    if a.target:
+        personal = setup_target.personal
+        mapping = dict(schema_version=1, name=a.personal_name, workspace=str(root), base=sha,
+                       branches=dict(plan=a.plan_branch, dev=a.dev_branch),
+                       paths=dict(plan=str(plan), dev=str(dev)), legacy=False)
+        personal.write_record(personal.common(primary)/'plan-dev-personal.json', mapping)
     print('Created',root,'adopted plan',sha)
+    if a.target:
+        print('첫 plan 대화를 유지하거나 기획 맥락을 인계하세요. 데스크톱 연결 안내: references/first-session.md')
     terminal_start.guidance({'plan': plan, 'dev': dev}, {'plan': a.plan_branch, 'dev': a.dev_branch},
                             a.host, a.host_observation)
 
