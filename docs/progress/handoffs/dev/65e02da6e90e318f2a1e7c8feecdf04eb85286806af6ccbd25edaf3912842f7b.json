@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P023-marketplace-release.md",
   "summary": "v0.2.10 released and public upgrades verified for both marketplaces",
   "next_action": "Review release URL, source and evidence",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T02:16:23.716879+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T02:16:54.013364+00:00",
+      "evidence": "Delivered exact release and public installation results to existing project plan chat"
     }
   ]
 }
