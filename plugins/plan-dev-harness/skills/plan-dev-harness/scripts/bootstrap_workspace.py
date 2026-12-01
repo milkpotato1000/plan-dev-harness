@@ -75,11 +75,14 @@ def main():
     if not a.author_name:
         run('git','var','GIT_AUTHOR_IDENT',cwd=parent)
         run('git','var','GIT_COMMITTER_IDENT',cwd=parent)
-    primary = root / (a.name + '_main')
+    root_main = bool(a.target) and (not existing or not any(root.iterdir()))
+    primary = root if root_main else root / (a.name + '_main')
     role_parent = root / 'personal' / a.personal_name if a.target else root
     plan = role_parent / ('plan' if a.target else a.name + '_plan')
     dev = role_parent / ('dev' if a.target else a.name + '_dev')
     destinations = [root/'AGENTS.md', root/'CLAUDE.md', primary, plan, dev]
+    if root_main:
+        destinations.remove(primary)
     if a.target:
         destinations.append(role_parent)
     for path in destinations:
@@ -92,6 +95,8 @@ def main():
         print('Preview only; repeat with --apply.')
         return
     if existing:
+        if root_main and any(root.iterdir()):
+            raise ValueError('Selected empty directory changed before apply')
         if setup_target.inspect(root)[0] or setup_target.personal.checked_path(root) != root:
             raise ValueError('Selected target changed before apply')
         for path in destinations:
@@ -100,7 +105,8 @@ def main():
         root.mkdir()
     if a.target:
         role_parent.mkdir(parents=True)
-    primary.mkdir()
+    if not root_main:
+        primary.mkdir()
 
     run('git','init','-b',a.release_branch,str(primary))
     if a.author_name:
@@ -117,13 +123,19 @@ def main():
         'RELEASE_BRANCH':a.release_branch,'PLAN_DIR_QUOTED':shlex.quote(str(plan.relative_to(root))),
         'DEV_DIR_QUOTED':shlex.quote(str(dev.relative_to(root)))}.items():
         workspace=workspace.replace('{{'+key+'}}',value)
-    with (root/'AGENTS.md').open('x') as stream:
-        stream.write(workspace)
-    with (root/'CLAUDE.md').open('x') as stream:
-        stream.write('@AGENTS.md\n')
+    if root_main:
+        workspace = workspace.replace(a.name+'_main/', './').replace('It is a workspace container;', 'The root is the release checkout;')
+    else:
+        with (root/'AGENTS.md').open('x') as stream:
+            stream.write(workspace)
+        with (root/'CLAUDE.md').open('x') as stream:
+            stream.write('@AGENTS.md\n')
     (primary/'docs/process/workspace-AGENTS.md').write_text(workspace)
     (primary/'README.md').write_text('# '+a.name+'\n\nProject workspace initialized; no product work is approved.\n')
     (primary/'.gitignore').write_text('__pycache__/\n*.pyc\n.venv/\n.DS_Store\n')
+    if root_main:
+        with (primary/'.gitignore').open('a') as stream:
+            stream.write('/personal/\n')
     run('git','add','AGENTS.md','CLAUDE.md','README.md','.gitignore','.harness','.githooks','scripts','docs',cwd=primary)
     run('git','commit','-m','Initialize plan/dev infrastructure',cwd=primary)
     sha=run('git','rev-parse','HEAD',cwd=primary)
@@ -149,6 +161,7 @@ def main():
     print('Created',root,'adopted plan',sha)
     if a.target:
         print('첫 plan 대화를 유지하거나 기획 맥락을 인계하세요. 데스크톱 연결 안내: references/first-session.md')
+    print('루트 역할 확인: python3', (primary/'scripts/project_root.py'), 'plan 또는 dev')
     terminal_start.guidance({'plan': plan, 'dev': dev}, {'plan': a.plan_branch, 'dev': a.dev_branch},
                             a.host, a.host_observation)
 

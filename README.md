@@ -385,3 +385,5 @@ codex plugin add plan-dev-harness@plan-dev-tools
 ```
 
 0.2.10에서는 프로젝트 설정 시 검토된 P의 plan → dev 자동 전달을 선택하고 나중에 조회·철회할 수 있습니다. [위임 설정과 인계 명령](references/first-session.md#plan에서-dev로-검토한-p-전달)
+
+개발판 0.2.11에서는 신규 개인 프로젝트 루트에서 plan/dev 역할을 선택하고, 배포 요청 시 검토·완료된 P만 main에 반영할 수 있습니다. [루트 진입 및 선별 배포](assets/docs/process/selective-deployment.md)

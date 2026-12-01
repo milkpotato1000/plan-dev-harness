@@ -101,6 +101,14 @@ class CodexMarketplaceTests(unittest.TestCase):
                 grant=json.loads(run(sys.executable,'-B',str(cache/SKILL/'scripts/handoff_grant.py'),
                                      '--repo',str(selected/'personal/tester/plan'),'status'))
                 self.assertEqual(grant['choice'],'allow')
+                role=json.loads(run(sys.executable,'-B',str(cache/SKILL/'scripts/project_root.py'),'dev',cwd=selected))
+                self.assertEqual(role['worktree'],str(selected/'personal/tester/dev'))
+                remote=selected.parent/('deploy-'+version+'.git')
+                run('git','init','--bare','-b','main',str(remote),cwd=selected)
+                run('git','remote','add','origin',str(remote),cwd=selected)
+                run('git','push','origin','main',cwd=selected)
+                self.assertIn('Nothing to deploy',run(sys.executable,'-B',str(cache/SKILL/'scripts/deploy_completed.py'),
+                                                       '--publish','--verify',sys.executable,'--version',cwd=selected))
                 self.assertEqual(before,(snapshot(manual),snapshot(project),run('git','rev-parse','HEAD',cwd=dev)))
                 return cache
             publish('0.0.1')

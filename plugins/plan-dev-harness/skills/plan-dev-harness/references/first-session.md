@@ -19,3 +19,5 @@ On Codex Desktop use `list_projects` and `list_threads`. The official `move_thre
 기존 설치에서는 최신 스킬 디렉터리의 `scripts/handoff_grant.py --repo PLAN_PATH status`를 Python으로 실행한다. 실제 사용자 선택에 따라 마지막 인자를 `allow` 또는 `revoke`로 바꾼다. 각 작업은 clone 로컬에 적용되며 재설치 없이 사용할 수 있다. 설치형 프로젝트에 최신 스크립트가 없으면 스킬에 포함된 최신 스크립트를 절대 경로로 호출한다. 철회 후 대기 중인 인계도 새로 발송할 수 없다. 나중에 설정한 경우 검토 SHA와 문서를 사용자에게 표시해 수동 전달한다.
 
 일상 인계 시 기존 역할 등록과 실제 세션을 확인한 뒤, 최신 `scripts/session_handoff.py --repo PLAN_PATH --host codex --event EVENT_PATH --host-observation OBSERVATION` 또는 Claude의 `--host claude`를 사용한다. 등록한 WORK_READY 위임은 자동 조회한다. 공식 host 전송 직전에 같은 preflight를 다시 실행하고 현재 수신자·세대·grant를 대조한다. Claude relay도 같은 방법으로 권한을 재검사한다. 수신한 dev는 로컬 위임과 현재 업무를 확인해 안전한 경계에서 정확 SHA를 채택한다. 역할 중지, OPEN, 권한 거부와 불명 상태는 기존 규칙을 따른다. 결정 회신이나 역방향 인계는 해당 방향의 기존 사용자 승인 근거를 명시한다.
+
+New empty personal projects place main at the root. From the same root select `scripts/project_root.py plan` or `scripts/project_root.py dev`. See [role entry and deployment](../assets/docs/process/selective-deployment.md) for verified session start and existing split layouts.

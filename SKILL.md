@@ -144,3 +144,5 @@ python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVEN
 중복 키와 불명확한 결과는 수신 기록을 검토해야 합니다. 수신 세션의 hold 또는
 refuse 정책이 적용됩니다. 현재 실제 환경에서는 도구 노출과 사전 거부를 확인했고
 첫 P901의 수신과 후속 인계는 검증 중입니다.
+
+For a role request at a common project root, run this skill's `scripts/project_root.py plan` or `dev` from that root. Use the resolved worktree for every command and edit. Preserve the user's explicit role. For “배포해줘”, resolve the configured release target and use the installed `scripts/deploy_completed.py --publish --verify ...` with the actual project checks. [Root entry, review record and selective deployment](assets/docs/process/selective-deployment.md) describes the verified candidate and recovery procedure.

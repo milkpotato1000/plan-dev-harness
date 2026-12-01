@@ -144,3 +144,5 @@ review gateway with one request key; no duplicate user completion questions.
 See `docs/process/worker-adapters.md` and `python3 scripts/worker_doctor.py --json` in the selected child.
 
 Session registration (0.2.5): after explicit project-local setup, official lifecycle hooks observe roles/identities only. Read the installed docs/process/session-registration.md in the role worktree. Registration/reconnection is not approval, delivery or resume; preserve single writer, current P, stops and OPEN decisions. Missing/stale/conflicting host evidence stays pending; no sequential fallback or automatic new worker.
+
+When starting plan or dev from the project root, resolve the explicit role with scripts/project_root.py. Pin commands and edits to the verified role worktree. For a user's main deployment request follow docs/process/selective-deployment.md and publish only reviewed completed work.

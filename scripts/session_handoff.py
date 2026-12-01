@@ -33,7 +33,8 @@ def check_controls(cfg):
     for role in ('plan','dev'):
         worktree=Path(cfg['roles'][role]['worktree'])
         check=subprocess.run([sys.executable,'-B','scripts/work_queue.py','--owner','all','--json'],cwd=worktree,capture_output=True,text=True,timeout=5)
-        if check.returncode:raise ValueError('Queue became unavailable')
+        if check.returncode:
+            raise ValueError(role+' queue unavailable: '+(check.stderr or check.stdout).strip())
         queue=json.loads(check.stdout)
         if queue.get('paused_sessions') or queue.get('pending_decisions'):
             raise ValueError('Stop/OPEN appeared after preflight')

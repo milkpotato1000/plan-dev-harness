@@ -99,6 +99,14 @@ class MarketplaceTests(unittest.TestCase):
                 grant=json.loads(run(sys.executable,'-B',str(installed/'scripts/handoff_grant.py'),
                                      '--repo',str(selected/'personal/tester/plan'),'status',cwd=project))
                 self.assertEqual(grant['choice'],'allow')
+                role=json.loads(run(sys.executable,'-B',str(installed/'scripts/project_root.py'),'dev',cwd=selected))
+                self.assertEqual(role['worktree'],str(selected/'personal/tester/dev'))
+                remote=selected.parent/('deploy-'+version+'.git')
+                run('git','init','--bare','-b','main',str(remote),cwd=selected)
+                run('git','remote','add','origin',str(remote),cwd=selected)
+                run('git','push','origin','main',cwd=selected)
+                self.assertIn('Nothing to deploy',run(sys.executable,'-B',str(installed/'scripts/deploy_completed.py'),
+                                                       '--publish','--verify',sys.executable,'--version',cwd=selected))
                 self.assertEqual(run('git','branch','--show-current',cwd=selected/'personal/tester/dev').strip(),
                                  'personal/tester/dev')
                 for link in re.findall(r'\]\(([^)]+)\)', (installed/'SKILL.md').read_text()):
