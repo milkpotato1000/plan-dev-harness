@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P030-personal-push.md",
   "summary": "P030 committed verification and installation results.",
   "next_action": "Review committed results, scope and limits using the existing common key.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T09:31:05.981296+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T09:31:38.724924+00:00",
+      "evidence": "Delivered the P030 results, exact source, four remote refs and collision evidence to the authorized plan chat."
     }
   ]
 }
