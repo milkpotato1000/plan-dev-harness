@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -88,6 +89,17 @@ class MarketplaceTests(unittest.TestCase):
                 run(sys.executable,'-B',str(cache/SKILL/'scripts/bootstrap_workspace.py'),
                     '--parent',str(base),'--name','preview',cwd=project)
                 self.assertFalse((base/'preview').exists())
+                installed = cache / SKILL
+                for link in re.findall(r'\]\(([^)]+)\)', (installed/'SKILL.md').read_text()):
+                    target = link.split('#')[0]
+                    if target and '://' not in target:
+                        self.assertTrue((installed/target).is_file(),target)
+                sample = base / ('install-' + version)
+                run('git','init','-b','plan',str(sample))
+                run(sys.executable,'-B',str(installed/'scripts/install_harness.py'),'--repo',str(sample),
+                    '--protect','specs','--agent','both','--apply',cwd=project)
+                self.assertEqual(json.loads((sample/'.harness/installation.json').read_text())['version'],version)
+                self.assertTrue((sample/'docs/planning/plans/_TEMPLATE.md').is_file())
                 self.assertEqual(before,(snapshot(project),snapshot(manual_parent),run('git','rev-parse','HEAD',cwd=project)))
                 return cache
 
