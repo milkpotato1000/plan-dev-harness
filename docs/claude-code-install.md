@@ -2,7 +2,7 @@
 
 ## 자체 마켓플레이스에서 설치하기
 
-공개 v0.2.9 카탈로그를 다음 명령으로 등록하고 설치하세요. macOS의 Claude Code 2.1.333에서 검증했습니다. 하네스 CLI에는 Python 3.9 이상과 Git 2.31 이상이 필요합니다.
+공개 v0.2.10 카탈로그를 다음 명령으로 등록하고 설치하세요. macOS의 Claude Code 2.1.333에서 검증했습니다. 하네스 CLI에는 Python 3.9 이상과 Git 2.31 이상이 필요합니다.
 
 ```sh
 claude plugin marketplace add milkpotato1000/plan-dev-harness
@@ -25,11 +25,11 @@ claude plugin update plan-dev-harness@plan-dev-tools
 
 프로젝트에 이미 설치한 `scripts/`와 `.harness/`는 프로젝트에서 별도로 업그레이드합니다. 프로젝트의 기존 installer 옵션으로 `install_harness.py --upgrade`를 먼저 미리보고, 현장 수정과 중지를 보존한 뒤 정확한 검토 커밋을 채택하세요. [프로젝트 사용 안내](../references/usage.md)
 
-## v0.2.9 고정 수동 설치
+## v0.2.10 고정 수동 설치
 
-이 안내는 2026-12-01 배포 `v0.2.9`을 고정해 설치합니다.
-[정식 릴리스](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.9) ·
-[태그 소스](https://github.com/milkpotato1000/plan-dev-harness/tree/v0.2.9).
+이 안내는 2026-12-01 배포 `v0.2.10`을 고정해 설치합니다.
+[정식 릴리스](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.10) ·
+[태그 소스](https://github.com/milkpotato1000/plan-dev-harness/tree/v0.2.10).
 수동 설치에서는 공통 SKILL.md와 Python CLI를 고정 태그에서 복사합니다.
 
 ## 준비
@@ -54,17 +54,17 @@ git --version
 
 ```sh
 mkdir -p "$HOME/tools"
-git clone --branch v0.2.9 --single-branch \
+git clone --branch v0.2.10 --single-branch \
   https://github.com/milkpotato1000/plan-dev-harness.git \
-  "$HOME/tools/plan-dev-harness-v0.2.9"
-cd "$HOME/tools/plan-dev-harness-v0.2.9"
+  "$HOME/tools/plan-dev-harness-v0.2.10"
+cd "$HOME/tools/plan-dev-harness-v0.2.10"
 
 git describe --tags --exact-match
 cat VERSION
 python3 scripts/install_skill.py --agent claude
 ```
 
-예상 버전은 `v0.2.9`과 `0.2.9`입니다. 마지막 명령은 **미리보기**이며 파일을 쓰지 않습니다.
+예상 버전은 `v0.2.10`과 `0.2.10`입니다. 마지막 명령은 **미리보기**이며 파일을 쓰지 않습니다.
 출력의 `CREATE .../.claude/skills/plan-dev-harness` 목적지를 확인한 뒤 적용합니다.
 
 ```sh
@@ -74,7 +74,7 @@ test -f "$HOME/.claude/skills/plan-dev-harness/SKILL.md"
 python3 "$HOME/.claude/skills/plan-dev-harness/scripts/bootstrap_workspace.py" --help
 ```
 
-`VERSION`은 `0.2.9`, 도움말 명령은 exit 0이어야 합니다. 설치기는 스크립트·템플릿·참고 문서를
+`VERSION`은 `0.2.10`, 도움말 명령은 exit 0이어야 합니다. 설치기는 스크립트·템플릿·참고 문서를
 함께 복사하므로 소스 clone을 나중에 다른 위치로 옮겨도 설치 사본의 CLI를 사용할 수 있습니다.
 같은 명령을 다시 적용하면 같은 파일 집합과 바이트인 경우 `KEEP identical skill`을 출력합니다.
 
@@ -136,12 +136,12 @@ cat "/absolute/company project/.claude/skills/plan-dev-harness/VERSION"
 ## 검증 범위
 
 macOS에서 Python/Git CLI와 격리된 설치의 preview·apply·VERSION·독립 실행·KEEP·충돌 보존을
-검증합니다. 릴리스 발행 후 공개 `v0.2.9` clone으로 같은 설치 경로를 다시 검증합니다.
+검증합니다. 릴리스 발행 후 공개 `v0.2.10` clone으로 같은 설치 경로를 다시 검증합니다.
 Linux/WSL에는 같은 POSIX 절차를 안내하지만 이번 릴리스에서 직접 실행하지 않았습니다.
 Native Windows, 실제 회사 Claude Code 로그인·조직 정책·실제 모델 대화는 미검증입니다.
 회사 네트워크 차단이나 스킬 허용 여부를 설치 성공만으로 보장하지 않습니다.
 
-[릴리스 변경·한계](releases/v0.2.9.md) · [실제 인계 검증 기록](verification/P011/final.md).
+[릴리스 변경·한계](releases/v0.2.10.md) · [실제 인계 검증 기록](verification/P011/final.md).
 
 ## 독립 plan/dev 세션
 
@@ -181,8 +181,12 @@ python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVEN
 중복 키와 불명확한 결과는 수신 기록을 검토해야 합니다. 수신 세션의 hold 또는
 refuse 정책이 적용됩니다. macOS의 Claude Code 2.1.332와 Claude Agent SDK 0.2.189에서 기존 plan의 수신, 후속 dev 인계와 정확한 채택·완료를 확인했습니다. P009의 작업 중 후속 수신 시점과 P010의 전체 재접속 및 Codex 두 세션 전달은 미검증입니다.
 
-## 공동 저장소 개인 설정 (0.2.9)
+## 공동 저장소 개인 설정 (0.2.10)
 
 팀원이 일반 clone에서 Claude Code를 열면 팀의 feature 브랜치와 PR 절차를 따릅니다.
 하네스 사용을 선택한 사람만 설치된 `scripts/personal_workspace.py --repo "$PWD"`로
 이름과 경로를 확인하고 개인 plan/dev를 만듭니다. [설정과 기존 설치 연결 방법](../assets/docs/process/personal-workspace.md)
+
+## 검토한 P의 자동 전달 설정
+
+프로젝트 적용 시 `--plan-to-dev allow` 또는 `--plan-to-dev later`를 선택하세요. 기존 쌍의 상태와 철회는 [설정 안내](../references/first-session.md#plan에서-dev로-검토한-p-전달)를 따르세요.

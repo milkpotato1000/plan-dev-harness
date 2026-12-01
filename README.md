@@ -5,8 +5,8 @@ Git worktree로 plan/dev를 분리하고, 준비된 P카드와 정확한 계획 
 새 요구 접수부터 검증 증거·완료 처리까지 파일로 남겨 도구를 바꿔도 같은 작업을 이어갈 수 있습니다.
 
 Python 표준 라이브러리 + Git만 사용합니다. 계정 토큰, API 키, MCP 서버, 유료 모델 호출이 설치에 필요하지 않습니다.
-정식 배포는 **0.2.9 / MIT**, 배포일은 **2026-12-01 (Asia/Seoul)**.
-[정식 릴리스 v0.2.9](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.9)과
+정식 배포는 **0.2.10 / MIT**, 배포일은 **2026-12-01 (Asia/Seoul)**.
+[정식 릴리스 v0.2.10](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.10)과
 [회사 Claude Code 설치 안내](docs/claude-code-install.md)를 제공합니다. Python **3.9 이상**, Git **2.31 이상**, POSIX shell 환경을 대상으로 합니다.
 macOS에서 실제 검증했습니다. Linux/WSL 사용 절차는 같지만 이 릴리스에서 직접 검증하지 않았고,
 네이티브 Windows 지원은 확인하지 않았습니다. 모델이 모든 규칙을 준수한다고 보장하는 도구는 아닙니다.
@@ -39,7 +39,7 @@ claude plugin update plan-dev-harness@plan-dev-tools
 ## 공동 저장소에서 개인 plan/dev 사용하기
 
 동료는 clone 후 평소처럼 feature 브랜치에서 작업하고 팀 통합 브랜치로 PR을 엽니다.
-개인 하네스를 원하는 사람은 0.2.9이 설치된 clone에서 다음 명령으로 이름을 입력하고 경로와 브랜치를 확인합니다.
+개인 하네스를 원하는 사람은 0.2.10이 설치된 clone에서 다음 명령으로 이름을 입력하고 경로와 브랜치를 확인합니다.
 
 ```sh
 python3 -B scripts/personal_workspace.py --repo "$PWD"
@@ -111,24 +111,24 @@ dev에 푸시한 상태, GitHub 기본 브랜치에 보이는 상태를 각각 �
 같은 세션이 이미 읽은 지침까지 자동 교체됐다고 가정하지 말고 새 세션에서 재확인하세요.
 위 0.2.1·0.2.2 변경은 v0.2.3에 함께 배포됐습니다. 중간 버전별 GitHub Release를 발행했다는 뜻은 아닙니다.
 
-## 회사 Claude Code에 v0.2.9 설치
+## 회사 Claude Code에 v0.2.10 설치
 
 수동 설치에서는 같은 SKILL.md와 Python CLI를 고정 태그에서 복사합니다.
 공개 소스를 고정 태그로 내려받아 개인 스킬 위치에 설치합니다. 아래 clone 목적지는 없어야 합니다.
 
 ```sh
 mkdir -p "$HOME/tools"
-git clone --branch v0.2.9 --single-branch \
+git clone --branch v0.2.10 --single-branch \
   https://github.com/milkpotato1000/plan-dev-harness.git \
-  "$HOME/tools/plan-dev-harness-v0.2.9"
-cd "$HOME/tools/plan-dev-harness-v0.2.9"
+  "$HOME/tools/plan-dev-harness-v0.2.10"
+cd "$HOME/tools/plan-dev-harness-v0.2.10"
 python3 scripts/install_skill.py --agent claude
 # 미리보기의 목적지를 확인한 뒤 적용
 python3 scripts/install_skill.py --agent claude --apply
 cat "$HOME/.claude/skills/plan-dev-harness/VERSION"
 ```
 
-`0.2.9`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
+`0.2.10`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
 기존 설치와 같으면 `KEEP`, 다르면 기존 파일을 보존하고 거절합니다. `install_skill.py`에는
 `--upgrade`가 없습니다. [프로젝트 범위 설치·충돌 처리·확인 방법](docs/claude-code-install.md)을 따르세요.
 공개 소스 다운로드와 이 설치에는 별도 GitHub 토큰이나 MCP 연결이 필요하지 않습니다.
@@ -137,8 +137,8 @@ Claude Code 계정·회사 네트워크 및 조직의 스킬 허용 정책은 �
 ## 빠른 시작: 새 프로젝트
 
 ```sh
-git clone --branch v0.2.9 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.9
-cd plan-dev-harness-v0.2.9
+git clone --branch v0.2.10 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.10
+cd plan-dev-harness-v0.2.10
 mkdir -p "$HOME/projects"
 python3 scripts/bootstrap_workspace.py --parent "$HOME/projects" --name demo
 # 출력 경로를 확인한 뒤 적용 (parent는 먼저 존재해야 합니다)
@@ -307,7 +307,7 @@ install_skill.py에는 --upgrade가 없습니다. Codex 기본 ~/.agents/skills�
 
 ## 독립 plan/dev worker
 
-0.2.9에는 독립 plan/dev 세션과 읽기 전용 worker 진단이 포함됩니다.
+0.2.10에는 독립 plan/dev 세션과 읽기 전용 worker 진단이 포함됩니다.
 [독립 Claude worker 설정](references/claude-workers.md)을 읽고 프로젝트 로컬 preview 후 설치하세요.
 Plan은 실행 승인을 기록하고 독립 dev에 전달한 뒤 다음 기획으로 돌아갑니다. Dev는 정확 SHA를
 내부 수신·적용해 순차 실행하며 사용자에게 채택 문장을 다시 요구하지 않습니다. 연결이 없거나
@@ -384,4 +384,4 @@ codex plugin marketplace add https://github.com/milkpotato1000/plan-dev-harness.
 codex plugin add plan-dev-harness@plan-dev-tools
 ```
 
-개발판 0.2.10에서는 프로젝트 설정 시 검토된 P의 plan → dev 자동 전달을 선택하고 나중에 조회·철회할 수 있습니다. [위임 설정과 인계 명령](references/first-session.md#plan에서-dev로-검토한-p-전달)
+0.2.10에서는 프로젝트 설정 시 검토된 P의 plan → dev 자동 전달을 선택하고 나중에 조회·철회할 수 있습니다. [위임 설정과 인계 명령](references/first-session.md#plan에서-dev로-검토한-p-전달)
