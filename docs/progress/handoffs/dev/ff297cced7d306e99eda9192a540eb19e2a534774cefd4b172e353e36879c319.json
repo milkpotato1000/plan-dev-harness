@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P017-claude-marketplace.md",
   "summary": "P017-claude-marketplace candidate, actual two-version CLI verification and manual preservation",
   "next_action": "Review acceptance evidence; P018 proceeds from this boundary.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T00:43:36.735673+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T00:44:04.940223+00:00",
+      "evidence": "Committed P017 candidate report and verification hash delivered to existing plan chat."
     }
   ]
 }
