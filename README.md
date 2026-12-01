@@ -180,7 +180,7 @@ python3 scripts/install_skill.py --agent claude
 프로젝트 한정 설치는 `--skills-dir "/absolute/project/.agents/skills"` 또는
 `--skills-dir "/absolute/project/.claude/skills"`로 지정합니다. 스크립트·템플릿까지 독립 복사하므로
 원본 배포 저장소를 옮겨도 설치된 스킬은 실행할 수 있습니다. 기존의 다른 버전/수정된 스킬은 보존하고 중단합니다.
-Codex는 공통 스킬 설치를 사용하며 Claude Code는 자체 마켓플레이스 설치도 지원합니다.
+정식 v0.2.8의 Codex 설치는 위 Python 스킬 설치를 사용합니다. Codex 마켓플레이스 개발판은 아래 방법으로 사용할 수 있습니다.
 
 Codex에서는 `$plan-dev-harness`, Claude Code에서는 `/plan-dev-harness`로 요청할 수 있습니다.
 새 세션에서 스킬/프로젝트 규칙을 읽었는지 확인하세요. 도구별 권한·sandbox·조직 정책은 별도로 적용됩니다.
@@ -353,3 +353,22 @@ python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVEN
 refuse 정책이 적용됩니다. macOS의 Claude Code 2.1.332와 Claude Agent SDK 0.2.189에서 기존 plan의 수신, 후속 dev 인계와 정확한 채택·완료를 확인했습니다. P009의 작업 중 후속 수신 시점과 P010의 전체 재접속 및 Codex 두 세션 전달은 미검증입니다.
 
 새 프로젝트와 기존 빈 폴더 설정 예시, 첫 plan 대화와 dev 세션 연결 방법은 [설치 대상 선택](references/first-session.md)을 참조하세요.
+
+## Codex 마켓플레이스 개발판
+
+Codex CLI 0.160.1에서 개발 브랜치의 카탈로그를 등록하고 설치합니다.
+
+```sh
+codex plugin marketplace add milkpotato1000/plan-dev-harness --ref dev
+codex plugin add plan-dev-harness@plan-dev-tools
+codex plugin list --marketplace plan-dev-tools --json
+```
+
+Codex에서 `$plan-dev-harness:plan-dev-harness`를 선택하고 프로젝트 설치를 요청하세요. 기존 수동 설치를 사용하는 경우 사용자 수정본을 보관하고 플러그인의 전체 호출 이름을 선택하세요. 수동 스킬은 기존 경로에서 계속 사용할 수 있습니다.
+
+```sh
+codex plugin marketplace upgrade plan-dev-tools
+codex plugin list --marketplace plan-dev-tools --json
+```
+
+CLI 0.160.1에서는 Git 카탈로그를 갱신할 때 이미 설치한 플러그인의 버전 변경도 캐시에 반영됐습니다. 목록의 설치 버전과 활성 상태를 확인하세요. 실제 설치·갱신과 스킬 발견은 CLI 및 app-server에서 검증했습니다. Desktop 화면에서 설치하거나 갱신하는 과정은 이번 검증 범위 밖입니다.

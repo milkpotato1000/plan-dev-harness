@@ -1,0 +1,12 @@
+{
+  "name": "plan-dev-tools",
+  "interface": {"displayName": "Plan/dev tools"},
+  "plugins": [
+    {
+      "name": "plan-dev-harness",
+      "source": {"source": "local", "path": "./plugins/plan-dev-harness"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Developer Tools"
+    }
+  ]
+}

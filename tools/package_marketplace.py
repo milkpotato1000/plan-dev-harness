@@ -20,6 +20,9 @@ def main():
                     description='Set up and maintain a Git-based plan/dev workspace.',
                     author={'name': 'milkpotato1000'}, license='MIT')
     expected[Path('.claude-plugin/plugin.json')] = (json.dumps(manifest, indent=2) + '\n').encode()
+    codex = dict(manifest, skills='./skills/',
+                 interface=dict(displayName='Plan/dev harness', shortDescription='Set up linked plan/dev worktrees'))
+    expected[Path('.codex-plugin/plugin.json')] = (json.dumps(codex, indent=2) + '\n').encode()
     for relative, raw in expected.items():
         target = plugin / relative
         if args.write:
