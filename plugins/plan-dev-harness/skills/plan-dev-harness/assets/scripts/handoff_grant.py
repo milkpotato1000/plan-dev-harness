@@ -40,7 +40,10 @@ def pair(repo):
         hits = [r['worktree'] for r in trees if r.get('branch') == 'refs/heads/' + branch]
         if len(hits) != 1 or (profile and hits[0] != profile['paths'][role]):
             raise ValueError('Verify the existing plan/dev pair before configuring delivery')
-        paths[role] = hits[0]
+        actual, shared, current = registry.repository(hits[0])
+        if shared != common or current != branch:
+            raise ValueError('Role worktree binding changed')
+        paths[role] = str(actual)
     return dict(project=registry.project_id(common), personal=profile['name'] if profile else None,
                 paths=paths, branches=branches)
 
@@ -55,7 +58,7 @@ def configure(repo, choice):
         if record and record['choice'] == 'allow' and reference != record['reference']:
             raise ValueError('Clone-local work grant changed')
         return dict(pair=binding, choice=record['choice'] if record else 'unset',
-                    source='plan', target='dev', kind='WORK_READY',
+                    source='plan', target='dev', kind='WORK_READY', selected_at=record['selected_at'] if record else None,
                     reference=reference if not record or record['choice']=='allow' else '')
     with registry.locked(location(repo)):
         record = read(repo)
@@ -65,15 +68,16 @@ def configure(repo, choice):
                 (choice != 'allow' or local_reference(repo) == record['reference']))):
             return record
         reference = local_reference(repo)
-        if choice == 'allow':
-            if not reference:
-                reference = PREFIX + uuid.uuid4().hex
-                personal.git(repo,'config','--local',KEY,reference)
+        create_reference = choice == 'allow' and not reference
+        if create_reference:
+            reference = PREFIX + uuid.uuid4().hex
+        if choice == 'revoke' and reference.startswith(PREFIX):
+            personal.git(repo,'config','--local','--unset',KEY)
         result = dict(pair=binding, choice=choice, source='plan', target='dev', kind='WORK_READY',
                       reference=reference if choice=='allow' else '', selected_at=registry.moment().isoformat())
         registry.atomic_json(location(repo)/'work-grant.json',result)
-        if choice == 'revoke' and reference.startswith(PREFIX):
-            personal.git(repo,'config','--local','--unset',KEY)
+        if create_reference:
+            personal.git(repo,'config','--local',KEY,reference)
         return result
 
 

@@ -111,8 +111,8 @@ class HandoffGrantTests(unittest.TestCase):
         self.assertIsNone(handoff_grant.read(f.root/'clone'))
         with self.assertRaises(ValueError):
             handoff_grant.resolve(f.root/'clone',roles,'plan','dev','WORK_READY',reference)
-        f.git('merge','--no-commit',sha,cwd=f.dev)
-        f.adopt(sha)
+        f.git('merge','--no-commit',packet['exact_commit'],cwd=f.dev)
+        f.adopt(packet['exact_commit'])
         f.run_cmd('python3','scripts/workflow_control.py','pause','--scope','role','--request','Fixture dev stop',cwd=f.dev)
         with self.assertRaises(ValueError):
             session_handoff.prepare(f.plan,host,str(event),None,rows)
