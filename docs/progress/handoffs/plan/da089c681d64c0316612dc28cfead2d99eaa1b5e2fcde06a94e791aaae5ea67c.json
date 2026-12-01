@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "03977311284d3fc566ef035c0941f3d2fb0b1083",
+  "document": "docs/planning/plans/P025.md",
+  "summary": "P024 검증 후 정식 발행",
+  "next_action": "P024 완료 후 후보 검증 및 양쪽 공개 배포",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T05:11:58.444251+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
