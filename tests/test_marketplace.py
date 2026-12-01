@@ -95,7 +95,7 @@ class MarketplaceTests(unittest.TestCase):
                 run(sys.executable,'-B',str(installed/'scripts/bootstrap_workspace.py'),
                     '--target','current','--directory',str(selected),'--personal-name','tester',
                     '--author-name','Fixture','--author-email','test@example.invalid',
-                    '--confirm-path',str(selected),'--apply','--plan-to-dev','allow','--dev-to-plan','allow',cwd=project)
+                    '--confirm-path',str(selected),'--apply','--connection','connect',cwd=project)
                 grant=json.loads(run(sys.executable,'-B',str(installed/'scripts/handoff_grant.py'),
                                      '--repo',str(selected/'personal/tester/plan'),'status',cwd=project))
                 self.assertEqual(grant['choice'],'allow')

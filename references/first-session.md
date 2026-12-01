@@ -14,7 +14,7 @@ On Codex Desktop use `list_projects` and `list_threads`. The official `move_thre
 
 ## plan에서 dev로 검토한 P 전달
 
-프로젝트와 개인 역할 쌍을 정한 뒤 사용자에게 “이 프로젝트에서 plan이 채택한 P를 dev로 자동 전달하고, dev가 별도 채택 입력 없이 진행하도록 허용할까요?”라고 묻고 **허용** 또는 **나중에 설정**을 받는다. 현재 쌍에 대한 답이 있으면 그대로 사용한다. CLI에서는 실제 적용 단계에서 선택하며 대화형 호스트는 적용 인자에 `--plan-to-dev allow` 또는 `--plan-to-dev later`를 전달한다. 미리보기와 비대화형 미지정은 위임을 만들지 않는다. 허용 범위는 해당 clone의 확인된 plan에서 독립 dev로 검토 완료된 P의 정확 커밋을 인계하는 일이다.
+역할 쌍이 정해지면 연결하기 또는 나중에를 한 번 선택한다. [양방향 연결과 건별 처리](connection.md)
 
 기존 설치에서는 최신 스킬 디렉터리의 `scripts/handoff_grant.py --repo PLAN_PATH status`를 Python으로 실행한다. 실제 사용자 선택에 따라 마지막 인자를 `allow` 또는 `revoke`로 바꾼다. 각 작업은 clone 로컬에 적용되며 재설치 없이 사용할 수 있다. 설치형 프로젝트에 최신 스크립트가 없으면 스킬에 포함된 최신 스크립트를 절대 경로로 호출한다. 철회 후 대기 중인 인계도 새로 발송할 수 없다. 나중에 설정한 경우 검토 SHA와 문서를 사용자에게 표시해 수동 전달한다.
 
@@ -22,4 +22,4 @@ On Codex Desktop use `list_projects` and `list_threads`. The official `move_thre
 
 New empty personal projects place main at the root. From the same root select `scripts/project_root.py plan` or `scripts/project_root.py dev`. See [role entry and deployment](../assets/docs/process/selective-deployment.md) for verified session start and existing split layouts.
 
-dev 결과 자동 전달은 별도 설치 선택 `--dev-to-plan allow|later`로 설정한다. [수신함과 기존 프로젝트 설정](result-inbox.md)
+기존 방향별 CLI 옵션 `--dev-to-plan allow|later`로 설정한다. [수신함과 기존 프로젝트 설정](result-inbox.md)

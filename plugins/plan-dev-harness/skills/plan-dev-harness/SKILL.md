@@ -26,7 +26,7 @@ Use the installed bootstrap's `--target inspect`, then preview `--target new` or
 `--target current` with the selected absolute directory and personal name. Show
 the exact destination before applying. Preserve the user's initial planning context.
 
-After selecting the exact project and plan/dev pair, ask once: “이 프로젝트에서 plan이 채택한 P를 dev로 자동 전달하고, dev가 별도 채택 입력 없이 진행하도록 허용할까요?” Offer 허용 or 나중에 설정. Pass the human's choice to the bootstrap apply command as `--plan-to-dev allow` or `--plan-to-dev later`. Reuse an explicit answer for this pair. If the user deferred, use manual handoff. Read [local delegation](references/first-session.md#plan에서-dev로-검토한-p-전달) for existing installations and actual dispatch.
+After selecting the role pair, ask once whether to connect both directions. Pass the user choice as `--connection connect` or `--connection later`. For deferred directions use the single-case plan command. [Setup and manual communication](references/connection.md)
 
 For a personal pair in a shared repository, default to ordinary feature/PR work until opt-in.
 Ask “개인 브랜치에 사용할 이름” once, unless provided or already saved. Pass the answer
@@ -147,4 +147,4 @@ refuse 정책이 적용됩니다. 현재 실제 환경에서는 도구 노출과
 
 For a role request at a common project root, run this skill's `scripts/project_root.py plan` or `dev` from that root. Use the resolved worktree for every command and edit. Preserve the user's explicit role. For “배포해줘”, resolve the configured release target and use the installed `scripts/deploy_completed.py --publish --verify ...` with the actual project checks. [Root entry, review record and selective deployment](assets/docs/process/selective-deployment.md) describes the verified candidate and recovery procedure.
 
-For independent dev result reporting, use the separate project-local dev→plan choice. On plan turns check the durable result inbox and use the current conversation to choose when to present its evidence. On dev completion or an OPEN decision, commit the report and deliver the returned version through the authorized existing peer. [Report and review commands](references/result-inbox.md)
+For independent dev result reporting, use the verified project connection or existing directional choice. On plan turns check the durable result inbox and use the current conversation to choose when to present its evidence. On dev completion or an OPEN decision, commit the report and deliver the returned version through the authorized existing peer. [Report and review commands](references/result-inbox.md)

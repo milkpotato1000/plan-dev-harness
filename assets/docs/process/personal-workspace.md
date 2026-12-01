@@ -20,4 +20,4 @@
 호스트가 공식 도구로 관찰한 결과를 제공하는 경우 `--host-observation FILE`로 읽을 수 있다.
 기존 host/source/observed_at/sessions 형식에 정확한 절대 경로의 `worktrees` 객체(plan, dev)를 포함한다. 그 두 경로에서 해당 호스트의 전체 세션을 확인한 경우에만 `complete`를 true로 기록한다. 목록을 볼 수 없거나 일부만 보이면 생략한다. 시작 안내는 읽기 전용이며 세션을 자동으로 열지 않는다.
 
-검토된 P 자동 전달은 개인 설정 적용 시 `--plan-to-dev allow` 또는 `--plan-to-dev later`로 선택한다. 이미 구성한 쌍에서는 `python3 scripts/handoff_grant.py --repo PLAN_PATH status`로 상태를 확인하고 마지막 인자를 `allow` 또는 `revoke`로 바꿔 설정한다. Git config의 참조만 수동 복사해 쌍의 위임을 만들 수 없다.
+양방향 연결은 개인 설정 적용 시 `--connection connect|later`로 선택한다. 기존 방향별 옵션은 `--plan-to-dev allow` 또는 `--plan-to-dev later`로 선택한다. 이미 구성한 쌍에서는 `python3 scripts/handoff_grant.py --repo PLAN_PATH status`로 상태를 확인하고 마지막 인자를 `allow` 또는 `revoke`로 바꿔 설정한다. Git config의 참조만 수동 복사해 쌍의 위임을 만들 수 없다.

@@ -25,6 +25,7 @@ def main():
     import handoff_grant
     p = argparse.ArgumentParser(description=__doc__)
     terminal_start.add_options(p)
+    p.add_argument('--connection',choices=('connect','later'))
     p.add_argument('--dev-to-plan', choices=('allow', 'later'))
     p.add_argument('--plan-to-dev', choices=('allow', 'later'))
     p.add_argument('--target', choices=('inspect','new','current','cancel'))
@@ -40,6 +41,8 @@ def main():
     p.add_argument('--author-email')
     p.add_argument('--apply', action='store_true')
     a = p.parse_args()
+    if a.connection and (a.plan_to_dev or a.dev_to_plan):
+        p.error('Choose either paired or directional setup flags')
     import setup_target
     if a.target:
         selection = setup_target.select(a)
@@ -158,8 +161,8 @@ def main():
                        branches=dict(plan=a.plan_branch, dev=a.dev_branch),
                        paths=dict(plan=str(plan), dev=str(dev)), legacy=False)
         personal.write_record(personal.common(primary)/'plan-dev-personal.json', mapping)
-    handoff_grant.setup(plan, a.plan_to_dev)
-    handoff_grant.setup_results(plan, a.dev_to_plan)
+    import role_connection
+    role_connection.setup(plan, a)
     print('Created',root,'adopted plan',sha)
     if a.target:
         print('첫 plan 대화를 유지하거나 기획 맥락을 인계하세요. 데스크톱 연결 안내: references/first-session.md')

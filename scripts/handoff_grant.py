@@ -49,6 +49,12 @@ def pair(repo):
 
 
 def configure(repo, choice):
+    import role_connection as connection
+    combined = connection.saved(repo,verify=choice!='revoke')
+    if combined:
+        if choice != 'status':
+            combined = connection.select(repo,choice,connection.WORK)
+        return combined['directions'][connection.WORK]
     binding = pair(repo)
     if choice == 'status':
         record = read(repo)
@@ -61,6 +67,8 @@ def configure(repo, choice):
                     source='plan', target='dev', kind='WORK_READY', selected_at=record['selected_at'] if record else None,
                     reference=reference if not record or record['choice']=='allow' else '')
     with registry.locked(location(repo)):
+        if connection.filename(repo).exists():
+            raise ValueError('Connection changed; recheck directional state')
         record = read(repo)
         if record and record['pair'] != binding:
             raise ValueError('Existing choice belongs to another project or pair')
@@ -99,6 +107,12 @@ RESULT_PREFIX = 'plan-dev-results/'
 
 
 def result_choice(repo, choice='status'):
+    import role_connection as connection
+    combined = connection.saved(repo,verify=choice!='revoke')
+    if combined:
+        if choice != 'status':
+            combined = connection.select(repo,choice,connection.RESULT)
+        return combined['directions'][connection.RESULT]
     binding = pair(repo)
     directory = location(repo)
     path = directory / 'result-grant.json'
@@ -115,6 +129,8 @@ def result_choice(repo, choice='status'):
             raise ValueError('Dev-to-plan reference changed')
         return saved or dict(pair=binding, choice='unset')
     with registry.locked(directory):
+        if connection.filename(repo).exists():
+            raise ValueError('Connection changed; recheck directional state')
         saved = current()
         if saved and (choice == 'later' or (choice == saved['choice'] and
                 (choice != 'allow' or reference() == saved['reference']))):
@@ -142,22 +158,24 @@ def setup_results(repo, choice):
 
 
 def resolve(repo, roles, source, target, kind, provided):
-    if source=='dev' and target=='plan' and (location(repo)/'result-grant.json').exists():
+    import role_connection as connection
+    combined = connection.saved(repo)
+    if source=='dev' and target=='plan' and (combined or (location(repo)/'result-grant.json').exists()):
         if result_choice(repo)['choice']=='revoke':
             raise ValueError('Dev-to-plan result grant revoked')
     scoped = (source,target,kind) == ('plan','dev','WORK_READY')
-    record = read(repo) if scoped else None
+    record = (combined['directions'][connection.WORK] if combined else read(repo)) if scoped else None
     if record and (record['choice'] != 'later' or not provided):
         binding = pair(repo)
         if (record['choice'] != 'allow' or record['pair'] != binding or
                 any(roles[r]['worktree'] != binding['paths'][r] or roles[r]['branch'] != binding['branches'][r]
                     for r in ('plan','dev'))):
             raise ValueError('No active human grant for this work and role pair')
-        reference = local_reference(repo)
+        reference = record['reference'] if combined else local_reference(repo)
         if not reference or reference != record['reference'] or (provided and provided != reference):
             raise ValueError('Clone-local work grant changed')
         return reference
-    if not provided or len(provided)>1024 or provided.startswith((PREFIX,RESULT_PREFIX)):
+    if not provided or len(provided)>1024 or provided.startswith((PREFIX,RESULT_PREFIX,'one-time/')):
         raise ValueError('Existing human grant reference required for this scope')
     if personal.profile(repo):
         key = 'harness.personal' + source.title() + 'To' + target.title() + 'Reference'

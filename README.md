@@ -389,3 +389,5 @@ codex plugin add plan-dev-harness@plan-dev-tools
 0.2.11에서는 신규 개인 프로젝트 루트에서 plan/dev 역할을 선택하고, 배포 요청 시 검토·완료된 P만 main에 반영할 수 있습니다. [루트 진입 및 선별 배포](assets/docs/process/selective-deployment.md)
 
 개발 소스 0.2.12의 프로젝트별 dev 결과 자동 보고와 plan 수신함은 [설정 및 검토 명령](references/result-inbox.md)을 참고하세요.
+
+개발판 0.2.13은 plan과 dev 연결을 한 번에 선택하고, 나중에를 선택한 역할 쌍에서도 개별 전달과 결과 확인을 지원합니다. [연결 및 건별 명령](references/connection.md)

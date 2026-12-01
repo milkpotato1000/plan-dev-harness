@@ -1,6 +1,6 @@
 # Dev 결과 보고와 plan 수신함
 
-최초 프로젝트 구성 시 `--dev-to-plan allow` 또는 `--dev-to-plan later`를 사용한다. plan→dev는 별도 선택이다. 기존 연결은 역할 worktree에서 `python3 scripts/handoff_grant.py --direction dev-to-plan status`로 확인한다. 마지막 인자로 `allow`, `later`, `revoke`를 사용할 수 있다. 기존 명시 참조는 허용 시 재사용한다.
+최초 프로젝트 구성은 [양방향 연결 또는 나중에](connection.md)를 선택한다. 기존 방향별 옵션도 지원한다. 기존 연결은 역할 worktree에서 `python3 scripts/handoff_grant.py --direction dev-to-plan status`로 확인한다. 마지막 인자로 `allow`, `later`, `revoke`를 사용할 수 있다. 기존 명시 참조는 허용 시 재사용한다.
 
 P 카드 완료 커밋만으로도 기준별 근거 파일 해시를 담은 수신 항목이 생긴다. 같은 커밋에 별도 결과 문서가 있으면 그 문서를 사용한다. Dev는 완료 보고서를 `docs/feedback/dev/reviews/P001-check.md`처럼 P 번호와 공통 키로 작성한다. 필요하면 본문에 `Request-Key: P001-check`, `Verification-Scope: CLI`를 한 줄씩 넣는다. 검증한 artifact 경로와 버전·해시, 실패·미검증 범위, 필요한 판단을 쓴다. 결정 요청은 기존 workflow_control decision으로 작성한다. Git 커밋 후 plan의 수신함에서 읽을 수 있다. 근거가 바뀌면 같은 키로 정정 내용을 커밋한다.
 

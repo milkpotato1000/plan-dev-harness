@@ -257,7 +257,7 @@ def main():
     a=p.parse_args()
     repo=Path(a.repo).resolve()
     if a.cmd=='after-commit':
-        if not (grants.location(repo)/'result-grant.json').exists():
+        if not any((grants.location(repo)/name).exists() for name in ('result-grant.json','connection.json')):
             return
         grant=grants.result_choice(repo)
         if grant['choice']!='allow' or repo!=Path(grant['pair']['paths']['dev']):

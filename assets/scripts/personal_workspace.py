@@ -81,6 +81,7 @@ def main(argv=None):
     import handoff_grant
     p = argparse.ArgumentParser(description=__doc__)
     terminal_start.add_options(p)
+    p.add_argument('--connection',choices=('connect','later'))
     p.add_argument('--dev-to-plan', choices=('allow', 'later'))
     p.add_argument('--plan-to-dev', choices=('allow', 'later'))
     p.add_argument('--repo', required=True)
@@ -92,6 +93,8 @@ def main(argv=None):
     p.add_argument('--connect-existing', action='store_true')
     p.add_argument('--apply', action='store_true')
     a = p.parse_args(argv)
+    if a.connection and (a.plan_to_dev or a.dev_to_plan):
+        p.error('Choose either paired or directional setup flags')
     repo = checked_path(a.repo)
     if Path(git(repo,'rev-parse','--show-toplevel')).resolve()!=repo:
         raise ValueError('Use the checkout root')
@@ -109,8 +112,8 @@ def main(argv=None):
                 raise ValueError('Existing mapping changed; review manually')
             print('KEEP',role,path,saved['branches'][role])
         if a.apply:
-            handoff_grant.setup(repo, a.plan_to_dev)
-            handoff_grant.setup_results(repo, a.dev_to_plan)
+            import role_connection
+            role_connection.setup(repo, a)
         terminal_start.guidance(saved['paths'], saved['branches'], a.host, a.host_observation)
         return
     name = a.personal_name
@@ -180,8 +183,8 @@ def main(argv=None):
                 write_record(record_path,data)
         finally:
             Path(lock.name).unlink()
-    handoff_grant.setup(repo, a.plan_to_dev)
-    handoff_grant.setup_results(repo, a.dev_to_plan)
+    import role_connection
+    role_connection.setup(repo, a)
     terminal_start.guidance(paths, branches, a.host, a.host_observation)
 
 

@@ -40,19 +40,33 @@ def check_controls(cfg):
             raise ValueError('Stop/OPEN appeared after preflight')
 
 
-def prepare(repo, host, event_file, authority_reference=None, inventory=None, relay_proof=False):
+def prepare(repo, host, event_file, authority_reference=None, inventory=None, relay_proof=False, manual_key=None):
     root,directory,cfg=registry.config_for(repo)
     # A concrete committed source event is required; raw prompts are not accepted here.
     rel=Path(event_file)
     if rel.is_absolute() or '..' in rel.parts or not str(rel).startswith('docs/progress/handoffs/'):
         raise ValueError('Expected repository-relative committed handoff event')
     raw=registry.git(root,'show','HEAD:'+rel.as_posix());event=json.loads(raw)
+    event_digest = hashlib.sha256(raw.encode()).hexdigest()
+    if (directory/('manual-attempt-'+event_digest+'.json')).exists():
+        raise ValueError('Manual delivery already reserved; inspect the existing receipt')
     if event.get('kind') not in ('WORK_READY','DECISION_READY') or event.get('status')!='PENDING':
         raise ValueError('Only a new existing PENDING work/decision handoff may be prepared')
     source=event.get('source_role');target=event.get('target_role')
     if source not in ('plan','dev') or target not in ('plan','dev') or source==target:
         raise ValueError('Distinct explicit roles required')
-    authority_reference = handoff_grant.resolve(root,cfg['roles'],source,target,event['kind'],authority_reference)
+    if manual_key is None:
+        authority_reference = handoff_grant.resolve(root,cfg['roles'],source,target,event['kind'],authority_reference)
+    else:
+        import role_connection
+        key,_,binding=role_connection.scope(root,'send',str(rel))
+        record=registry.read_json(directory/('manual-'+key+'.json'))
+        if record.get('state')!='approved' or record.get('event')!=str(rel):
+            raise ValueError('Expected a current single-case approval')
+        if manual_key!=key or any(cfg['roles'][r]['worktree']!=binding['paths'][r] or
+                                  cfg['roles'][r]['branch']!=binding['branches'][r] for r in ('plan','dev')):
+            raise ValueError('Manual approval scope changed')
+        authority_reference='one-time/'+key
     if Path(cfg['roles'][source]['worktree'])!=root:raise ValueError('Wrong source role')
     sha=event.get('commit','');doc=event.get('document','')
     if len(sha)!=40 or any(c not in '0123456789abcdef' for c in sha):raise ValueError('Full exact commit required')
@@ -102,6 +116,8 @@ def enqueue(repo, packet):
     with registry.locked(directory):
         handoff_grant.resolve(root,cfg['roles'],packet['source_role'],packet['target_role'],
                               packet['kind'],packet['authority_reference'])
+        if (directory/('manual-attempt-'+packet['key']+'.json')).exists():
+            raise ValueError('Manual delivery already reserved')
         r=registry.load_registry(directory,cfg);row=r['records'].get(packet['target_role'])
         if r['conflicts']:raise ValueError('Writer conflict appeared after preflight')
         check_controls(cfg)

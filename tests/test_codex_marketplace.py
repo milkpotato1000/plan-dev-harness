@@ -97,7 +97,7 @@ class CodexMarketplaceTests(unittest.TestCase):
                 run(sys.executable,'-B',str(cache/SKILL/'scripts/bootstrap_workspace.py'),
                     '--target','new','--directory',str(base),'--name',selected.name,
                     '--personal-name','tester','--author-name','Fixture','--author-email','test@example.invalid',
-                    '--confirm-path',str(selected),'--apply','--plan-to-dev','allow','--dev-to-plan','allow')
+                    '--confirm-path',str(selected),'--apply','--connection','connect')
                 grant=json.loads(run(sys.executable,'-B',str(cache/SKILL/'scripts/handoff_grant.py'),
                                      '--repo',str(selected/'personal/tester/plan'),'status'))
                 self.assertEqual(grant['choice'],'allow')
