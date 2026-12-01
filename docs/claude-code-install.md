@@ -1,4 +1,31 @@
-# 회사 Claude Code에 plan-dev-harness 0.2.7 설치
+# 회사 Claude Code에서 plan-dev-harness 사용하기
+
+## 자체 마켓플레이스 (0.2.8 후보)
+
+현재 공개 v0.2.7은 아래 수동 설치 절차를 제공합니다. 0.2.8 카탈로그를 기본 브랜치에 발행하면 다음 명령으로 등록하고 설치할 수 있습니다. macOS의 Claude Code 2.1.333에서 검증했습니다. 하네스 CLI에는 Python 3.9 이상과 Git 2.31 이상이 필요합니다.
+
+```sh
+claude plugin marketplace add milkpotato1000/plan-dev-harness
+claude plugin install plan-dev-harness@plan-dev-tools
+claude plugin details plan-dev-harness@plan-dev-tools
+```
+
+새 Claude Code 세션에서 `/plan-dev-harness:plan-dev-harness`를 호출하고 프로젝트 설정 미리보기를 요청하세요. 업데이트하려면 아래 두 명령을 실행하고 새 세션을 여세요.
+
+```sh
+claude plugin marketplace update plan-dev-tools
+claude plugin update plan-dev-harness@plan-dev-tools
+```
+
+외부 마켓플레이스는 기본적으로 자동 업데이트가 꺼져 있습니다. 자동 업데이트를 원하면 Claude Code의 `/plugin` → **Marketplaces** → **plan-dev-tools**에서 auto-update를 켜세요. 조직이 외부 마켓플레이스나 Python 실행을 제한하면 관리자에게 이 저장소와 실행 범위 검토를 요청하세요. [Claude Code 설치·업데이트 문서](https://code.claude.com/docs/en/plugins/install)
+
+### 수동 설치에서 전환하기
+
+기존 `~/.claude/skills/plan-dev-harness` 또는 프로젝트의 `.claude/skills/plan-dev-harness`에 직접 수정한 파일이 있다면 스킬 검색 경로 밖에 백업하세요. 먼저 이름공간이 붙은 위 명령으로 플러그인을 확인한 뒤, 기존 수동 호출을 정리할 때만 백업한 사본을 검색 경로 밖으로 이동하세요. `claude plugin list --json`에서 설치 버전과 캐시 위치를 확인할 수 있습니다. 캐시의 `skills/plan-dev-harness/VERSION`과 CLI는 그 버전에 속합니다.
+
+프로젝트에 이미 설치한 `scripts/`와 `.harness/`는 프로젝트에서 별도로 업그레이드합니다. 프로젝트의 기존 installer 옵션으로 `install_harness.py --upgrade`를 먼저 미리보고, 현장 수정과 중지를 보존한 뒤 정확한 검토 커밋을 채택하세요. [프로젝트 사용 안내](../references/usage.md)
+
+## v0.2.7 고정 수동 설치
 
 이 안내는 2026-11-30 배포 `v0.2.7`을 고정해 설치합니다.
 [정식 릴리스](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.7) ·

@@ -1,0 +1,9 @@
+{
+  "name": "plan-dev-harness",
+  "version": "0.2.8",
+  "description": "Set up and maintain a Git-based plan/dev workspace.",
+  "author": {
+    "name": "milkpotato1000"
+  },
+  "license": "MIT"
+}

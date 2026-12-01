@@ -1,0 +1,14 @@
+{
+  "name": "plan-dev-tools",
+  "owner": {
+    "name": "milkpotato1000"
+  },
+  "plugins": [
+    {
+      "name": "plan-dev-harness",
+      "source": "./plugins/plan-dev-harness",
+      "description": "Plan/dev worktrees, exact plan adoption and evidence-backed task queues."
+    }
+  ],
+  "description": "Claude Code tools for project-local plan/dev workflows."
+}
