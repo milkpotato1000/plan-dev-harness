@@ -1,6 +1,7 @@
 """Exercise one-request personal refs with real Git worktrees and independent writers."""
 from concurrent.futures import ThreadPoolExecutor
 import json
+import hashlib
 from pathlib import Path
 import sys
 import unittest
@@ -27,6 +28,15 @@ class PairPushTests(unittest.TestCase):
         template=(plan/Path(card).parent/'_TEMPLATE.md').read_text()
         (plan/card).write_text(template.replace('P001','P901').replace('> 준비: 초안','> 준비: 준비 완료')
                                .replace('> 승인 근거: 미확정','> 승인 근거: fixture'))
+        if name=='mina':
+            # Install the historical managed hook that discarded remote arguments.
+            hook=plan/'.githooks/pre-push'
+            hook.write_bytes(hook.read_bytes().replace(b' "$@"',b''))
+            manifest=plan/'.harness/installation.json'
+            install=json.loads(manifest.read_text())
+            install['files']['.githooks/pre-push']=hashlib.sha256(hook.read_bytes()).hexdigest()
+            manifest.write_text(json.dumps(install,indent=2)+'\n')
+            self.run_at(plan,'git','add','.githooks/pre-push','.harness/installation.json')
         self.run_at(plan,'git','add',card)
         self.run_at(plan,'git','commit','-m','P901 plan')
         key='P901-final'
