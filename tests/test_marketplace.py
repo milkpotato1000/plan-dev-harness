@@ -38,6 +38,23 @@ def check_existing_runtime(case, run, project, version):
         case.assertEqual(run('./harness','role_connection','--fixture-version',cwd=tree).strip(),version)
 
 
+def exercise_personal_push(run, selected):
+    tree=selected/'personal/tester/plan'
+    card=tree/'docs/planning/plans/P902.md'
+    card.write_text((card.parent/'_TEMPLATE.md').read_text().replace('P001','P902')
+                    .replace('> 준비: 초안','> 준비: 준비 완료').replace('> 승인 근거: 미확정','> 승인 근거: fixture'))
+    run('git','add',str(card),cwd=tree)
+    run('git','commit','-qm','P902 marketplace push test',cwd=tree)
+    cmd=['git','harness','pair_push']
+    key='P902-market'
+    run(*cmd,'request',key,'--scope','plan','--reference','fixture request','--remote','origin',cwd=tree)
+    inspection=json.loads(run(*cmd,'inspect',key,cwd=tree))
+    run(*cmd,'publish',key,'--review',inspection['review'],cwd=tree)
+    observed=run('git','ls-remote','--heads','origin','refs/heads/personal/tester/plan',cwd=tree).split()[0]
+    if observed!=inspection['target']:
+        raise AssertionError('Remote personal branch differs from reviewed target')
+
+
 def snapshot(directory):
     return {p.relative_to(directory): hashlib.sha256(p.read_bytes()).digest()
             for p in directory.rglob('*') if p.is_file() and '.git' not in p.parts}
@@ -152,6 +169,7 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertEqual(json.loads((sample/'.harness/installation.json').read_text())['version'],version)
                 self.assertTrue((sample/'docs/planning/plans/_TEMPLATE.md').is_file())
                 self.assertEqual(before,(snapshot(project),snapshot(manual_parent),run('git','rev-parse','HEAD',cwd=project)))
+                exercise_personal_push(run,selected)
                 return cache
 
             final = (ROOT/'VERSION').read_text().strip()

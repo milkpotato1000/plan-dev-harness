@@ -304,7 +304,7 @@ def hook(repo, store, args):
                 for variable in ('GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_PREFIX'):
                     os.environ.pop(variable,None)
             tool,flags=managed[name]
-            return run(repo,store,tool,flags)
+            return run(repo,store,tool,flags+rest if name=='pre-push' else flags)
     os.execv(str(path),[str(path),*rest])
 
 

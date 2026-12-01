@@ -121,6 +121,8 @@ class CodexMarketplaceTests(unittest.TestCase):
                 self.assertIn('Nothing to deploy',run(sys.executable,'-B',str(cache/SKILL/'scripts/deploy_completed.py'),
                                                        '--publish','--verify',sys.executable,'--version',cwd=selected))
                 self.assertEqual(before,(snapshot(manual),snapshot(project),run('git','rev-parse','HEAD',cwd=dev)))
+                from test_marketplace import exercise_personal_push
+                exercise_personal_push(run,selected)
                 return cache
             publish('0.0.1')
             catalog=Path(cli('marketplace','add',url,'--ref','dev')['installedRoot'])

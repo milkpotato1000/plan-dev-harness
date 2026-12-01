@@ -207,6 +207,9 @@ def main():
     baseline_file = config['baseline_file']
     local = Source(root)
     notices = []
+    import pair_push
+    push_requests = pair_push.pending_requests(root,role)
+    notices.extend('개인 원격 푸시 대기: '+item['key'] for item in push_requests)
     if role == 'dev':
         guard = subprocess.run([*shared_runtime.child(root,'contract_guard'), 'check'], cwd=root,
                                text=True, capture_output=True)
@@ -257,7 +260,7 @@ def main():
         [o for o in PROGRESS if owner in ('all', o)], pending, pauses)
     output = {'branch': branch, 'owner': owner, 'notices': notices, 'next': next_tasks,
               'tasks': [r for r in selected if not args.open or r['state'] != 'DONE'],
-              'plan_requests': intake, 'pending_decisions': pending, 'paused_sessions': pauses, 'handoffs': handoffs}
+              'personal_push_requests': push_requests, 'plan_requests': intake, 'pending_decisions': pending, 'paused_sessions': pauses, 'handoffs': handoffs}
     if args.json:
         print(json.dumps(output, ensure_ascii=False, indent=2))
     else:

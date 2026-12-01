@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local contract guard. No dependencies, network access, or semantic approval."""
 import argparse
+import os
 import personal_workspace
 import json
 import pathlib
@@ -164,7 +165,7 @@ def main():
     adopt.add_argument("commit")
     adopt.add_argument("--review-reference", required=True)
     sub.add_parser("install")
-    sub.add_parser("pre-push")
+    sub.add_parser("pre-push").add_argument("remote_args", nargs="*")
     args = parser.parse_args()
     root = git("rev-parse", "--show-toplevel").stdout.strip()
     import os
@@ -193,12 +194,16 @@ def main():
         print("Adoption recorded. Stage and commit " + str(path) + "; pending semantic decisions remain pending.")
     elif args.command == "pre-push":
         for line in sys.stdin:
-            local_ref, sha, remote_ref, _ = line.split()
+            local_ref, sha, remote_ref, remote_old = line.split()
+            request_key = os.environ.get('PLAN_DEV_PUSH_REQUEST')
+            if request_key:
+                import pair_push
+                pair_push.check_hook(pathlib.Path(root).resolve(), request_key, sha, remote_ref, remote_old, args.remote_args)
             if sha == "0" * 40:
                 continue
             binding = personal_workspace.profile(root)
             if binding and remote_ref in {'refs/heads/'+b for b in binding['branches'].values()}:
-                if not personal_workspace.git(root, 'config', '--local', '--get', 'harness.personalPushReference', optional=True):
+                if not request_key and not personal_workspace.git(root, 'config', '--local', '--get', 'harness.personalPushReference', optional=True):
                     raise ValueError('Personal push requires a clone-local human grant reference')
             if remote_ref == "refs/heads/" + config["development_branch"]:
                 check_contracts(sha, config)
