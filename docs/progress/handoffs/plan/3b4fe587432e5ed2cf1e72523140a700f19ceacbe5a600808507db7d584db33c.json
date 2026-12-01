@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "1a4de87926f0c969235f0cf276d122123ab423e7",
+  "document": "docs/planning/plans/P027.md",
+  "summary": "dev 자동 결과 보고와 plan 대화 중 수신함",
+  "next_action": "현재 작업의 안전한 경계에서 정확 채택하고 양쪽 설치형 구현·검증",
+  "status": "SENT",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T05:30:30.850653+00:00",
+      "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T05:30:55.941335+00:00",
+      "evidence": "기존 프로젝트 dev 채팅에 정확 P027 SHA와 추가 구현 요청 전달 성공"
+    }
+  ]
+}
