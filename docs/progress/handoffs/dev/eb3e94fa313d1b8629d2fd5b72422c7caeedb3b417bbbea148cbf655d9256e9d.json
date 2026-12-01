@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "c4fdfc30159f478507cb5f6d0c532a68af67bf8c",
+  "document": "docs/feedback/dev/reviews/P029-shared-runtime.md",
+  "summary": "P029 committed verification and installation results.",
+  "next_action": "Review committed results, scope and limits using the existing common key.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T09:30:09.808005+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
