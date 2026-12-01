@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P025-marketplace-release.md",
   "summary": "P025 public v0.2.11 release and both real marketplace installations verified.",
   "next_action": "Review committed results, scope and limits using the existing common key.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T05:27:16.492716+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T05:27:59.386060+00:00",
+      "evidence": "Delivered P025 release verification to existing plan chat via Codex app"
     }
   ]
 }
