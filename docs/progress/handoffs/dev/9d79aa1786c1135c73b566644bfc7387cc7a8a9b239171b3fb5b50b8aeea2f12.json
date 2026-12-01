@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P020-codex-marketplace.md",
   "summary": "Codex public dev install and two-version cache update verified",
   "next_action": "Review Codex release candidate evidence",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T01:00:46.676303+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T01:01:19.743621+00:00",
+      "evidence": "Delivered P020 reviewed artifact and public install instructions to existing plan chat"
     }
   ]
 }
