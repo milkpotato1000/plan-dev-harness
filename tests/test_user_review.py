@@ -296,7 +296,10 @@ class ReviewUpgradeTests(unittest.TestCase):
                              (BASE/'VERSION').read_text().strip())
             self.assertEqual(extra.read_text(), 'User extension retained.\n')
             for n in runtime:
-                self.assertEqual((repo/'scripts'/n).read_bytes(), (BASE/'assets/scripts'/n).read_bytes())
+                info = json.loads(cmd('git','-C',str(repo),'harness',n,'--runtime-info').stdout)
+                self.assertEqual((Path(info['runtime'])/'scripts'/n).read_bytes(),
+                                 (BASE/'assets/scripts'/n).read_bytes())
+                self.assertIn(b'from shared_runtime import direct', (repo/'scripts'/n).read_bytes())
 
 
 if __name__ == '__main__': unittest.main()

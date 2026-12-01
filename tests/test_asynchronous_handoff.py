@@ -236,7 +236,10 @@ class AsyncUpgradeTests(unittest.TestCase):
             self.assertEqual(json.loads((repo/'.harness/installation.json').read_text())['version'],
                              (BASE/'VERSION').read_text().strip())
             for f in files:
-                self.assertEqual((repo/'scripts'/f).read_bytes(), (BASE/'assets/scripts'/f).read_bytes())
+                info = json.loads(cmd('git','-C',str(repo),'harness',f,'--runtime-info').stdout)
+                self.assertEqual((Path(info['runtime'])/'scripts'/f).read_bytes(),
+                                 (BASE/'assets/scripts'/f).read_bytes())
+                self.assertIn(b'from shared_runtime import direct', (repo/'scripts'/f).read_bytes())
             self.assertEqual(extension.read_text(), 'Retain user extension.\n')
             self.assertEqual((repo/'docs/process/agent-workflow.md').read_bytes(), (BASE/'assets/instructions/agent-workflow.md').read_bytes())
             self.assertIn('Asynchronous handoff and parallel planning', (repo/'AGENTS.md').read_text())
