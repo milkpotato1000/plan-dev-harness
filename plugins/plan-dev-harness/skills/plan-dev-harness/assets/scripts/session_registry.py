@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Project-local lifecycle observations. Registration never starts or approves work."""
+import shared_runtime
 import argparse
 from contextlib import contextmanager
 import datetime as dt
@@ -303,7 +304,7 @@ def diagnose(repo, host, inventory=None, now=None, private=False):
         peers[role]={k:row[k] for k in ('role','host','generation','state','observed_at')}
         if private:peers[role]['session_id']=row['session_id']
     queue = None
-    p = subprocess.run([sys.executable,'-B',str(root/'scripts/work_queue.py'),'--owner','all','--json'],
+    p = subprocess.run([*shared_runtime.child(root,'work_queue'),'--owner','all','--json'],
                        cwd=root,capture_output=True,text=True,timeout=5,env=dict(os.environ,GIT_OPTIONAL_LOCKS='0',PYTHONDONTWRITEBYTECODE='1'))
     if not p.returncode:
         queue=json.loads(p.stdout)

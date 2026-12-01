@@ -16,6 +16,28 @@ SKILL = Path('skills/plan-dev-harness')
 IDENTIFIER = 'plan-dev-harness@plan-dev-tools'
 
 
+def fixture_runtime(skill, version):
+    command=skill/'assets/scripts/role_connection.py'
+    original=(ROOT/'assets/scripts/role_connection.py').read_text()
+    start=original.index("if __name__=='__main__':")
+    command.write_text(original[:start]+f"if __name__=='__main__' and sys.argv[1:]==['--fixture-version']:\n    print({version!r})\n    sys.exit(0)\n"+original[start:])
+    manifest=skill/'assets/runtime-manifest.json'
+    table=json.loads(manifest.read_text())
+    table[command.name]=hashlib.sha256(command.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(table,sort_keys=True,indent=2)+'\n')
+
+
+def check_existing_runtime(case, run, project, version):
+    feature=project.parent/(project.name+'-feature')
+    run('git','worktree','add','-b','fixture-feature',str(feature),'main',cwd=project)
+    for tree in (feature,project/'personal/tester/dev',project/'personal/tester/plan',project):
+        case.assertEqual(run(sys.executable,'-B','scripts/role_connection.py','--fixture-version',cwd=tree).strip(),version)
+        info=json.loads(run('git','harness','doctor',cwd=tree))
+        case.assertEqual(info['version'],version)
+        case.assertEqual(info['installation_version'],'0.0.1')
+        case.assertEqual(run('./harness','role_connection','--fixture-version',cwd=tree).strip(),version)
+
+
 def snapshot(directory):
     return {p.relative_to(directory): hashlib.sha256(p.read_bytes()).digest()
             for p in directory.rglob('*') if p.is_file() and '.git' not in p.parts}
@@ -73,6 +95,7 @@ class MarketplaceTests(unittest.TestCase):
                 metadata['version'] = version
                 manifest.write_text(json.dumps(metadata,indent=2)+'\n')
                 (skill/'VERSION').write_text(version+'\n')
+                fixture_runtime(skill,version)
                 run('git','add','.')
                 run('git','commit','-m','Fixture '+version)
                 run('git','push','origin','main')
@@ -141,4 +164,5 @@ class MarketplaceTests(unittest.TestCase):
             publish(final)
             cli('marketplace','update','plan-dev-tools')
             cli('update',IDENTIFIER)
+            check_existing_runtime(self,run,base/'selected-0.0.1',final)
             self.assertNotEqual(previous,verify(final))

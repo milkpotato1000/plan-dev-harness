@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Resolve an exact existing handoff against local registration and fresh host evidence."""
+import shared_runtime
 import argparse
 import datetime
 import hashlib
@@ -32,7 +33,7 @@ def validate_host_observation(item, host, now=None):
 def check_controls(cfg):
     for role in ('plan','dev'):
         worktree=Path(cfg['roles'][role]['worktree'])
-        check=subprocess.run([sys.executable,'-B','scripts/work_queue.py','--owner','all','--json'],cwd=worktree,capture_output=True,text=True,timeout=5)
+        check=subprocess.run([*shared_runtime.child(worktree,'work_queue'),'--owner','all','--json'],cwd=worktree,capture_output=True,text=True,timeout=5)
         if check.returncode:
             raise ValueError(role+' queue unavailable: '+(check.stderr or check.stdout).strip())
         queue=json.loads(check.stdout)
@@ -83,7 +84,7 @@ def prepare(repo, host, event_file, authority_reference=None, inventory=None, re
         if probe.returncode:raise ValueError('Exact handoff is outside planning history')
     for role in ('plan','dev'):
         other=Path(cfg['roles'][role]['worktree'])
-        probe=subprocess.run([sys.executable,'-B','scripts/contract_guard.py','check'],cwd=other,capture_output=True,timeout=10)
+        probe=subprocess.run([*shared_runtime.child(other,'contract_guard'),'check'],cwd=other,capture_output=True,timeout=10)
         if probe.returncode:raise ValueError('Current contract guard failed')
     check_controls(cfg)
     result=registry.diagnose(root,host,inventory,private=True)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Preview or create one personal plan/dev pair in an existing installed clone."""
+import shared_runtime
 import argparse
 import json
 import os
@@ -212,7 +213,7 @@ def create(repo,directory,folder,data,record_path):
         sha=git(plan,'rev-parse','HEAD')
         git(dev,'merge','--ff-only',sha)
         write_record(record_path,data)
-        subprocess.run([sys.executable,'-B','scripts/contract_guard.py','adopt',sha,'--review-reference','Personal bootstrap, infrastructure only'],cwd=dev,check=True)
+        subprocess.run([*shared_runtime.child(dev,'contract_guard'),'adopt',sha,'--review-reference','Personal bootstrap, infrastructure only'],cwd=dev,check=True)
         git(dev,'add','.harness/adopted-plan.json')
         git(dev,'commit','-m','Adopt initial private plan baseline')
         if old_ext.lower()!='true':

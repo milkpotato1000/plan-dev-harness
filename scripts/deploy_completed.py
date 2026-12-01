@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Build a release from reviewed single-P patches and exact adopted planning documents."""
+if __name__ == '__main__':
+    from shared_runtime import skill_command
+    skill_command(__file__)
+
 import argparse
 import hashlib
 import json

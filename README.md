@@ -391,3 +391,7 @@ codex plugin add plan-dev-harness@plan-dev-tools
 개발 소스 0.2.12의 프로젝트별 dev 결과 자동 보고와 plan 수신함은 [설정 및 검토 명령](references/result-inbox.md)을 참고하세요.
 
 개발판 0.2.13은 plan과 dev 연결을 한 번에 선택하고, 나중에를 선택한 역할 쌍에서도 개별 전달과 결과 확인을 지원합니다. [연결 및 건별 명령](references/connection.md)
+
+### 개발 버전 0.2.14의 프로젝트 업데이트
+
+프로젝트 구성을 한 번 마치면 main, plan, dev 및 feature worktree에서 `git harness doctor`로 실제 실행 버전을 확인할 수 있습니다. 연결된 마켓플레이스의 업데이트는 다음 호출에서 적용됩니다. [설정 방법과 기존 설치 전환](references/shared-runtime.md)

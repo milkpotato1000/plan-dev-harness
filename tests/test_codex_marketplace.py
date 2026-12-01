@@ -65,6 +65,8 @@ class CodexMarketplaceTests(unittest.TestCase):
                 metadata['version']=version
                 manifest.write_text(json.dumps(metadata)+'\n')
                 (repo/PLUGIN/SKILL/'VERSION').write_text(version+'\n')
+                from test_marketplace import fixture_runtime
+                fixture_runtime(repo/PLUGIN/SKILL,version)
                 run('git','add','.')
                 run('git','commit','-qm','Version '+version)
             run('git','init','-b','dev')
@@ -129,4 +131,6 @@ class CodexMarketplaceTests(unittest.TestCase):
             publish(latest)
             cli('marketplace','upgrade','plan-dev-tools')
             self.assertEqual((catalog/PLUGIN/SKILL/'VERSION').read_text().strip(),latest)
+            from test_marketplace import check_existing_runtime
+            check_existing_runtime(self,run,base/'setup-0.0.1',latest)
             self.assertNotEqual(previous,verify(latest,previous.parent/latest))

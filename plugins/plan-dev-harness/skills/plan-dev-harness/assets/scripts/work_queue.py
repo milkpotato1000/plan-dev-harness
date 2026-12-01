@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
+import os
 """Read-only plan/dev queue. Standard library only; never fetches, merges or runs work."""
+import shared_runtime
 import argparse
 import hashlib
 import personal_workspace
@@ -9,7 +11,8 @@ import re
 import subprocess
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+if not os.environ.get('PLAN_DEV_RUNTIME_PIN'):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plan_cards
 import plan_intake
 import workflow_control
@@ -205,7 +208,7 @@ def main():
     local = Source(root)
     notices = []
     if role == 'dev':
-        guard = subprocess.run([sys.executable, str(root / 'scripts/contract_guard.py'), 'check'], cwd=root,
+        guard = subprocess.run([*shared_runtime.child(root,'contract_guard'), 'check'], cwd=root,
                                text=True, capture_output=True)
         if guard.returncode:
             raise ValueError('Adopted-plan guard failed; no task selected.\n' + guard.stdout + guard.stderr)

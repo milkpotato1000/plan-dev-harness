@@ -10,9 +10,9 @@ import sys
 BASE = Path(__file__).resolve().parents[1]
 ASSETS = BASE / 'assets'
 VERSION = (BASE / 'VERSION').read_text().strip()
-EXECUTABLE = ('scripts/role_connection.py', 'scripts/result_inbox.py', '.githooks/post-commit', 'scripts/project_root.py', 'scripts/deploy_completed.py', 'scripts/handoff_grant.py', 'scripts/personal_workspace.py', 'scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'scripts/contract_guard.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'scripts/workflow_control.py', '.githooks/pre-commit', '.githooks/pre-push')
+EXECUTABLE = ('harness', 'scripts/shared_runtime.py', 'scripts/role_connection.py', 'scripts/result_inbox.py', '.githooks/post-commit', 'scripts/project_root.py', 'scripts/deploy_completed.py', 'scripts/handoff_grant.py', 'scripts/personal_workspace.py', 'scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'scripts/contract_guard.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'scripts/workflow_control.py', '.githooks/pre-commit', '.githooks/pre-push')
 GENERATED = (*EXECUTABLE, 'docs/process/selective-deployment.md',  'scripts/terminal_start.py', 'docs/process/personal-workspace.md', 'docs/process/session-registration.md', 'docs/process/worker-adapters.md', 'scripts/plan_cards.py', 'docs/planning/plans/_TEMPLATE.md', 'docs/process/work-queue.md', 'docs/process/plan-intake.md', 'docs/process/workflow-controls.md', 'docs/process/optional-adapters.md', 'docs/process/checkpoint-template.md', 'docs/process/handoff-template.md', 'docs/process/user-review-template.md')
-GOVERNANCE = ('scripts/role_connection.py', 'scripts/result_inbox.py', 'docs/planning/reviews/user-reviews', 'docs/planning/deployments', 'scripts/project_root.py', 'scripts/deploy_completed.py', 'scripts/handoff_grant.py', 'scripts/terminal_start.py', 'scripts/personal_workspace.py', 'scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'AGENTS.md', 'CLAUDE.md', 'docs/process', '.harness/policy.json', '.harness/installation.json', 'scripts/contract_guard.py', 'scripts/plan_cards.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'docs/planning/plans', 'docs/planning/request-decisions', 'docs/planning/decision-scopes', 'scripts/workflow_control.py', 'docs/progress/sessions/plan.md', 'docs/progress/handoffs/plan', '.githooks')
+GOVERNANCE = ('harness', 'scripts/shared_runtime.py', 'scripts/role_connection.py', 'scripts/result_inbox.py', 'docs/planning/reviews/user-reviews', 'docs/planning/deployments', 'scripts/project_root.py', 'scripts/deploy_completed.py', 'scripts/handoff_grant.py', 'scripts/terminal_start.py', 'scripts/personal_workspace.py', 'scripts/claude_relay.py', 'scripts/session_registry.py', 'scripts/session_handoff.py', 'scripts/configure_sessions.py', 'scripts/worker_doctor.py', 'AGENTS.md', 'CLAUDE.md', 'docs/process', '.harness/policy.json', '.harness/installation.json', 'scripts/contract_guard.py', 'scripts/plan_cards.py', 'scripts/work_queue.py', 'scripts/plan_intake.py', 'docs/planning/plans', 'docs/planning/request-decisions', 'docs/planning/decision-scopes', 'scripts/workflow_control.py', 'docs/progress/sessions/plan.md', 'docs/progress/handoffs/plan', '.githooks')
 BASELINE = '.harness/adopted-plan.json'
 MANIFEST = '.harness/installation.json'
 
@@ -94,6 +94,12 @@ def main(argv=None):
             if active:
                 raise ValueError('Existing default hooks must be integrated: ' + ', '.join(active))
     desired = {name: (ASSETS / name).read_bytes() for name in GENERATED}
+    for name, raw in list(desired.items()):
+        if name.startswith('scripts/') and name.endswith('.py') and name!='scripts/shared_runtime.py':
+            # Keep importable modules and a standalone tracked baseline for other clones.
+            header=b"if __name__ == '__main__':\n    from shared_runtime import direct\n    direct(__file__)\n"
+            first, sep, rest = raw.partition(b'\n')
+            desired[name]=first+sep+header+rest if first.startswith(b'#!') else header+raw
     desired['.harness/policy.json'] = (json.dumps(config, indent=2) + '\n').encode()
     if args.agent != 'none':
         desired['AGENTS.md'] = (ASSETS / 'instructions/AGENTS.md').read_bytes()
@@ -118,6 +124,13 @@ def main(argv=None):
     desired[MANIFEST] = (json.dumps(dict(schema_version=1, version=VERSION,
         options={'branches':list(branches),'protect':args.protect,'agent':args.agent},
         files={name:digest(raw) for name,raw in desired.items()}), indent=2)+'\n').encode()
+    import shared_runtime
+    candidate = shared_runtime.preflight(root, BASE)
+    _, store = shared_runtime.locate(root)
+    if (store/'active.json').exists():
+        active = shared_runtime.read(store/'active.json')['active']
+        if shared_runtime.version(candidate['version']) < shared_runtime.version(active['version']):
+            raise ValueError('Use the active or a newer package to update tracked project files')
     actions = []
     for name, raw in desired.items():
         dest = safe(root, name)
@@ -145,9 +158,11 @@ def main(argv=None):
             dest.write_bytes(raw)
         if name in EXECUTABLE:
             dest.chmod(dest.stat().st_mode | 0o111)
+    if args.apply:
+        shared_runtime.configure(root, BASE)
     print('Applied local files.' if args.apply else 'Preview only; repeat with --apply to write files.')
     print('Commit/integrate on the authorized planning branch. Personal participants preview scripts/personal_workspace.py; ordinary clones use the team PR flow.')
-    print('No Git configuration, branch, remote, task approval or agent session was changed.')
+    print('Inspect the configured clone with git harness doctor after applying.')
 
 
 if __name__ == '__main__':

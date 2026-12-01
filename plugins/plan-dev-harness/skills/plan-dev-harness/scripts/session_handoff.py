@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Resolve an exact existing handoff against local registration and fresh host evidence."""
+if __name__ == '__main__':
+    from shared_runtime import skill_command
+    skill_command(__file__)
+
 import argparse
 import datetime
 import hashlib

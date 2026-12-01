@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Preview/apply explicit local roles and lifecycle hooks, preserving user configuration."""
+if __name__ == '__main__':
+    from shared_runtime import skill_command
+    skill_command(__file__)
+
 import argparse
 import copy
 import hashlib

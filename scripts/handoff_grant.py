@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Manage the clone-local choice for reviewed plan-to-dev work handoffs."""
+if __name__ == '__main__':
+    from shared_runtime import skill_command
+    skill_command(__file__)
+
 import argparse
 import json
 import sys

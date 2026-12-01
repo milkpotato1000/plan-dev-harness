@@ -85,6 +85,8 @@ def main():
     plan = role_parent / ('plan' if a.target else a.name + '_plan')
     dev = role_parent / ('dev' if a.target else a.name + '_dev')
     destinations = [root/'AGENTS.md', root/'CLAUDE.md', primary, plan, dev]
+    if not root_main:
+        destinations.append(root/'harness')
     if root_main:
         destinations.remove(primary)
     if a.target:
@@ -110,6 +112,8 @@ def main():
     if a.target:
         role_parent.mkdir(parents=True)
     if not root_main:
+        if (root/'harness').exists():
+            raise ValueError('Preserve existing workspace harness entry')
         primary.mkdir()
 
     run('git','init','-b',a.release_branch,str(primary))
@@ -140,7 +144,7 @@ def main():
     if root_main:
         with (primary/'.gitignore').open('a') as stream:
             stream.write('/personal/\n')
-    run('git','add','AGENTS.md','CLAUDE.md','README.md','.gitignore','.harness','.githooks','scripts','docs',cwd=primary)
+    run('git','add','harness','AGENTS.md','CLAUDE.md','README.md','.gitignore','.harness','.githooks','scripts','docs',cwd=primary)
     run('git','commit','-m','Initialize plan/dev infrastructure',cwd=primary)
     sha=run('git','rev-parse','HEAD',cwd=primary)
     run('git','worktree','add','-b',a.plan_branch,str(plan),sha,cwd=primary)
@@ -163,6 +167,13 @@ def main():
         personal.write_record(personal.common(primary)/'plan-dev-personal.json', mapping)
     import role_connection
     role_connection.setup(plan, a)
+    if not root_main:
+        wrapper=root/'harness'
+        with wrapper.open('x') as stream:
+            stream.write('#!/usr/bin/env python3\nimport os,sys\nfrom pathlib import Path\n'
+                         'root=Path(__file__).resolve().parent/'+repr(primary.name)+'\n'
+                         "os.execvp('git',['git','-C',str(root),'harness',*sys.argv[1:]])\n")
+        wrapper.chmod(0o755)
     print('Created',root,'adopted plan',sha)
     if a.target:
         print('첫 plan 대화를 유지하거나 기획 맥락을 인계하세요. 데스크톱 연결 안내: references/first-session.md')

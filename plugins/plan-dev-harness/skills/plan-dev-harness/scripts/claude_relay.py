@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Deliver one committed handoff through the official Claude Agent SDK."""
+if __name__ == '__main__':
+    from shared_runtime import skill_command
+    skill_command(__file__)
+
 import argparse
 import asyncio
 import hashlib

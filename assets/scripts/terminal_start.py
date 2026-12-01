@@ -1,4 +1,5 @@
 """Display read-only plan/dev terminal guidance for the exact bootstrapped worktrees."""
+import shared_runtime
 import json
 import os
 from pathlib import Path
@@ -26,7 +27,7 @@ def selected_host(option):
 def controls(paths):
     stopped = set()
     for role, path in paths.items():
-        result = subprocess.run([sys.executable, '-B', 'scripts/work_queue.py', '--owner', 'all', '--json'],
+        result = subprocess.run([*shared_runtime.child(path,'work_queue'), '--owner', 'all', '--json'],
                                 cwd=path, capture_output=True, text=True, timeout=20,
                                 env=dict(os.environ, GIT_OPTIONAL_LOCKS='0', PYTHONDONTWRITEBYTECODE='1'))
         if result.returncode:

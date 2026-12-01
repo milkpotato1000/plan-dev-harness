@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Read committed dev reports across linked worktrees and record plan review decisions."""
+if __name__ == '__main__':
+    from shared_runtime import skill_command
+    skill_command(__file__)
+
 import argparse
 import hashlib
 import json

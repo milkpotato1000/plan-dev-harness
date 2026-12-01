@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Run this checkout's clone-local harness."""
+from pathlib import Path
+import os
+import sys
+
+root = Path(__file__).resolve().parent
+os.execvp('git', ['git', '-C', str(root), 'harness', *sys.argv[1:]])

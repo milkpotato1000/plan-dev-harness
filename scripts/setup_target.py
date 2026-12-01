@@ -88,15 +88,39 @@ def select(args):
         if not personal.git(root, 'rev-parse', '--verify', 'HEAD', optional=True):
             raise ValueError('Selected Git root has no commit. Choose a location outside this Git root or prepare its first reviewed commit.')
         if not personal.git(root, 'show', 'HEAD:.harness/policy.json', optional=True):
-            raise ValueError('Existing Git project: preview install_harness.py on its planning branch, review and commit the installation, then repeat current setup.')
+            print('Selected clone for shared runtime; role governance requires a reviewed planning baseline.')
+            if args.apply:
+                from shared_runtime import configure
+                configure(root,Path(__file__).resolve().parents[1])
+                print('Project runtime connected. Use git harness doctor from any checkout.')
+            return None
         use_personal(root, args)
+        if args.apply:
+            from shared_runtime import configure
+            configure(root,Path(__file__).resolve().parents[1])
         return None
+    if args.target == 'current':
+        governed=[root/name for name in children if (root/name/'.harness/policy.json').is_file()]
+        groups={personal.common(path) for path in governed}
+        if len(groups)==1 and len(governed)==len(children):
+            from shared_runtime import configure,locate
+            checkout,_=locate(root)
+            if args.apply:
+                configure(root,Path(__file__).resolve().parents[1])
+                profile=personal.profile(checkout)
+                if profile:
+                    use_personal(checkout,args)
+            print('Reuse selected shared-runtime clone:',checkout)
+            return None
     if args.target == 'current':
         primary = root / (root.name + '_main')
         if primary.is_dir() and (primary/'.git').is_dir():
             saved = personal.profile(primary)
             if saved and saved.get('workspace') == str(root):
                 use_personal(primary, args)
+                if args.apply:
+                    from shared_runtime import configure
+                    configure(primary,Path(__file__).resolve().parents[1])
                 return None
     args.personal_name = identifier(args.personal_name, '개인 브랜치에 사용할 이름: ')
     args.plan_branch = 'personal/' + args.personal_name + '/plan'

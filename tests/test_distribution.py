@@ -99,6 +99,7 @@ class DistributionTests(unittest.TestCase):
         package=self.root/'next';shutil.copytree(BASE,package,ignore=shutil.ignore_patterns('.git','__pycache__'))
         (package/'VERSION').write_text('0.3.0\n')
         target=package/'assets/scripts/plan_intake.py';target.write_text(target.read_text()+'\n# fixture next version\n')
+        self.cmd(sys.executable,str(package/'tools/package_marketplace.py'),'--write')
         call=[sys.executable,str(package/'scripts/install_harness.py'),'--repo',str(p),'--protect','specs','--agent','both','--upgrade']
         before=self.snapshot(p)
         self.cmd(*call);self.assertEqual(self.snapshot(p),before)

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Read-only worker preflight. Never approves, sends, adopts, starts or retries work."""
+if __name__ == '__main__':
+    from shared_runtime import skill_command
+    skill_command(__file__)
+
 import argparse
 import datetime
 import personal_workspace

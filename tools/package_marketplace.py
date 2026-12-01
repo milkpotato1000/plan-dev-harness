@@ -1,4 +1,5 @@
 """Build or verify the self-contained Claude plugin shipped in the Git marketplace."""
+import hashlib
 import argparse
 import json
 from pathlib import Path
@@ -14,6 +15,14 @@ def main():
     parser.add_argument('--write', action='store_true', help='refresh generated files from the manual skill payload')
     args = parser.parse_args()
     plugin = ROOT / 'plugins/plan-dev-harness'
+    inventory = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted((ROOT/'assets/scripts').glob('*.py'))}
+    manifest_path = ROOT/'assets/runtime-manifest.json'
+    expected_inventory = json.dumps(inventory,sort_keys=True,indent=2)+'\n'
+    if args.write:
+        manifest_path.write_text(expected_inventory)
+    if not manifest_path.exists() or manifest_path.read_text()!=expected_inventory:
+        raise SystemExit('Runtime manifest differs from source')
     payload = files()
     expected = {Path('skills/plan-dev-harness') / name: raw for name, raw in payload.items()}
     manifest = dict(name='plan-dev-harness', version=payload['VERSION'].decode().strip(),

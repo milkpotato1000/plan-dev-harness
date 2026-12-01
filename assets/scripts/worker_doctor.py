@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only worker preflight. Never approves, sends, adopts, starts or retries work."""
+import shared_runtime
 import argparse
 import datetime
 import personal_workspace
@@ -36,7 +37,7 @@ def diagnose(repo, binding=None, live_inventory=None, now=None):
     state = repository(repo)
     policy = json.loads((Path(state['root']) / '.harness/policy.json').read_text())
     policy = personal_workspace.policy(state['root'], policy)
-    queue = json.loads(command([sys.executable, '-B', 'scripts/work_queue.py', '--owner', 'all', '--json'], state['root']))
+    queue = json.loads(command([*shared_runtime.child(state['root'],'work_queue'), '--owner', 'all', '--json'], state['root']))
     problems, notes = [], []
     result = dict(schema_version=1, repository=state, mode='unbound',
                   binding_evidence='none', dispatch='pending', execution='unknown',
