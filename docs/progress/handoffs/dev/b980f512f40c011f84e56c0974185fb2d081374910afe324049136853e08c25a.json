@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "875a94f8f9ff5c6e46d2a817e5a48e9fb4a4e39b",
+  "document": "docs/feedback/dev/reviews/P021-marketplace-release.md",
+  "summary": "v0.2.9 public release and both marketplace channels verified",
+  "next_action": "Review exact public release result and commands",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T01:19:01.412964+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
