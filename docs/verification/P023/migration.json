@@ -1,0 +1,7 @@
+{
+  "claude": "public 0.2.9 to 0.2.10",
+  "codex": "public 0.2.9 to 0.2.10",
+  "grant": "allow, status, revoke from both updated caches",
+  "legacy_reference": "preserved",
+  "fixture_worktrees": "unchanged"
+}

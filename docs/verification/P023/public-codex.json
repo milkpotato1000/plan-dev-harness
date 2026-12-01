@@ -1,0 +1,12 @@
+{
+  "grant_fixture": "allow, status, revoke passed",
+  "version": "0.2.10",
+  "cli": "codex-cli 0.160.1",
+  "source": "public origin/main via HTTPS",
+  "catalog": "plan-dev-tools",
+  "files": 64,
+  "skill": "plan-dev-harness:plan-dev-harness",
+  "catalog_update": "passed",
+  "preview": "passed",
+  "credentials": "disabled"
+}
