@@ -1,0 +1,12 @@
+{
+  "commit": "4042f047d9ca116a97a4089b3d7b467e7ae65597",
+  "version": "0.2.12",
+  "agent": "claude",
+  "files": 73,
+  "payload_sha256": "071af84806c22805cd3e8e208f29bcb19b48ccadc58838be7346ff95f43f0ff1",
+  "preview": "no writes",
+  "apply": "all tracked payload bytes matched",
+  "keep": "identical",
+  "customized": "refused and preserved",
+  "standalone_cli": "pass"
+}

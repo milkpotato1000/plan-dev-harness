@@ -1,0 +1,8 @@
+{
+  "fixture": "installed post-commit, registered busy peers, synthetic Codex queue executable",
+  "attempt_count": 1,
+  "queued": true,
+  "exact_commit_message": true,
+  "report_hash_verified": true,
+  "repeated_commit_observation_suppressed": true
+}

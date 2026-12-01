@@ -1,0 +1,6 @@
+{
+  "codex_cli": "codex-cli 0.160.1",
+  "claude_code": "2.1.333 (Claude Code)",
+  "codex_queue_advertises_thread_message": true,
+  "test_scope": "CLI discovery and real local marketplace installation. Peer identity, busy state and native result notice action exercised with isolated fixture observations."
+}
