@@ -46,7 +46,7 @@ def identifier(value, prompt, pattern=r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}'):
 def use_personal(repo, args):
     options = ['--repo', str(repo)]
     for flag, value in [('--personal-name', args.personal_name), ('--host', args.host),
-                        ('--host-observation', args.host_observation)]:
+                        ('--host-observation', args.host_observation), ('--plan-to-dev', args.plan_to_dev)]:
         if value:
             options.extend([flag, value])
     if args.apply:

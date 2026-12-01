@@ -383,3 +383,5 @@ codex plugin marketplace remove plan-dev-tools
 codex plugin marketplace add https://github.com/milkpotato1000/plan-dev-harness.git
 codex plugin add plan-dev-harness@plan-dev-tools
 ```
+
+개발판 0.2.10에서는 프로젝트 설정 시 검토된 P의 plan → dev 자동 전달을 선택하고 나중에 조회·철회할 수 있습니다. [위임 설정과 인계 명령](references/first-session.md#plan에서-dev로-검토한-p-전달)

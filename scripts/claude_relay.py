@@ -353,7 +353,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', required=True)
     parser.add_argument('--event', required=True)
-    parser.add_argument('--authority-reference', required=True)
+    parser.add_argument('--authority-reference')
     parser.add_argument('--recovery-review', help='Reviewed disposition commit for one consumed attempt')
     args = parser.parse_args()
     def prepare():

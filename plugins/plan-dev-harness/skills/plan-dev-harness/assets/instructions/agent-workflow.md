@@ -214,3 +214,5 @@ review gateway with one request key; no duplicate user completion questions.
 See `docs/process/worker-adapters.md` and `python3 scripts/worker_doctor.py --json` in the selected child.
 
 Session registration (0.2.5): after explicit project-local setup, official lifecycle hooks observe roles/identities only. Read the installed docs/process/session-registration.md in the role worktree. Registration/reconnection is not approval, delivery or resume; preserve single writer, current P, stops and OPEN decisions. Missing/stale/conflicting host evidence stays pending; no sequential fallback or automatic new worker.
+
+For plan-to-dev WORK_READY, check the clone-local choice with `python3 scripts/handoff_grant.py status`. Prepare the committed event using session_handoff.py at dispatch time, then use the verified official host transport. Confirm current authority on receipt before internal exact adoption. A revoked or mismatched grant leaves the event pending.

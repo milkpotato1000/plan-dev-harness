@@ -93,6 +93,14 @@ class CodexMarketplaceTests(unittest.TestCase):
                                 [(s.get('name'),Path(s['path']).name) for s in skills])
                 run(sys.executable,'-B',str(cache/SKILL/'scripts/bootstrap_workspace.py'),
                     '--target','inspect','--directory',str(project),cwd=dev)
+                selected=base/('setup-'+version)
+                run(sys.executable,'-B',str(cache/SKILL/'scripts/bootstrap_workspace.py'),
+                    '--target','new','--directory',str(base),'--name',selected.name,
+                    '--personal-name','tester','--author-name','Fixture','--author-email','test@example.invalid',
+                    '--confirm-path',str(selected),'--apply','--plan-to-dev','allow')
+                grant=json.loads(run(sys.executable,'-B',str(cache/SKILL/'scripts/handoff_grant.py'),
+                                     '--repo',str(selected/'personal/tester/plan'),'status'))
+                self.assertEqual(grant['choice'],'allow')
                 self.assertEqual(before,(snapshot(manual),snapshot(project),run('git','rev-parse','HEAD',cwd=dev)))
                 return cache
             publish('0.0.1')

@@ -26,6 +26,8 @@ Use the installed bootstrap's `--target inspect`, then preview `--target new` or
 `--target current` with the selected absolute directory and personal name. Show
 the exact destination before applying. Preserve the user's initial planning context.
 
+After selecting the exact project and plan/dev pair, ask once: “이 프로젝트에서 plan이 채택한 P를 dev로 자동 전달하고, dev가 별도 채택 입력 없이 진행하도록 허용할까요?” Offer 허용 or 나중에 설정. Pass the human's choice to the bootstrap apply command as `--plan-to-dev allow` or `--plan-to-dev later`. Reuse an explicit answer for this pair. If the user deferred, use manual handoff. Read [local delegation](references/first-session.md#plan에서-dev로-검토한-p-전달) for existing installations and actual dispatch.
+
 For a personal pair in a shared repository, default to ordinary feature/PR work until opt-in.
 Ask “개인 브랜치에 사용할 이름” once, unless provided or already saved. Pass the answer
 to the installed `scripts/personal_workspace.py --repo ROOT --personal-name NAME` and show
@@ -135,7 +137,7 @@ After authorized setup, preview/apply `scripts/configure_sessions.py` with expli
 Claude CLI로 로그인합니다. 인계 문서의 실제 승인 근거를 지정합니다.
 
 ```sh
-python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVENT.json --authority-reference '검토 문서와 사용자 승인 위치'
+python scripts/claude_relay.py --repo . --event docs/progress/handoffs/plan/EVENT.json
 ```
 
 중계는 모델을 한 번 실행하며 예산은 0.50 USD, 제한 시간은 60초입니다.

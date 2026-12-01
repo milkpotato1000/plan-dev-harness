@@ -6,7 +6,12 @@ CLI, queue and hooks never send messages or create chats.
 
 ## Authority and recipient
 
-Read the current human instruction or verifiable earlier human delegation. Record
+For plan-to-dev reviewed WORK_READY, run the installed skill's `scripts/handoff_grant.py --repo PLAN_PATH status`.
+An active choice records the human setup decision for that exact pair. Run the latest
+`scripts/session_handoff.py` with the event, actual host and fresh host evidence immediately before
+sending. It resolves the reference from the local record. If revoked, leave the event pending.
+On receipt verify the same local decision before internal adoption. For other grants,
+read the current human instruction or verifiable earlier human delegation. Record
 its source/time, project, recipient role, target, allowed action and valid scope;
 check later restrictions, withdrawal and stops. Within that authority, perform the
 supported delivery directly without asking the user to approve it again or copy it.
