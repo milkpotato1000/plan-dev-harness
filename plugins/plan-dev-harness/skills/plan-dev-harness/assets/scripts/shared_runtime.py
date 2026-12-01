@@ -353,6 +353,12 @@ def active(repo, store):
 
 
 def run(repo, store, tool, args):
+    # Git shell aliases export GIT_DIR. With that value, Git invoked via
+    # -C scripts can misidentify the scripts directory as the worktree root.
+    # The entry has already resolved its checkout. Let child Git commands
+    # discover their own worktrees while preserving index and hook input.
+    for key in ('GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_PREFIX'):
+        os.environ.pop(key,None)
     meta,base,state=active(repo,store)
     local=repo/'.harness/installation.json'
     installation=read(local) if local.exists() else {}
