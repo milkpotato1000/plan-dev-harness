@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P028-role-connection.md",
   "summary": "P028 committed verification and installation results.",
   "next_action": "Review committed results, scope and limits using the existing common key.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T08:56:03.015985+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T08:56:42.267175+00:00",
+      "evidence": "Committed P028 verification delivered to existing plan chat"
     }
   ]
 }
