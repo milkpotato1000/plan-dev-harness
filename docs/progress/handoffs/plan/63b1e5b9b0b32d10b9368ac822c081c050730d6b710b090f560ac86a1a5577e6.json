@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P018.md",
   "summary": "일반 사용자 공개 마켓플레이스 발행",
   "next_action": "P017 완료 후 공개 배포와 외부 사용자 설치 검증",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T00:39:15.204421+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T00:39:42.811410+00:00",
+      "evidence": "기존 dev 채팅에 P018 검토 SHA 및 공개 발행 범위 전달 성공"
     }
   ]
 }
