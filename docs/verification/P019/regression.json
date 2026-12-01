@@ -1,0 +1,98 @@
+{
+  "commit": "44723dbb78b59687fad3538d4eb5d3f397ffbed8",
+  "modules": [
+    {
+      "module": "test_asynchronous_handoff.py",
+      "tests": 5,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_claude_relay.py",
+      "tests": 8,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_contract_guard.py",
+      "tests": 11,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_distribution.py",
+      "tests": 10,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_installer.py",
+      "tests": 6,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_marketplace.py",
+      "tests": 2,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_numbered_queue.py",
+      "tests": 6,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_personal_workspace.py",
+      "tests": 4,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_plan_intake.py",
+      "tests": 12,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_session_registration.py",
+      "tests": 16,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_setup_target.py",
+      "tests": 2,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_user_review.py",
+      "tests": 10,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_worker_doctor.py",
+      "tests": 6,
+      "passed": true,
+      "skipped": 0,
+      "runner": "PYTHONPATH=scripts; isolated unittest discovery"
+    },
+    {
+      "module": "test_workflow_controls.py",
+      "tests": 15,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_workspace_layout.py",
+      "tests": 8,
+      "passed": true,
+      "skipped": 0
+    }
+  ],
+  "tests": 121,
+  "passed": true
+}

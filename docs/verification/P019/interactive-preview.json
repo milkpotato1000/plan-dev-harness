@@ -1,0 +1,7 @@
+{
+  "one_project_prompt": true,
+  "one_personal_prompt": true,
+  "localized_target": true,
+  "exact_confirmation": true,
+  "preview_no_writes": true
+}
