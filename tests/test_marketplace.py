@@ -95,10 +95,19 @@ class MarketplaceTests(unittest.TestCase):
                 run(sys.executable,'-B',str(installed/'scripts/bootstrap_workspace.py'),
                     '--target','current','--directory',str(selected),'--personal-name','tester',
                     '--author-name','Fixture','--author-email','test@example.invalid',
-                    '--confirm-path',str(selected),'--apply','--plan-to-dev','allow',cwd=project)
+                    '--confirm-path',str(selected),'--apply','--plan-to-dev','allow','--dev-to-plan','allow',cwd=project)
                 grant=json.loads(run(sys.executable,'-B',str(installed/'scripts/handoff_grant.py'),
                                      '--repo',str(selected/'personal/tester/plan'),'status',cwd=project))
                 self.assertEqual(grant['choice'],'allow')
+                plan_role=selected/'personal/tester/plan'
+                dev_role=selected/'personal/tester/dev'
+                report=dev_role/'docs/feedback/dev/reviews/P901-cache.md'
+                report.parent.mkdir(exist_ok=True,parents=True)
+                report.write_text('Isolated cache verification\n')
+                run('git','add','--',str(report),cwd=dev_role)
+                run('git','commit','-qm','Fixture report',cwd=dev_role)
+                queued=json.loads(run(sys.executable,'-B','scripts/result_inbox.py','list',cwd=plan_role))
+                self.assertEqual([row['key'] for row in queued],['P901-cache'])
                 role=json.loads(run(sys.executable,'-B',str(installed/'scripts/project_root.py'),'dev',cwd=selected))
                 self.assertEqual(role['worktree'],str(selected/'personal/tester/dev'))
                 remote=selected.parent/('deploy-'+version+'.git')

@@ -94,7 +94,57 @@ def setup(repo, choice):
     print('plan → dev WORK_READY 자동 인계 허용' if record['choice']=='allow' else MANUAL)
 
 
+RESULT_KEY = 'harness.personalDevToPlanReference'
+RESULT_PREFIX = 'plan-dev-results/'
+
+
+def result_choice(repo, choice='status'):
+    binding = pair(repo)
+    directory = location(repo)
+    path = directory / 'result-grant.json'
+    def current():
+        saved = registry.read_json(path) if path.exists() else None
+        if saved and saved['pair'] != binding:
+            raise ValueError('Result grant belongs to another role pair')
+        return saved
+    def reference():
+        return personal.git(repo, 'config', '--local', '--no-includes', '--get', RESULT_KEY, optional=True)
+    if choice == 'status':
+        saved = current()
+        if saved and saved['choice'] == 'allow' and reference() != saved['reference']:
+            raise ValueError('Dev-to-plan reference changed')
+        return saved or dict(pair=binding, choice='unset')
+    with registry.locked(directory):
+        saved = current()
+        if saved and (choice == 'later' or (choice == saved['choice'] and
+                (choice != 'allow' or reference() == saved['reference']))):
+            return saved
+        ref = reference()
+        if choice == 'allow' and not ref:
+            ref = RESULT_PREFIX + uuid.uuid4().hex
+            personal.git(repo, 'config', '--local', RESULT_KEY, ref)
+        if choice == 'revoke' and ref.startswith(RESULT_PREFIX):
+            personal.git(repo, 'config', '--local', '--unset', RESULT_KEY)
+        record = dict(pair=binding, choice=choice, reference=ref if choice=='allow' else '',
+                      epoch=uuid.uuid4().hex, baseline=personal.git(binding['paths']['dev'], 'rev-parse', 'HEAD'),
+                      selected_at=registry.moment().isoformat(), source='dev', target='plan')
+        registry.atomic_json(path, record)
+        return record
+
+
+def setup_results(repo, choice):
+    if choice is None:
+        if not sys.stdin.isatty() or (location(repo)/'result-grant.json').exists():
+            return
+        answer = input('이 프로젝트에서 dev 결과·결정을 기존 plan에 자동 보고할까요? [1 허용 / 2 나중에 설정] ').strip()
+        choice = 'allow' if answer in ('1','허용','allow') else 'later'
+    print('dev → plan result reporting:', result_choice(repo, choice)['choice'])
+
+
 def resolve(repo, roles, source, target, kind, provided):
+    if source=='dev' and target=='plan' and (location(repo)/'result-grant.json').exists():
+        if result_choice(repo)['choice']=='revoke':
+            raise ValueError('Dev-to-plan result grant revoked')
     scoped = (source,target,kind) == ('plan','dev','WORK_READY')
     record = read(repo) if scoped else None
     if record and (record['choice'] != 'later' or not provided):
@@ -107,7 +157,7 @@ def resolve(repo, roles, source, target, kind, provided):
         if not reference or reference != record['reference'] or (provided and provided != reference):
             raise ValueError('Clone-local work grant changed')
         return reference
-    if not provided or len(provided)>1024 or provided.startswith(PREFIX):
+    if not provided or len(provided)>1024 or provided.startswith((PREFIX,RESULT_PREFIX)):
         raise ValueError('Existing human grant reference required for this scope')
     if personal.profile(repo):
         key = 'harness.personal' + source.title() + 'To' + target.title() + 'Reference'
@@ -119,9 +169,10 @@ def resolve(repo, roles, source, target, kind, provided):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo',default='.')
-    p.add_argument('choice',choices=('status','allow','revoke'))
+    p.add_argument('choice',choices=('status','allow','later','revoke'))
+    p.add_argument('--direction',choices=('plan-to-dev','dev-to-plan'),default='plan-to-dev')
     a=p.parse_args()
-    print(json.dumps(configure(a.repo,a.choice),ensure_ascii=False,indent=2))
+    print(json.dumps((result_choice if a.direction=='dev-to-plan' else configure)(a.repo,a.choice),ensure_ascii=False,indent=2))
 
 
 if __name__=='__main__':

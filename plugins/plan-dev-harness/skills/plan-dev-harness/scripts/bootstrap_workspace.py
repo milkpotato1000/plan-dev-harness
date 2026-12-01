@@ -25,6 +25,7 @@ def main():
     import handoff_grant
     p = argparse.ArgumentParser(description=__doc__)
     terminal_start.add_options(p)
+    p.add_argument('--dev-to-plan', choices=('allow', 'later'))
     p.add_argument('--plan-to-dev', choices=('allow', 'later'))
     p.add_argument('--target', choices=('inspect','new','current','cancel'))
     p.add_argument('--directory', default='.', help='Selected directory or parent for a new project')
@@ -158,6 +159,7 @@ def main():
                        paths=dict(plan=str(plan), dev=str(dev)), legacy=False)
         personal.write_record(personal.common(primary)/'plan-dev-personal.json', mapping)
     handoff_grant.setup(plan, a.plan_to_dev)
+    handoff_grant.setup_results(plan, a.dev_to_plan)
     print('Created',root,'adopted plan',sha)
     if a.target:
         print('첫 plan 대화를 유지하거나 기획 맥락을 인계하세요. 데스크톱 연결 안내: references/first-session.md')

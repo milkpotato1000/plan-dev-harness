@@ -146,3 +146,5 @@ See `docs/process/worker-adapters.md` and `python3 scripts/worker_doctor.py --js
 Session registration (0.2.5): after explicit project-local setup, official lifecycle hooks observe roles/identities only. Read the installed docs/process/session-registration.md in the role worktree. Registration/reconnection is not approval, delivery or resume; preserve single writer, current P, stops and OPEN decisions. Missing/stale/conflicting host evidence stays pending; no sequential fallback or automatic new worker.
 
 When starting plan or dev from the project root, resolve the explicit role with scripts/project_root.py. Pin commands and edits to the verified role worktree. For a user's main deployment request follow docs/process/selective-deployment.md and publish only reviewed completed work.
+
+When dev result reporting is enabled, plan reads the result inbox on each natural turn. Dev commits a P-numbered result or decision and sends the authorized native notice when available. Preserve the current conversation and use the plan-owned review ledger. See “Dev reports and the plan inbox” in docs/process/agent-workflow.md.

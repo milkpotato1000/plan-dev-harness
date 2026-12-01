@@ -81,6 +81,7 @@ def main(argv=None):
     import handoff_grant
     p = argparse.ArgumentParser(description=__doc__)
     terminal_start.add_options(p)
+    p.add_argument('--dev-to-plan', choices=('allow', 'later'))
     p.add_argument('--plan-to-dev', choices=('allow', 'later'))
     p.add_argument('--repo', required=True)
     p.add_argument('--workspace')
@@ -109,6 +110,7 @@ def main(argv=None):
             print('KEEP',role,path,saved['branches'][role])
         if a.apply:
             handoff_grant.setup(repo, a.plan_to_dev)
+            handoff_grant.setup_results(repo, a.dev_to_plan)
         terminal_start.guidance(saved['paths'], saved['branches'], a.host, a.host_observation)
         return
     name = a.personal_name
@@ -179,6 +181,7 @@ def main(argv=None):
         finally:
             Path(lock.name).unlink()
     handoff_grant.setup(repo, a.plan_to_dev)
+    handoff_grant.setup_results(repo, a.dev_to_plan)
     terminal_start.guidance(paths, branches, a.host, a.host_observation)
 
 
