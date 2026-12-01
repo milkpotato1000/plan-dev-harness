@@ -359,7 +359,7 @@ refuse 정책이 적용됩니다. macOS의 Claude Code 2.1.332와 Claude Agent S
 Codex CLI 0.160.1에서 개발 브랜치의 카탈로그를 등록하고 설치합니다.
 
 ```sh
-codex plugin marketplace add milkpotato1000/plan-dev-harness --ref dev
+codex plugin marketplace add https://github.com/milkpotato1000/plan-dev-harness.git --ref dev
 codex plugin add plan-dev-harness@plan-dev-tools
 codex plugin list --marketplace plan-dev-tools --json
 ```
