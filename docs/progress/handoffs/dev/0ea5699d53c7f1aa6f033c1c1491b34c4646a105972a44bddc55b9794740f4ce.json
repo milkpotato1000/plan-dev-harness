@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "1ed3c6a0af727ff69aa8b01dbef9f8bc6d174fd9",
+  "document": "docs/feedback/dev/reviews/P027-result-inbox.md",
+  "summary": "P027 independent dev reporting, plan inbox and package verification complete.",
+  "next_action": "Review committed results, scope and limits using the existing common key.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T05:48:38.855138+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
