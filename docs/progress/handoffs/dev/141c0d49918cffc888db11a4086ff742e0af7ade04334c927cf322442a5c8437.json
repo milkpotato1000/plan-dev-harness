@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P018-claude-marketplace.md",
   "summary": "Public 0.2.8 release and anonymous installation verified",
   "next_action": "Review public install evidence",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T00:49:55.663398+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T00:50:25.145481+00:00",
+      "evidence": "Codex sent committed release verification to existing project plan"
     }
   ]
 }
