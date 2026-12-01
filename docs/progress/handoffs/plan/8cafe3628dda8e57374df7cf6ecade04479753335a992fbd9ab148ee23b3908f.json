@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "afd1456417e4103a563d28f1ac63e04f5cc3d0af",
+  "document": "docs/planning/plans/P029.md",
+  "summary": "프로젝트 공통 runtime 단일 업데이트",
+  "next_action": "P028 안전 경계 후 정확 채택하고 양쪽 설치형에서 실제 실행 버전 검증",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T08:50:30.891209+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
