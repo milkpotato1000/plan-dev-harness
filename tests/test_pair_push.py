@@ -114,7 +114,7 @@ class PairPushTests(unittest.TestCase):
         self.command(plan,'request','P901-diverged','--scope','dev','--remote','origin','--reference','Check divergent ref')
         self.command(dev,'inspect','P901-diverged',ok=False)
         self.assertEqual(self.run_at(self.remote,'git','rev-parse','refs/heads/personal/mina/dev').strip(),other)
-        self.run_at(dev,sys.executable,'scripts/workflow_control.py','pause','--scope','role','--reason','Fixture stop')
+        self.run_at(dev,sys.executable,'scripts/workflow_control.py','pause','--scope','role','--request','Fixture stop')
         self.run_at(dev,'git','add','docs/progress')
         self.run_at(dev,'git','commit','-m','Record fixture pause')
         self.assertIn('pause',self.command(dev,'inspect','P901-diverged',ok=False))

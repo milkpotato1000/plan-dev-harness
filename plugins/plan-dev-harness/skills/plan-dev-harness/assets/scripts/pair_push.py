@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 from personal_workspace import common, git, profile
 import plan_cards
@@ -23,7 +24,7 @@ def identity(repo):
     if not pair or pair['legacy']:
         raise ValueError('An explicit personal branch pair is required. For shared branches use the existing project grant.')
     for role in ROLES:
-        if pair['branches'][role] != 'personal/' + pair['name'] + '/' + role:
+        if not pair['branches'][role].startswith('personal/' + pair['name'] + '/'):
             raise ValueError('Review the nonstandard branch mapping before pushing')
     matches = [r for r in ROLES if Path(pair['paths'][r]) == repo and
                git(repo, 'branch', '--show-current') == pair['branches'][r]]
@@ -39,6 +40,8 @@ def destination(repo, remote, branch):
     push = git(repo, 'remote', 'get-url', '--push', '--all', remote).splitlines()
     if len(fetch) != 1 or fetch != push:
         raise ValueError('Push and fetch must identify the same single destination')
+    if fetch[0].startswith(('http://','https://')) and urlsplit(fetch[0]).username is not None:
+        raise ValueError('Use a credential helper and a remote URL without embedded credentials')
     def setting(key):
         return git(repo, 'config', '--get-all', key, optional=True)
     if setting('remote.'+remote+'.mirror').lower() == 'true' or setting('remote.'+remote+'.push'):
@@ -216,6 +219,7 @@ def publish(repo, pair, role, args, path, data):
     data['results'][role] = {k:v for k,v in item.items() if k != 'history'}
     result=data['results'][role]
     result['status']='sending'
+    data.setdefault('attempts',[]).append(dict(role=role,target=item['target'],expected=item['expected'],ref=item['ref']))
     shared_runtime.write(path,data)
     if item['expected'] != item['target']:
         env=dict(os.environ,PLAN_DEV_PUSH_REQUEST=args.key)
@@ -251,7 +255,14 @@ def main():
         else:
             data=shared_runtime.read(path)
             if args.command=='inspect':
-                print(json.dumps(review(repo,pair,role,data),indent=2))
+                try:
+                    snapshot = review(repo,pair,role,data)
+                except (OSError,ValueError,subprocess.SubprocessError) as error:
+                    if role in data['results']:
+                        data['results'][role]['detail']=str(error)
+                        shared_runtime.write(path,data)
+                    raise
+                print(json.dumps(snapshot,indent=2))
                 return
             if args.command=='publish':
                 if role not in data['roles']:
