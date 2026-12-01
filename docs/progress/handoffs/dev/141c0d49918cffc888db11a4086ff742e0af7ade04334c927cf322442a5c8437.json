@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "7d082d428ea2ee3e63fdf956c47be367ad92f375",
+  "document": "docs/feedback/dev/reviews/P018-claude-marketplace.md",
+  "summary": "Public 0.2.8 release and anonymous installation verified",
+  "next_action": "Review public install evidence",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T00:49:55.663398+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
