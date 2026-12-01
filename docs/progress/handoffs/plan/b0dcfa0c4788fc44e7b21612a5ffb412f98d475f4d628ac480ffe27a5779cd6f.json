@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P020.md",
   "summary": "Codex marketplace 설치·업데이트",
   "next_action": "안전한 경계에서 P020 채택 후 실제 Codex CLI 두 버전 설치 및 갱신 검증",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T00:56:57.087395+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T00:57:23.208029+00:00",
+      "evidence": "기존 dev 채팅에 P020 검토 SHA와 작업 범위 전달 성공"
     }
   ]
 }
