@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "ba42757797b4cd04272905141bdae9fd27d91b23",
+  "document": "docs/planning/plans/P024.md",
+  "summary": "루트 병렬 세션 및 완료 P만 main push",
+  "next_action": "정확 검토 SHA 채택 후 설치형 및 양쪽 marketplace에서 구현·검증",
+  "status": "SENT",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T05:06:17.851592+00:00",
+      "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T05:06:45.212748+00:00",
+      "evidence": "기존 dev 채팅에 P024 검토 SHA와 구현·설치형 검증 요청 전달 성공"
+    }
+  ]
+}
