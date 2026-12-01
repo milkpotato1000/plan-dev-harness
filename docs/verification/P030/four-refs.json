@@ -1,0 +1,35 @@
+{
+  "commit": "07b1f25292b2b53cbe2e9d054e7fb38db1366310",
+  "transport": "local bare Git remote",
+  "initial": {
+    "refs/heads/dev": "c612a95986e492d6c95e1ad2d0367d2d29db62bf",
+    "refs/heads/main": "c612a95986e492d6c95e1ad2d0367d2d29db62bf",
+    "refs/heads/plan": "c7775b95565a2d0fa1baf44c196afdc902a321ad"
+  },
+  "first_person_only": {
+    "refs/heads/dev": "c612a95986e492d6c95e1ad2d0367d2d29db62bf",
+    "refs/heads/main": "c612a95986e492d6c95e1ad2d0367d2d29db62bf",
+    "refs/heads/personal/alice/dev": "9353a6c7ff3cc4339f25ad05dfc19806243ff259",
+    "refs/heads/personal/alice/plan": "50cf79af9487a516dcdcba3cbbf23345521325d6",
+    "refs/heads/plan": "c7775b95565a2d0fa1baf44c196afdc902a321ad"
+  },
+  "concurrent": {
+    "personal/alice/plan": {
+      "target": "16e873f1d06a0d412015875b3bfaae3a67a4cf50",
+      "remote": "16e873f1d06a0d412015875b3bfaae3a67a4cf50"
+    },
+    "personal/alice/dev": {
+      "target": "0f3b0961f0f461a886e572010163a7bd1f6a0065",
+      "remote": "0f3b0961f0f461a886e572010163a7bd1f6a0065"
+    },
+    "personal/bob/plan": {
+      "target": "70d0bb2cd10ff57eb14605ee470db31f5f566171",
+      "remote": "70d0bb2cd10ff57eb14605ee470db31f5f566171"
+    },
+    "personal/bob/dev": {
+      "target": "01083c30c6255d50ec57e704a02e06f119bac8af",
+      "remote": "01083c30c6255d50ec57e704a02e06f119bac8af"
+    }
+  },
+  "main_after": "c612a95986e492d6c95e1ad2d0367d2d29db62bf"
+}
