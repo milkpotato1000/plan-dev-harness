@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "950dbe1c5cd113ef37338fccdf1154b1ab3d842a",
+  "document": "docs/feedback/dev/reviews/P026-existing-root-rollout.md",
+  "summary": "P026 compatibility entry and both tagged skill payloads verified across four real project roots.",
+  "next_action": "Review committed results, scope and limits using the existing common key.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T05:34:10.849428+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
