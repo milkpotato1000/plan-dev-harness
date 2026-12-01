@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -31,12 +32,26 @@ def inspect(directory):
     return Path(top) if top else None, children
 
 
-def identifier(value, prompt):
+PROJECT_NAME = r'[\w][\w .-]{0,127}'
+
+
+def identifier(value, prompt, pattern=r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}'):
     if not value and sys.stdin.isatty():
         value = input(prompt).strip()
-    if not value or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', value):
+    if not value or not re.fullmatch(pattern, value):
         raise ValueError(prompt + ' Supply a short name using letters, digits, _ or -.')
     return value
+
+
+def use_personal(repo, args):
+    options = ['--repo', str(repo)]
+    for flag, value in [('--personal-name', args.personal_name), ('--host', args.host),
+                        ('--host-observation', args.host_observation)]:
+        if value:
+            options.extend([flag, value])
+    if args.apply:
+        options.append('--apply')
+    personal.main(options)
 
 
 def select(args):
@@ -50,7 +65,7 @@ def select(args):
     if args.parent:
         raise ValueError('Use --directory with --target')
     if args.target == 'new':
-        args.name = identifier(args.name, '새 프로젝트 이름: ')
+        args.name = identifier(args.name, '새 프로젝트 이름: ', PROJECT_NAME)
         root = directory / args.name
         available(root)
     else:
@@ -66,35 +81,22 @@ def select(args):
         raise ValueError('Selected location lies inside ' + str(top) + '. Choose its root or a location outside.')
     if args.apply and args.confirm_path != str(root):
         raise ValueError('Preview first and confirm the absolute destination with --confirm-path ' + str(root))
+    print('Selected target:', root)
+    if not args.apply:
+        print('After reviewing the preview, include --apply --confirm-path', shlex.quote(str(root)))
     if top:
         if not personal.git(root, 'rev-parse', '--verify', 'HEAD', optional=True):
             raise ValueError('Selected Git root has no commit. Choose a location outside this Git root or prepare its first reviewed commit.')
         if not personal.git(root, 'show', 'HEAD:.harness/policy.json', optional=True):
             raise ValueError('Existing Git project: preview install_harness.py on its planning branch, review and commit the installation, then repeat current setup.')
-        options = ['--repo', str(root)]
-        if args.personal_name:
-            options += ['--personal-name', args.personal_name]
-        if args.host:
-            options += ['--host', args.host]
-        if args.host_observation:
-            options += ['--host-observation', args.host_observation]
-        if args.apply:
-            options.append('--apply')
-        personal.main(options)
+        use_personal(root, args)
         return None
     if args.target == 'current':
         primary = root / (root.name + '_main')
         if primary.is_dir() and (primary/'.git').is_dir():
             saved = personal.profile(primary)
             if saved and saved.get('workspace') == str(root):
-                options = ['--repo', str(primary)]
-                if args.personal_name:
-                    options += ['--personal-name', args.personal_name]
-                if args.host:
-                    options += ['--host', args.host]
-                if args.host_observation:
-                    options += ['--host-observation', args.host_observation]
-                personal.main(options)
+                use_personal(primary, args)
                 return None
     args.personal_name = identifier(args.personal_name, '개인 브랜치에 사용할 이름: ')
     args.plan_branch = 'personal/' + args.personal_name + '/plan'

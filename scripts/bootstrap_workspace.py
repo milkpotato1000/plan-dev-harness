@@ -49,7 +49,8 @@ def main():
         parent = Path(a.parent).expanduser().resolve()
         root = parent / a.name
         existing = False
-    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', a.name):
+    name_pattern = setup_target.PROJECT_NAME if a.target else r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}'
+    if not re.fullmatch(name_pattern, a.name):
         raise ValueError('Use a short project name containing letters, digits, hyphens or underscores')
     if not parent.is_dir():
         raise ValueError('Parent directory must exist')
