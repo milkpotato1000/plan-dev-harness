@@ -84,6 +84,9 @@ class SharedRuntimeTests(unittest.TestCase):
         current=json.loads(self.call(self.dev,'git','harness','doctor'))
         self.assertEqual(current['version'],'1.1.0')
         self.assertEqual(current['installation_version'],'1.0.0')
+        queue=json.loads(self.call(self.dev,'git','harness','work_queue','--owner','all','--json'))
+        self.assertEqual(queue['branch'],'personal/worker/dev')
+        self.assertEqual(queue['owner'],'all')
         hook_trace=self.base/'actual-hook'
         self.call(self.dev,'git','commit','--allow-empty','-m','Fixture hook execution',
                   env=dict(os.environ,RUNTIME_TEST_HOOK=str(hook_trace)))

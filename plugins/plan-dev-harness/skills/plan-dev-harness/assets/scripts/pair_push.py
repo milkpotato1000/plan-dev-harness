@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
+import shlex
 import sys
 from urllib.parse import urlsplit
 
@@ -126,6 +128,8 @@ def request(repo, pair, role, args, path):
 def controls(repo):
     raw = subprocess.check_output([*shared_runtime.child(repo,'work_queue'),'--owner','all','--json'],cwd=repo)
     queue = json.loads(raw)
+    if queue.get('owner') != 'all' or queue.get('branch') != git(repo,'branch','--show-current'):
+        raise ValueError('Cannot verify role controls in this worktree')
     if queue.get('paused_sessions') or queue.get('pending_decisions'):
         raise ValueError('A pause or OPEN decision requires review')
 
@@ -185,7 +189,36 @@ def check_hook(repo, key, sha, ref, old, remote_args):
         ref != 'refs/heads/'+pair['branches'][role] or role not in data['roles'] or
         destination(repo,data['remote'],pair['branches'][role]) != data['url']):
         raise ValueError('Push does not match the reserved remote ref transaction')
+    if git(repo,'rev-parse','HEAD') != sha or git(repo,'status','--porcelain'):
+        raise ValueError('Worktree changed after reviewing the push')
     controls(repo)
+
+
+def push_with_hooks(repo, remote, item, hook_dir, legacy, key):
+    cmd=['git','-c','push.followTags=false','-c','push.recurseSubmodules=no']
+    env=dict(os.environ,PLAN_DEV_PUSH_REQUEST=key)
+    with tempfile.TemporaryDirectory(prefix='personal-push-') as tmp:
+        if legacy:
+            # Older managed hooks call the same guard but discard Git's two
+            # arguments. Forward them for this transaction and chain every
+            # other configured hook at its original path.
+            hooks=Path(tmp)
+            current=(repo/hook_dir).resolve()
+            for original in current.iterdir():
+                if original.name!='pre-push' and original.is_file() and os.access(original,os.X_OK):
+                    wrapper=hooks/original.name
+                    wrapper.write_text('#!/bin/sh\nexec '+shlex.quote(str(original))+' "$@"\n')
+                    wrapper.chmod(0o700)
+            entry=common(repo)/shared_runtime.STORE/'entry.py'
+            if not entry.is_file():
+                raise ValueError('Configure the shared runtime before using a legacy pre-push hook')
+            guard=[sys.executable,'-B',str(entry),'--repo',str(repo),'contract_guard','pre-push']
+            wrapper=hooks/'pre-push'
+            wrapper.write_text('#!/bin/sh\nexec '+shlex.join(guard)+' "$@"\n')
+            wrapper.chmod(0o700)
+            cmd.extend(['-c','core.hooksPath='+str(hooks)])
+        cmd.extend(['push','--porcelain',remote,item['target']+':'+item['ref']])
+        subprocess.run(cmd,cwd=repo,env=env,check=True)
 
 
 def publish(repo, pair, role, args, path, data):
@@ -197,6 +230,8 @@ def publish(repo, pair, role, args, path, data):
         git(repo,'merge-base','--is-ancestor',previous['target'],observed)
         return
     item = review(repo,pair,role,data)
+    if previous.get('target') and previous['target'] != item['target']:
+        raise ValueError('This request already reserved a different exact target')
     if item['review'] != args.review:
         raise ValueError('Review the current outgoing commits and remote ref again')
     hook_dir = git(repo,'config','--get','core.hooksPath',optional=True)
@@ -204,7 +239,7 @@ def publish(repo, pair, role, args, path, data):
     hook = repo/'.githooks/pre-push'
     expected_hook = b'#!/bin/sh\nset -eu\nexec python3 scripts/contract_guard.py pre-push "$@"\n'
     legacy_hook = expected_hook.replace(b' "$@"',b'')
-    allowed_hooks = (expected_hook,legacy_hook) if hook_dir == str(bridge) else (expected_hook,)
+    allowed_hooks = (expected_hook,legacy_hook)
     if (hook_dir not in ('.githooks',str(bridge)) or hook.is_symlink() or not os.access(hook,os.X_OK)
         or hook.read_bytes() not in allowed_hooks):
         raise ValueError('Integrate the existing pre-push hook before using the one-request guard')
@@ -222,10 +257,7 @@ def publish(repo, pair, role, args, path, data):
     data.setdefault('attempts',[]).append(dict(role=role,target=item['target'],expected=item['expected'],ref=item['ref']))
     shared_runtime.write(path,data)
     if item['expected'] != item['target']:
-        env=dict(os.environ,PLAN_DEV_PUSH_REQUEST=args.key)
-        cmd=['git','-c','push.followTags=false','-c','push.recurseSubmodules=no','push','--porcelain',
-             data['remote'],item['target']+':'+item['ref']]
-        subprocess.run(cmd,cwd=repo,env=env,check=True)
+        push_with_hooks(repo,data['remote'],item,hook_dir,hook.read_bytes()==legacy_hook,args.key)
     result['observed']=remote_tip(repo,data['remote'],item['ref'])
     git(repo,'merge-base','--is-ancestor',item['target'],result['observed'])
     result['status']='verified'
