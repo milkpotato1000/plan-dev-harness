@@ -265,7 +265,7 @@ def migrate_hooks(root, store):
            'pre-push pre-receive update proc-receive post-receive post-update reference-transaction '
            'push-to-checkout pre-auto-gc post-rewrite sendemail-validate fsmonitor-watchman '
            'p4-changelist p4-prepare-changelist p4-post-changelist p4-pre-submit post-index-change').split()
-    raw=("#!/bin/sh\nexec python3 -B "+shlex.quote(str(store/'entry.py'))+
+    raw=('#!/bin/sh\n[ -x ".githooks/${0##*/}" ] || exit 0\nexec python3 -B '+shlex.quote(str(store/'entry.py'))+
          ' internal-hook "${0##*/}" "$@"\n').encode()
     for name in names:
         path=hooks/name

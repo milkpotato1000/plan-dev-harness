@@ -83,7 +83,11 @@ def main(argv=None):
     config = dict(planning_branch=args.plan_branch, development_branch=args.dev_branch,
                   release_branch=args.release_branch, protected_paths=paths, baseline_file=BASELINE, p_card_execution=True)
     hook_path = git(root, 'config', '--get', 'core.hooksPath', required=False).stdout.strip()
-    if hook_path and hook_path != '.githooks':
+    import shared_runtime
+    _, runtime_store = shared_runtime.locate(root)
+    managed_router = str(runtime_store/'hooks')
+    recognized_router = hook_path == managed_router and (runtime_store/'active.json').is_file()
+    if hook_path and hook_path != '.githooks' and not recognized_router:
         raise ValueError('Integrate the existing hook system first: ' + hook_path)
     if not hook_path:
         default = Path(git(root, 'rev-parse', '--git-path', 'hooks').stdout.strip())
@@ -124,7 +128,6 @@ def main(argv=None):
     desired[MANIFEST] = (json.dumps(dict(schema_version=1, version=VERSION,
         options={'branches':list(branches),'protect':args.protect,'agent':args.agent},
         files={name:digest(raw) for name,raw in desired.items()}), indent=2)+'\n').encode()
-    import shared_runtime
     candidate = shared_runtime.preflight(root, BASE)
     _, store = shared_runtime.locate(root)
     if (store/'active.json').exists():
