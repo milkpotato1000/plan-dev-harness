@@ -1,0 +1,4 @@
+{
+  "claude_public_update": "0.2.8 to 0.2.9, cached CLI passed",
+  "codex_dev_to_default": "remove plugin and catalog, add default and reinstall, verified exact public SHA"
+}

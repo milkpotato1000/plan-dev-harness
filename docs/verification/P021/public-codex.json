@@ -1,0 +1,11 @@
+{
+  "version": "0.2.9",
+  "cli": "codex-cli 0.160.1",
+  "source": "public origin/main via HTTPS",
+  "catalog": "plan-dev-tools",
+  "files": 62,
+  "skill": "plan-dev-harness:plan-dev-harness",
+  "catalog_update": "passed",
+  "preview": "passed",
+  "credentials": "disabled"
+}
