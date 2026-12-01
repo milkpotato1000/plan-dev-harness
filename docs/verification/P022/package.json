@@ -1,0 +1,9 @@
+{
+  "source": "46b4b024f6ad1335f2a347a6f73ebaa3af06600b",
+  "versions": {
+    "codex": "0.2.10",
+    "claude": "0.2.10"
+  },
+  "installed_skill_files": 64,
+  "payload_digest": "c8ac9ba4b4c208b3d842738311524974f0da1e370676d18f906e3a54b479ada6"
+}

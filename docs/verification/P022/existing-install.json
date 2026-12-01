@@ -1,0 +1,9 @@
+{
+  "manual_skill": "0.2.10",
+  "project": "existing 0.2.9",
+  "interactive_apply_prompts": 1,
+  "subsequent_apply_prompts": 0,
+  "explicit_choice": "allow",
+  "revoke": "pass",
+  "worktrees": "clean; HEAD unchanged"
+}
