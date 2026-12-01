@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "5105decdf210d04e5432f08bad12e99d7f772610",
+  "document": "docs/planning/plans/P017.md",
+  "summary": "Claude marketplace 설치 및 update 후보",
+  "next_action": "P017 정확 채택 후 격리 marketplace 두 버전 설치 및 갱신 검증",
+  "status": "SENT",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T00:38:08.652000+00:00",
+      "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T00:38:34.739637+00:00",
+      "evidence": "같은 프로젝트 기존 dev에 P017 검토 SHA와 검증 범위 전달 성공"
+    }
+  ]
+}
