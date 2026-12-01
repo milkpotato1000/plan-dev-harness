@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "5d55d9b2994dfe0f8e05297898fb7a62b399ac12",
+  "document": "docs/planning/plans/P021.md",
+  "summary": "0.2.9 양쪽 마켓플레이스 정식 발행",
+  "next_action": "최종 전체 회귀 후 공개 발행·설치 및 업데이트 확인",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T01:10:24.840598+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
