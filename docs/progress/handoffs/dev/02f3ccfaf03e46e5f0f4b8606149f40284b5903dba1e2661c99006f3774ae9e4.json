@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P022-plan-to-dev-grant.md",
   "summary": "P022 local grant setup, scope and revocation verified",
   "next_action": "Review source, evidence and fixture/live boundary",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T01:55:55.564888+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T01:56:27.423698+00:00",
+      "evidence": "Sent committed P022 verification and source hash to existing project plan chat"
     }
   ]
 }
