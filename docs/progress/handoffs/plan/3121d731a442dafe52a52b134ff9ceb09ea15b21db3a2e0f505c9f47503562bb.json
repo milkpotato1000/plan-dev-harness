@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P030.md",
   "summary": "plan 요청으로 개인 dev 구현까지 push",
   "next_action": "안전 경계에서 채택 후 개인 원격 목적지 분리와 실제 push 검증",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T09:08:30.087020+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T09:09:09.889834+00:00",
+      "evidence": "기존 dev에 P030 검토 SHA와 두 사용자 동시 원격 푸시 검증 요청 전달 성공"
     }
   ]
 }
