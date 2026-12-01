@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "e35dc2d8a6101ab3adb226d59060e0fa193559a8",
+  "document": "docs/feedback/dev/reviews/P019-install-target-first-sessions.md",
+  "summary": "P019 exact target and first-session results",
+  "next_action": "Review verified setup and desktop host limits",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T00:57:13.557052+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
