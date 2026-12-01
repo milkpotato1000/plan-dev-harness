@@ -176,6 +176,19 @@ class RootDeploymentTests(unittest.TestCase):
         self.cmd(container,*cli,*opts,ok=False)
         self.assertEqual(self.git(dev,'diff','--cached','--name-only'),'draft.txt')
 
+    def test_split_project_without_release_checkout(self):
+        self.seed()
+        # Switch only the fixture release checkout away before simulating a plan-primary layout.
+        self.git(self.root,'switch','-c','fixture-maintenance')
+        container=self.root/'personal/mina'
+        cli=[sys.executable,'-B',str(ROOT/'scripts/project_root.py'),'plan','--root',str(container)]
+        self.assertIsNone(json.loads(self.cmd(container,*cli))['main'])
+        self.cmd(container,sys.executable,'-B',str(ROOT/'scripts/deploy_completed.py'),'--root',str(container),
+                 '--publish','--verify',sys.executable,'-c',"from pathlib import Path; assert Path('product.txt').exists()")
+        self.assertEqual(self.git(self.root,'branch','--show-current'),'fixture-maintenance')
+        self.assertEqual(self.git(self.root,'rev-parse','main'),self.baseline)
+        self.assertEqual(self.git(self.remote,'show','main:product.txt'),'complete P001')
+
     def test_missing_review_and_dirty_release(self):
         self.seed()
         review='docs/planning/deployments/P001.json'

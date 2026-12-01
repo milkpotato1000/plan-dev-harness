@@ -17,21 +17,24 @@ import terminal_start
 def layout(root):
     root = personal.checked_path(root)
     if not (root/'.git').exists():
-        # Old split layouts may use a custom release branch and different folder names.
-        mains = []
+        projects = {}
         for child in root.iterdir():
             if child.is_symlink() or not (child/'.git').exists() or not (child/'.harness/policy.json').is_file():
                 continue
+            row = registry.repository(child)
             policy = json.loads((child/'.harness/policy.json').read_text())
-            if registry.repository(child)[2] == policy['release_branch']:
-                mains.append(child)
-        if len(mains) != 1:
+            if row[2] in (policy['planning_branch'],policy['development_branch'],policy['release_branch']):
+                if row[1] not in projects or row[2]==policy['planning_branch']:
+                    projects[row[1]]=child
+        if len(projects) != 1:
             raise ValueError('Select one existing harness project root')
-        root = mains[0]
+        root = next(iter(projects.values()))
     binding = handoff_grant.pair(root)
     policy = json.loads(personal.git(root,'show','HEAD:.harness/policy.json'))
     branch = policy['release_branch']
     matches = [t['worktree'] for t in personal.worktrees(root) if t.get('branch')=='refs/heads/'+branch]
+    if not matches:
+        return None,branch,binding
     if len(matches)!=1:
         raise ValueError('Release worktree is missing or ambiguous')
     main = Path(matches[0])
@@ -55,7 +58,7 @@ def main():
     path=Path(binding['paths'][role])
     states=terminal_start.states(binding['paths'],binding['branches'],args.host,args.host_observation)
     state=states[role]
-    info=dict(role=role,worktree=str(path),branch=binding['branches'][role],main=str(release),writer=state)
+    info=dict(role=role,worktree=str(path),branch=binding['branches'][role],main=str(release) if release else None,writer=state)
     print(json.dumps(info,ensure_ascii=False),flush=True)
     if args.verify_session:
         if not args.host_observation or state!='open' or Path.cwd().resolve()!=path:

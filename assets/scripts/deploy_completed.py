@@ -176,7 +176,8 @@ def build(repo,candidate,base,plan,dev):
 
 
 def deploy(args):
-    repo,branch,binding=project_root.layout(args.root)
+    release,branch,binding=project_root.layout(args.root)
+    repo=release or Path(binding['paths']['plan'])
     remote=setting(repo,'branch.'+branch+'.remote') or 'origin'
     if remote not in git(repo,'remote').splitlines():
         raise ValueError('Configure the release branch remote')
@@ -192,14 +193,22 @@ def deploy(args):
             raise ValueError('Cannot identify remote release branch')
         return line[0]
     def clean():
+        if release is None:
+            if any(row.get('branch')=='refs/heads/'+branch for row in project_root.personal.worktrees(repo)):
+                raise ValueError('Release checkout appeared; re-resolve the project')
+            return
         if git(repo,'branch','--show-current')!=branch or git(repo,'status','--porcelain','--untracked-files=all'):
             raise ValueError('Release worktree changed or is dirty')
     common=registry.repository(repo)[1]
     with registry.locked(common/'plan-dev-deploy'):
         clean()
         workflow(binding)
-        base=git(repo,'rev-parse','HEAD')
         remote_sha=remote_tip()
+        base=git(repo,'rev-parse','HEAD') if release else remote_sha
+        if not release:
+            print('No release worktree; using observed remote main',base)
+            if subprocess.run(['git','cat-file','-e',base+'^{commit}'],cwd=repo,capture_output=True).returncode:
+                git(repo,'fetch','--no-tags','--no-write-fetch-head',remote,base)
         state=common/'plan-dev-deploy/pending.json'
         if state.exists():
             pending=registry.read_json(state)
@@ -207,7 +216,8 @@ def deploy(args):
                 raise ValueError('Pending publication targets a different remote')
             if remote_sha==pending['candidate'] and base in (pending['base'],remote_sha):
                 if args.publish:
-                    git(repo,'merge','--no-overwrite-ignore','--ff-only',remote_sha)
+                    if release:
+                        git(repo,'merge','--no-overwrite-ignore','--ff-only',remote_sha)
                     state.unlink()
                 print('Already published',remote_sha)
                 return
@@ -243,10 +253,10 @@ def deploy(args):
                 raise ValueError('Verification changed candidate')
             clean()
             for path in git(candidate,'diff','--no-renames','--name-only','-z',base,sha,raw=True).decode().split('\0')[:-1]:
-                if not entry(repo,base,path) and ((repo/path).exists() or (repo/path).is_symlink()):
+                if release and not entry(repo,base,path) and ((repo/path).exists() or (repo/path).is_symlink()):
                     raise ValueError('Local path would be overwritten: '+path)
             workflow(binding)
-            if git(repo,'rev-parse','HEAD')!=base or remote_tip()!=base or any(
+            if (release and git(repo,'rev-parse','HEAD')!=base) or remote_tip()!=base or any(
                     git(binding['paths'][r],'rev-parse','HEAD')!=tip for r,tip in [('plan',plan),('dev',dev)]):
                 raise ValueError('Release inputs changed during verification')
             git(repo,'fetch','--quiet','--no-tags','--no-write-fetch-head',str(candidate),sha)
@@ -256,9 +266,10 @@ def deploy(args):
             if actual!=sha:
                 raise ValueError(f'Push exit {result.returncode}, actual remote {actual}; inspect rejection before retry')
             clean()
-            if git(repo,'rev-parse','HEAD')!=base:
+            if release and git(repo,'rev-parse','HEAD')!=base:
                 raise ValueError('Published; local release worktree requires reconciliation')
-            git(repo,'merge','--no-overwrite-ignore','--ff-only',sha)
+            if release:
+                git(repo,'merge','--no-overwrite-ignore','--ff-only',sha)
             state.unlink()
             print('Published',actual)
 
@@ -271,7 +282,8 @@ def main():
     p.add_argument('--verify',nargs=argparse.REMAINDER,metavar='COMMAND')
     args=p.parse_args()
     if args.describe:
-        repo,_,_=project_root.layout(args.root)
+        main,_,binding=project_root.layout(args.root)
+        repo=main or Path(binding['paths']['plan'])
         print(json.dumps(describe(repo,args.describe)[0],indent=2))
     else:
         deploy(args)
