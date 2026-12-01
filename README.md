@@ -5,16 +5,41 @@ Git worktree로 plan/dev를 분리하고, 준비된 P카드와 정확한 계획 
 새 요구 접수부터 검증 증거·완료 처리까지 파일로 남겨 도구를 바꿔도 같은 작업을 이어갈 수 있습니다.
 
 Python 표준 라이브러리 + Git만 사용합니다. 계정 토큰, API 키, MCP 서버, 유료 모델 호출이 설치에 필요하지 않습니다.
-정식 배포는 **0.2.7 / MIT**, 배포일은 **2026-11-30 (Asia/Seoul)**.
-[정식 릴리스 v0.2.7](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.7)과
+정식 배포는 **0.2.8 / MIT**, 배포일은 **2026-12-01 (Asia/Seoul)**.
+[정식 릴리스 v0.2.8](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.8)과
 [회사 Claude Code 설치 안내](docs/claude-code-install.md)를 제공합니다. Python **3.9 이상**, Git **2.31 이상**, POSIX shell 환경을 대상으로 합니다.
 macOS에서 실제 검증했습니다. Linux/WSL 사용 절차는 같지만 이 릴리스에서 직접 검증하지 않았고,
 네이티브 Windows 지원은 확인하지 않았습니다. 모델이 모든 규칙을 준수한다고 보장하는 도구는 아닙니다.
 
+## Claude Code에 설치하기
+
+터미널에서 공개 마켓플레이스를 등록하고 플러그인을 설치하세요. GitHub 계정 없이 사용할 수 있습니다. 이 절차는 Claude Code 2.1.333, Python 3.9 이상, Git 2.31 이상을 기준으로 검증했습니다.
+
+```sh
+claude plugin marketplace add milkpotato1000/plan-dev-harness
+claude plugin install plan-dev-harness@plan-dev-tools
+```
+
+프로젝트에서 새 Claude Code 세션을 열어 다음과 같이 요청하세요.
+
+```text
+/plan-dev-harness:plan-dev-harness
+이 프로젝트의 plan/dev 설정을 미리 보여줘.
+```
+
+업데이트할 때는 다음 두 명령을 실행하고 새 세션을 여세요.
+
+```sh
+claude plugin marketplace update plan-dev-tools
+claude plugin update plan-dev-harness@plan-dev-tools
+```
+
+자동 업데이트를 원하면 Claude Code의 `/plugin` → **Marketplaces** → **plan-dev-tools**에서 auto-update를 켜세요. 외부 카탈로그의 기본값은 꺼짐입니다. [수동 스킬에서 전환하거나 프로젝트 runtime을 업그레이드하는 방법](docs/claude-code-install.md)
+
 ## 공동 저장소에서 개인 plan/dev 사용하기
 
 동료는 clone 후 평소처럼 feature 브랜치에서 작업하고 팀 통합 브랜치로 PR을 엽니다.
-개인 하네스를 원하는 사람은 0.2.7이 설치된 clone에서 다음 명령으로 이름을 입력하고 경로와 브랜치를 확인합니다.
+개인 하네스를 원하는 사람은 0.2.8이 설치된 clone에서 다음 명령으로 이름을 입력하고 경로와 브랜치를 확인합니다.
 
 ```sh
 python3 -B scripts/personal_workspace.py --repo "$PWD"
@@ -86,24 +111,24 @@ dev에 푸시한 상태, GitHub 기본 브랜치에 보이는 상태를 각각 �
 같은 세션이 이미 읽은 지침까지 자동 교체됐다고 가정하지 말고 새 세션에서 재확인하세요.
 위 0.2.1·0.2.2 변경은 v0.2.3에 함께 배포됐습니다. 중간 버전별 GitHub Release를 발행했다는 뜻은 아닙니다.
 
-## 회사 Claude Code에 v0.2.7 설치
+## 회사 Claude Code에 v0.2.8 설치
 
-이 배포는 **SKILL.md + Python CLI**입니다. marketplace의 `/plugin install`로 설치하지 않습니다.
+수동 설치에서는 같은 SKILL.md와 Python CLI를 고정 태그에서 복사합니다.
 공개 소스를 고정 태그로 내려받아 개인 스킬 위치에 설치합니다. 아래 clone 목적지는 없어야 합니다.
 
 ```sh
 mkdir -p "$HOME/tools"
-git clone --branch v0.2.7 --single-branch \
+git clone --branch v0.2.8 --single-branch \
   https://github.com/milkpotato1000/plan-dev-harness.git \
-  "$HOME/tools/plan-dev-harness-v0.2.7"
-cd "$HOME/tools/plan-dev-harness-v0.2.7"
+  "$HOME/tools/plan-dev-harness-v0.2.8"
+cd "$HOME/tools/plan-dev-harness-v0.2.8"
 python3 scripts/install_skill.py --agent claude
 # 미리보기의 목적지를 확인한 뒤 적용
 python3 scripts/install_skill.py --agent claude --apply
 cat "$HOME/.claude/skills/plan-dev-harness/VERSION"
 ```
 
-`0.2.7`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
+`0.2.8`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
 기존 설치와 같으면 `KEEP`, 다르면 기존 파일을 보존하고 거절합니다. `install_skill.py`에는
 `--upgrade`가 없습니다. [프로젝트 범위 설치·충돌 처리·확인 방법](docs/claude-code-install.md)을 따르세요.
 공개 소스 다운로드와 이 설치에는 별도 GitHub 토큰이나 MCP 연결이 필요하지 않습니다.
@@ -112,8 +137,8 @@ Claude Code 계정·회사 네트워크 및 조직의 스킬 허용 정책은 �
 ## 빠른 시작: 새 프로젝트
 
 ```sh
-git clone --branch v0.2.7 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.7
-cd plan-dev-harness-v0.2.7
+git clone --branch v0.2.8 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.8
+cd plan-dev-harness-v0.2.8
 mkdir -p "$HOME/projects"
 python3 scripts/bootstrap_workspace.py --parent "$HOME/projects" --name demo
 # 출력 경로를 확인한 뒤 적용 (parent는 먼저 존재해야 합니다)
@@ -155,7 +180,7 @@ python3 scripts/install_skill.py --agent claude
 프로젝트 한정 설치는 `--skills-dir "/absolute/project/.agents/skills"` 또는
 `--skills-dir "/absolute/project/.claude/skills"`로 지정합니다. 스크립트·템플릿까지 독립 복사하므로
 원본 배포 저장소를 옮겨도 설치된 스킬은 실행할 수 있습니다. 기존의 다른 버전/수정된 스킬은 보존하고 중단합니다.
-이 릴리스는 **Git에서 설치하는 공통 스킬 + CLI**이며 각 앱의 마켓플레이스 플러그인 등록은 포함하지 않습니다.
+Codex는 공통 스킬 설치를 사용하며 Claude Code는 자체 마켓플레이스 설치도 지원합니다.
 
 Codex에서는 `$plan-dev-harness`, Claude Code에서는 `/plan-dev-harness`로 요청할 수 있습니다.
 새 세션에서 스킬/프로젝트 규칙을 읽었는지 확인하세요. 도구별 권한·sandbox·조직 정책은 별도로 적용됩니다.
@@ -282,7 +307,7 @@ install_skill.py에는 --upgrade가 없습니다. Codex 기본 ~/.agents/skills�
 
 ## 독립 plan/dev worker
 
-0.2.7에는 독립 plan/dev 세션과 읽기 전용 worker 진단이 포함됩니다.
+0.2.8에는 독립 plan/dev 세션과 읽기 전용 worker 진단이 포함됩니다.
 [독립 Claude worker 설정](references/claude-workers.md)을 읽고 프로젝트 로컬 preview 후 설치하세요.
 Plan은 실행 승인을 기록하고 독립 dev에 전달한 뒤 다음 기획으로 돌아갑니다. Dev는 정확 SHA를
 내부 수신·적용해 순차 실행하며 사용자에게 채택 문장을 다시 요구하지 않습니다. 연결이 없거나
