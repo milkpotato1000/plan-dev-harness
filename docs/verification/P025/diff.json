@@ -1,0 +1,9 @@
+{
+  "candidate": "752b06f871c92d17dfa92c8ce55b7c3bc9295382",
+  "baseline": "451f548f6f91895776b4598afe5c1f3db24aab60",
+  "changed_files": 58,
+  "added_private_path_or_key_matches": 0,
+  "versions": "0.2.11",
+  "guides": "relative links verified",
+  "guard": "exact commit passed"
+}

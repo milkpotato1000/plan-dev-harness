@@ -1,0 +1,14 @@
+{
+  "root_roles": "plan and dev matched",
+  "deploy_preview": "Nothing to deploy 36ece0e36627d5ff703a32722e5194435dc3ad97",
+  "grant_fixture": "allow, status, revoke passed",
+  "version": "0.2.11",
+  "cli": "codex-cli 0.160.1",
+  "source": "public origin/main via HTTPS",
+  "catalog": "plan-dev-tools",
+  "files": 69,
+  "skill": "plan-dev-harness:plan-dev-harness",
+  "catalog_update": "passed",
+  "preview": "passed",
+  "credentials": "disabled"
+}
