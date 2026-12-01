@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P025.md",
   "summary": "P024 검증 후 정식 발행",
   "next_action": "P024 완료 후 후보 검증 및 양쪽 공개 배포",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T05:11:58.444251+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T05:12:27.345896+00:00",
+      "evidence": "기존 dev에 P024 검증 조건부 P025 정식 배포 전달 성공"
     }
   ]
 }

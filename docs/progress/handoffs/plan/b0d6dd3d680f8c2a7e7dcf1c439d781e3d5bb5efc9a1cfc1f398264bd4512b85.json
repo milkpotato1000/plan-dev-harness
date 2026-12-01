@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P026.md",
   "summary": "기존 하네스 프로젝트 신규 구조로 이관",
   "next_action": "P025 공개 SHA로 대상별 보존 이관 및 확인",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T05:11:58.561986+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T05:12:27.496899+00:00",
+      "evidence": "기존 dev에 P025 공개 SHA 기반 P026 현장 이관 전달 성공"
     }
   ]
 }
