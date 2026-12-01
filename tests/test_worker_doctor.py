@@ -38,7 +38,9 @@ class WorkerDoctorTests(unittest.TestCase):
         self.assertEqual(before,hashes()); self.assertFalse(result['performs_actions'])
         self.assertNotIn('plan-fixture',json.dumps(result)); self.assertEqual(result['next_dev'],'P001')
         self.assertEqual(doctor.diagnose(self.f.dev)['dispatch'],'pending')
-        self.assertEqual((self.f.plan/'scripts/worker_doctor.py').read_bytes(),(BASE/'scripts/worker_doctor.py').read_bytes())
+        actual = json.loads(subprocess.check_output(['git','harness','worker_doctor','--runtime-info'],cwd=self.f.plan))
+        self.assertEqual((Path(actual['runtime'])/'scripts/worker_doctor.py').read_bytes(),
+                         (BASE/'assets/scripts/worker_doctor.py').read_bytes())
 
     def test_identity_project_branch_writer_and_capability_fail_closed(self):
         cases=[]
