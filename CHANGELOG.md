@@ -1,3 +1,7 @@
+# 0.2.9 — 2026-12-01
+
+Claude Code와 Codex에서 같은 공개 Git 카탈로그의 하네스를 설치하고 갱신할 수 있습니다. 새 프로젝트 또는 기존 폴더를 선택하면 개인 plan/dev 경로를 미리 보여줍니다. [설치 및 업데이트](docs/releases/v0.2.9.md)
+
 # 0.2.8 — 2026-12-01
 
 Claude Code 사용자가 공개 마켓플레이스에서 `plan-dev-harness@plan-dev-tools`를 설치하고 업데이트할 수 있습니다. 플러그인과 수동 설치는 같은 하네스 스킬을 제공합니다. [설치 안내](README.md#claude-code에-설치하기)

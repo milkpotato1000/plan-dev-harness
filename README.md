@@ -5,8 +5,8 @@ Git worktree로 plan/dev를 분리하고, 준비된 P카드와 정확한 계획 
 새 요구 접수부터 검증 증거·완료 처리까지 파일로 남겨 도구를 바꿔도 같은 작업을 이어갈 수 있습니다.
 
 Python 표준 라이브러리 + Git만 사용합니다. 계정 토큰, API 키, MCP 서버, 유료 모델 호출이 설치에 필요하지 않습니다.
-정식 배포는 **0.2.8 / MIT**, 배포일은 **2026-12-01 (Asia/Seoul)**.
-[정식 릴리스 v0.2.8](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.8)과
+정식 배포는 **0.2.9 / MIT**, 배포일은 **2026-12-01 (Asia/Seoul)**.
+[정식 릴리스 v0.2.9](https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.9)과
 [회사 Claude Code 설치 안내](docs/claude-code-install.md)를 제공합니다. Python **3.9 이상**, Git **2.31 이상**, POSIX shell 환경을 대상으로 합니다.
 macOS에서 실제 검증했습니다. Linux/WSL 사용 절차는 같지만 이 릴리스에서 직접 검증하지 않았고,
 네이티브 Windows 지원은 확인하지 않았습니다. 모델이 모든 규칙을 준수한다고 보장하는 도구는 아닙니다.
@@ -39,7 +39,7 @@ claude plugin update plan-dev-harness@plan-dev-tools
 ## 공동 저장소에서 개인 plan/dev 사용하기
 
 동료는 clone 후 평소처럼 feature 브랜치에서 작업하고 팀 통합 브랜치로 PR을 엽니다.
-개인 하네스를 원하는 사람은 0.2.8이 설치된 clone에서 다음 명령으로 이름을 입력하고 경로와 브랜치를 확인합니다.
+개인 하네스를 원하는 사람은 0.2.9이 설치된 clone에서 다음 명령으로 이름을 입력하고 경로와 브랜치를 확인합니다.
 
 ```sh
 python3 -B scripts/personal_workspace.py --repo "$PWD"
@@ -111,24 +111,24 @@ dev에 푸시한 상태, GitHub 기본 브랜치에 보이는 상태를 각각 �
 같은 세션이 이미 읽은 지침까지 자동 교체됐다고 가정하지 말고 새 세션에서 재확인하세요.
 위 0.2.1·0.2.2 변경은 v0.2.3에 함께 배포됐습니다. 중간 버전별 GitHub Release를 발행했다는 뜻은 아닙니다.
 
-## 회사 Claude Code에 v0.2.8 설치
+## 회사 Claude Code에 v0.2.9 설치
 
 수동 설치에서는 같은 SKILL.md와 Python CLI를 고정 태그에서 복사합니다.
 공개 소스를 고정 태그로 내려받아 개인 스킬 위치에 설치합니다. 아래 clone 목적지는 없어야 합니다.
 
 ```sh
 mkdir -p "$HOME/tools"
-git clone --branch v0.2.8 --single-branch \
+git clone --branch v0.2.9 --single-branch \
   https://github.com/milkpotato1000/plan-dev-harness.git \
-  "$HOME/tools/plan-dev-harness-v0.2.8"
-cd "$HOME/tools/plan-dev-harness-v0.2.8"
+  "$HOME/tools/plan-dev-harness-v0.2.9"
+cd "$HOME/tools/plan-dev-harness-v0.2.9"
 python3 scripts/install_skill.py --agent claude
 # 미리보기의 목적지를 확인한 뒤 적용
 python3 scripts/install_skill.py --agent claude --apply
 cat "$HOME/.claude/skills/plan-dev-harness/VERSION"
 ```
 
-`0.2.8`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
+`0.2.9`을 확인한 뒤 새 Claude Code 세션에서 `/plan-dev-harness`를 사용합니다.
 기존 설치와 같으면 `KEEP`, 다르면 기존 파일을 보존하고 거절합니다. `install_skill.py`에는
 `--upgrade`가 없습니다. [프로젝트 범위 설치·충돌 처리·확인 방법](docs/claude-code-install.md)을 따르세요.
 공개 소스 다운로드와 이 설치에는 별도 GitHub 토큰이나 MCP 연결이 필요하지 않습니다.
@@ -137,8 +137,8 @@ Claude Code 계정·회사 네트워크 및 조직의 스킬 허용 정책은 �
 ## 빠른 시작: 새 프로젝트
 
 ```sh
-git clone --branch v0.2.8 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.8
-cd plan-dev-harness-v0.2.8
+git clone --branch v0.2.9 --single-branch https://github.com/milkpotato1000/plan-dev-harness.git plan-dev-harness-v0.2.9
+cd plan-dev-harness-v0.2.9
 mkdir -p "$HOME/projects"
 python3 scripts/bootstrap_workspace.py --parent "$HOME/projects" --name demo
 # 출력 경로를 확인한 뒤 적용 (parent는 먼저 존재해야 합니다)
@@ -180,7 +180,7 @@ python3 scripts/install_skill.py --agent claude
 프로젝트 한정 설치는 `--skills-dir "/absolute/project/.agents/skills"` 또는
 `--skills-dir "/absolute/project/.claude/skills"`로 지정합니다. 스크립트·템플릿까지 독립 복사하므로
 원본 배포 저장소를 옮겨도 설치된 스킬은 실행할 수 있습니다. 기존의 다른 버전/수정된 스킬은 보존하고 중단합니다.
-정식 v0.2.8의 Codex 설치는 위 Python 스킬 설치를 사용합니다. Codex 마켓플레이스 개발판은 아래 방법으로 사용할 수 있습니다.
+Codex에서는 [공개 마켓플레이스](#codex-마켓플레이스) 또는 위 Python 스킬 설치를 사용할 수 있습니다.
 
 Codex에서는 `$plan-dev-harness`, Claude Code에서는 `/plan-dev-harness`로 요청할 수 있습니다.
 새 세션에서 스킬/프로젝트 규칙을 읽었는지 확인하세요. 도구별 권한·sandbox·조직 정책은 별도로 적용됩니다.
@@ -307,7 +307,7 @@ install_skill.py에는 --upgrade가 없습니다. Codex 기본 ~/.agents/skills�
 
 ## 독립 plan/dev worker
 
-0.2.8에는 독립 plan/dev 세션과 읽기 전용 worker 진단이 포함됩니다.
+0.2.9에는 독립 plan/dev 세션과 읽기 전용 worker 진단이 포함됩니다.
 [독립 Claude worker 설정](references/claude-workers.md)을 읽고 프로젝트 로컬 preview 후 설치하세요.
 Plan은 실행 승인을 기록하고 독립 dev에 전달한 뒤 다음 기획으로 돌아갑니다. Dev는 정확 SHA를
 내부 수신·적용해 순차 실행하며 사용자에게 채택 문장을 다시 요구하지 않습니다. 연결이 없거나
@@ -354,12 +354,12 @@ refuse 정책이 적용됩니다. macOS의 Claude Code 2.1.332와 Claude Agent S
 
 새 프로젝트와 기존 빈 폴더 설정 예시, 첫 plan 대화와 dev 세션 연결 방법은 [설치 대상 선택](references/first-session.md)을 참조하세요.
 
-## Codex 마켓플레이스 개발판
+## Codex 마켓플레이스
 
-Codex CLI 0.160.1에서 개발 브랜치의 카탈로그를 등록하고 설치합니다.
+Codex CLI 0.160.1에서 공개 기본 브랜치의 카탈로그를 등록하고 설치합니다.
 
 ```sh
-codex plugin marketplace add https://github.com/milkpotato1000/plan-dev-harness.git --ref dev
+codex plugin marketplace add https://github.com/milkpotato1000/plan-dev-harness.git
 codex plugin add plan-dev-harness@plan-dev-tools
 codex plugin list --marketplace plan-dev-tools --json
 ```
@@ -372,3 +372,14 @@ codex plugin list --marketplace plan-dev-tools --json
 ```
 
 CLI 0.160.1에서는 Git 카탈로그를 갱신할 때 이미 설치한 플러그인의 버전 변경도 캐시에 반영됐습니다. 목록의 설치 버전과 활성 상태를 확인하세요. 실제 설치·갱신과 스킬 발견은 CLI 및 app-server에서 검증했습니다. Desktop 화면에서 설치하거나 갱신하는 과정은 이번 검증 범위 밖입니다.
+
+### Codex 개발 브랜치에서 정식 채널로 전환
+
+이전에 이 카탈로그를 `--ref dev`로 등록한 경우, 설치된 플러그인과 기존 카탈로그 등록을 제거하고 기본 브랜치에서 다시 설치하세요. 캐시에 직접 수정한 파일이 있으면 먼저 별도 경로에 보관하세요.
+
+```sh
+codex plugin remove plan-dev-harness@plan-dev-tools
+codex plugin marketplace remove plan-dev-tools
+codex plugin marketplace add https://github.com/milkpotato1000/plan-dev-harness.git
+codex plugin add plan-dev-harness@plan-dev-tools
+```
