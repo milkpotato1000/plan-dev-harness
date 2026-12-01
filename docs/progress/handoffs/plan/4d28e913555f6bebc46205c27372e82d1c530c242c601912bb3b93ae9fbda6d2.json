@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P029.md",
   "summary": "P029 프로젝트별 자동 설치와 갱신 확정",
   "next_action": "보완 SHA 채택 후 최초 설치와 양쪽 마켓플레이스 자동 전환 검증",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-01T08:51:18.268854+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-01T08:51:44.105935+00:00",
+      "evidence": "기존 dev에 최신 P029 검토 SHA 및 사용자 보완 지시 전달 성공"
     }
   ]
 }
