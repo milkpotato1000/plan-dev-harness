@@ -1,0 +1,197 @@
+[
+  {
+    "site": 1,
+    "layout": "split with release checkout",
+    "local_skills": 2,
+    "files_per_skill": 69,
+    "root_entries": [
+      "plan",
+      "dev",
+      "deploy"
+    ],
+    "guides": [
+      "AGENTS.md"
+    ],
+    "both_roles_verified": true,
+    "role_state_preserved": true,
+    "checks": {
+      "plan": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": true,
+        "divergence": "0\t0"
+      },
+      "dev": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": true,
+        "divergence": "0\t0"
+      },
+      "main": {
+        "guard": null,
+        "queue": null,
+        "dirty": false,
+        "divergence": ""
+      }
+    },
+    "preview": "release remote unconfigured",
+    "preview_exit": 1,
+    "before_sha256": "2045f69ff186a131a1a9744a27cde76ec4f0d403c6686c668eb85581cb7c3afe",
+    "after_sha256": "2045f69ff186a131a1a9744a27cde76ec4f0d403c6686c668eb85581cb7c3afe",
+    "preview_log_sha256": "7e55f28de37cd20acf3bda8b4ca0b91a378379f46ece610645f8ff765e4163ae",
+    "writer_check": {
+      "plan": "unknown",
+      "dev": "unknown"
+    },
+    "observed_remote_main": false,
+    "tracking_matched_when_observed": {
+      "dev": true,
+      "plan": true
+    }
+  },
+  {
+    "site": 2,
+    "layout": "split with release checkout",
+    "local_skills": 2,
+    "files_per_skill": 69,
+    "root_entries": [
+      "plan",
+      "dev",
+      "deploy"
+    ],
+    "guides": [
+      "AGENTS.md"
+    ],
+    "both_roles_verified": true,
+    "role_state_preserved": true,
+    "checks": {
+      "plan": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": true,
+        "divergence": "2\t0"
+      },
+      "dev": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": false,
+        "divergence": "2\t0"
+      },
+      "main": {
+        "guard": null,
+        "queue": null,
+        "dirty": false,
+        "divergence": ""
+      }
+    },
+    "preview": "release remote unconfigured",
+    "preview_exit": 1,
+    "before_sha256": "ea7dc2be72995176d6269c373eec99034246367febb63a6b2bcd2e44763b0632",
+    "after_sha256": "ea7dc2be72995176d6269c373eec99034246367febb63a6b2bcd2e44763b0632",
+    "preview_log_sha256": "7e55f28de37cd20acf3bda8b4ca0b91a378379f46ece610645f8ff765e4163ae",
+    "writer_check": {
+      "plan": "unknown",
+      "dev": "unknown"
+    },
+    "observed_remote_main": false,
+    "tracking_matched_when_observed": {
+      "dev": true,
+      "plan": true
+    }
+  },
+  {
+    "site": 3,
+    "layout": "plan primary without release checkout",
+    "local_skills": 2,
+    "files_per_skill": 69,
+    "root_entries": [
+      "plan",
+      "dev",
+      "deploy"
+    ],
+    "guides": [
+      "AGENTS.md"
+    ],
+    "both_roles_verified": true,
+    "role_state_preserved": true,
+    "checks": {
+      "plan": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": false,
+        "divergence": "0\t4"
+      },
+      "dev": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": false,
+        "divergence": "0\t8"
+      }
+    },
+    "preview": "held because workflow check exceeded its 5-second deadline",
+    "preview_exit": 1,
+    "before_sha256": "9e67090badfbc4c3e7a76506566c0cc61418133be1d86c64b9179562cee224d9",
+    "after_sha256": "9e67090badfbc4c3e7a76506566c0cc61418133be1d86c64b9179562cee224d9",
+    "preview_log_sha256": "53bfd9db2c35802dda71b4f1b20ad42520db7cba9b6fac876cc7c42029a95995",
+    "writer_check": {
+      "plan": "controls_unknown",
+      "dev": "controls_unknown"
+    },
+    "observed_remote_main": false,
+    "tracking_matched_when_observed": {
+      "dev": false,
+      "plan": false
+    }
+  },
+  {
+    "site": 4,
+    "layout": "split with release checkout",
+    "local_skills": 2,
+    "files_per_skill": 69,
+    "root_entries": [
+      "plan",
+      "dev",
+      "deploy"
+    ],
+    "guides": [
+      "AGENTS.md"
+    ],
+    "both_roles_verified": true,
+    "role_state_preserved": true,
+    "checks": {
+      "plan": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": false,
+        "divergence": "0\t0"
+      },
+      "dev": {
+        "guard": 0,
+        "queue": 0,
+        "dirty": false,
+        "divergence": "1\t0"
+      },
+      "main": {
+        "guard": null,
+        "queue": null,
+        "dirty": false,
+        "divergence": "0\t0"
+      }
+    },
+    "preview": "held because workflow check exceeded its 5-second deadline",
+    "preview_exit": 1,
+    "before_sha256": "17e6126b578365db86086afc751dc74c862dfd7357fd39ef47547aa3a947c5e9",
+    "after_sha256": "17e6126b578365db86086afc751dc74c862dfd7357fd39ef47547aa3a947c5e9",
+    "preview_log_sha256": "53bfd9db2c35802dda71b4f1b20ad42520db7cba9b6fac876cc7c42029a95995",
+    "writer_check": {
+      "plan": "unknown",
+      "dev": "unknown"
+    },
+    "observed_remote_main": true,
+    "tracking_matched_when_observed": {
+      "dev": true,
+      "main": true,
+      "plan": true
+    }
+  }
+]
