@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "9a93bca45b0b07218846411499f2b3c16b32153c",
+  "document": "docs/feedback/dev/reviews/P017-claude-marketplace.md",
+  "summary": "P017-claude-marketplace candidate, actual two-version CLI verification and manual preservation",
+  "next_action": "Review acceptance evidence; P018 proceeds from this boundary.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-01T00:43:36.735673+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
