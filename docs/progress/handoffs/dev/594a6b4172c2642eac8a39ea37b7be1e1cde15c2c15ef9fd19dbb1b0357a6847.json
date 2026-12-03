@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P031-marketplace-release.md",
   "summary": "P031 committed verification and installation results.",
   "next_action": "Review committed results, scope and limits using the existing common key.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-03T02:36:11.741584+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-03T02:36:49.680528+00:00",
+      "evidence": "Delivered the published release, immutable SHA, public CLI installation results and evidence digest to the authorized plan chat."
     }
   ]
 }
