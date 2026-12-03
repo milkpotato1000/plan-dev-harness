@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "9eaaa6ca64466f7d122fea042bfc7043fad67020",
+  "document": "docs/planning/plans/P031.md",
+  "summary": "v0.2.15 누적 정식 발행",
+  "next_action": "정확 후보 검증 후 정식 발행, 양쪽 공개 설치·업데이트 확인",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-03T02:26:51.013931+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
