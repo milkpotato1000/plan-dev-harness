@@ -1,0 +1,139 @@
+{
+  "commit": "762780e28a83ba053e0afe68c0f1a08abf878f93",
+  "modules": [
+    {
+      "module": "test_asynchronous_handoff.py",
+      "tests": 5,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_claude_relay.py",
+      "tests": 8,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_codex_marketplace.py",
+      "tests": 1,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_contract_guard.py",
+      "tests": 11,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_distribution.py",
+      "tests": 10,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_handoff_grant.py",
+      "tests": 3,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_installer.py",
+      "tests": 6,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_marketplace.py",
+      "tests": 2,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_numbered_queue.py",
+      "tests": 6,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_pair_push.py",
+      "tests": 2,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_personal_workspace.py",
+      "tests": 4,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_plan_intake.py",
+      "tests": 12,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_result_inbox.py",
+      "tests": 3,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_role_connection.py",
+      "tests": 5,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_root_deployment.py",
+      "tests": 9,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_session_registration.py",
+      "tests": 16,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_setup_target.py",
+      "tests": 2,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_shared_runtime.py",
+      "tests": 3,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_user_review.py",
+      "tests": 10,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_worker_doctor.py",
+      "tests": 6,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_workflow_controls.py",
+      "tests": 15,
+      "passed": true,
+      "skipped": 0
+    },
+    {
+      "module": "test_workspace_layout.py",
+      "tests": 8,
+      "passed": true,
+      "skipped": 0
+    }
+  ],
+  "tests": 147,
+  "passed": true
+}

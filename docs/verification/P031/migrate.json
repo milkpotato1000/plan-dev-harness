@@ -1,0 +1,11 @@
+{
+  "commit": "762780e28a83ba053e0afe68c0f1a08abf878f93",
+  "previous": "0.2.11",
+  "active": "0.2.15",
+  "roles": 3,
+  "heads": "preserved",
+  "work": "preserved",
+  "pause": "enforced",
+  "custom_hook": "preserved",
+  "grant": "preserved"
+}

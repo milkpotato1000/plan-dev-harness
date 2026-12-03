@@ -1,0 +1,17 @@
+{
+  "root_roles": "plan and dev matched",
+  "deploy_preview": "Nothing to deploy 42135ce51466bc12781f5c5e57eaa10b2fe508d3",
+  "grant_fixture": "allow, status, revoke passed",
+  "commit": "762780e28a83ba053e0afe68c0f1a08abf878f93",
+  "tag_object": "a4e25aebf203cdb8a56a0df8e948b3482975c8b6",
+  "version": "0.2.15",
+  "plugin": "plan-dev-harness@plan-dev-tools",
+  "release": "https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.15",
+  "github_credentials": "disabled",
+  "source": "milkpotato1000/plan-dev-harness",
+  "cache_files": 83,
+  "discovered_skill": "plan-dev-harness:plan-dev-harness",
+  "cache_cli_preview": "pass",
+  "update": "Checking for updates for plugin \"plan-dev-harness@plan-dev-tools\"…\n✔ plan-dev-harness is already at the latest version (0.2.15).",
+  "claude": "2.1.333 (Claude Code)"
+}

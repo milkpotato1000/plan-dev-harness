@@ -1,0 +1,8 @@
+{
+  "claude": "public 0.2.11 to 0.2.15",
+  "codex": "public 0.2.11 to 0.2.15",
+  "runtime": "0.2.15",
+  "legacy_checkout_manifest": "0.2.11",
+  "grant_reference": "preserved",
+  "worktrees": "preserved"
+}
