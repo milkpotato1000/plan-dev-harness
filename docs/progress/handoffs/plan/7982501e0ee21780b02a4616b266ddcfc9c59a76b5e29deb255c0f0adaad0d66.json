@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P031.md",
   "summary": "v0.2.15 누적 정식 발행",
   "next_action": "정확 후보 검증 후 정식 발행, 양쪽 공개 설치·업데이트 확인",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-03T02:26:51.013931+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-03T02:27:25.985918+00:00",
+      "evidence": "기존 dev 채팅에 P031 정확 SHA 및 공식 배포 요청 전달 성공"
     }
   ]
 }
