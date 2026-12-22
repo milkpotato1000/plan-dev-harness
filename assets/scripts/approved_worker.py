@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Opt-in headless dev worker for exact handoffs submitted by the registered plan."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -11,6 +12,7 @@ import time
 import handoff_grant as grants
 import session_registry as registry
 import shared_runtime
+import workflow_control
 
 
 def queue(tree):
@@ -26,31 +28,41 @@ def paths(repo):
 
 
 def authority(plan, roles):
-    grants.resolve(plan, roles, 'plan', 'dev', 'WORK_READY', None)
-    if grants.result_choice(plan)['choice'] != 'allow':
+    reference=grants.resolve(plan, roles, 'plan', 'dev', 'WORK_READY', None)
+    result=grants.result_choice(plan)
+    if result['choice'] != 'allow':
         raise ValueError('An active return grant to the original plan is required')
+    return hashlib.sha256((reference+'\n'+result['epoch']).encode()).hexdigest()
 
 
 def submit(repo, event_id):
     root, directory, config, plan, dev = paths(repo)
     if root != plan or not re.fullmatch('[0-9a-f]{64}', event_id):
         raise ValueError('Submit an exact event from its plan worktree')
-    authority(plan, config['roles'])
+    grant=authority(plan, config['roles'])
     reg = registry.load_registry(directory, config)
     origin = reg['records'].get('plan', {})
     if not origin or origin['state'] == 'ended' or reg['conflicts']:
         raise ValueError('Resolve plan identity before submission')
     rel = 'docs/progress/handoffs/plan/' + event_id + '.json'
     event = json.loads(registry.git(plan, 'show', 'HEAD:' + rel))
+    expected=workflow_control.event_key(event['kind'],event['target_role'],event['commit'],event['document'])
+    if event_id!=expected:
+        raise ValueError('Event ID differs from the committed handoff')
     match = re.fullmatch(r'docs/planning/plans/(P[0-9]{3,})\.md', event['document'])
     if not match or (event['kind'],event['source_role'],event['target_role']) != ('WORK_READY','plan','dev'):
         raise ValueError('Expected an approved plan card handoff')
+    registry.git(plan,'merge-base','--is-ancestor',event['commit'],'HEAD')
+    import plan_cards
+    card=plan_cards.parse(registry.git(plan,'show',event['commit']+':'+event['document']))
+    if card['preparation']!='준비 완료' or card['id']!=match[1]:
+        raise ValueError('The submitted exact commit must contain the reviewed READY card')
     jobs = directory/'approved-work'
     with registry.locked(jobs):
         path = jobs/(event_id+'.json')
         if path.exists():
             return registry.read_json(path)['state']
-        registry.atomic_json(path, dict(event=event_id, task=match[1], commit=event['commit'],
+        registry.atomic_json(path, dict(event=event_id, grant=grant, task=match[1], commit=event['commit'],
             document=event['document'], origin=origin['identity'], state='pending'))
     return 'pending'
 
@@ -62,7 +74,11 @@ def answer_for(plan, job, events):
         if (event['kind'],event['source_role'],event['target_role'],event['document']) != (
                 'DECISION_READY','plan','dev',ledger):
             continue
+        committed=json.loads(registry.git(plan,'show','HEAD:'+event['path']))
+        if any(committed[k]!=event[k] for k in ('kind','document','commit','target_role','source_role')):
+            continue
         sha=event['commit']
+        registry.git(plan,'merge-base','--is-ancestor',sha,'HEAD')
         if registry.git(plan,'rev-parse',sha+':'+ledger)!=registry.git(plan,'rev-parse','HEAD:'+ledger):
             continue
         decisions=json.loads(registry.git(plan,'show',sha+':'+ledger))
@@ -76,7 +92,7 @@ def step(repo, host, model=None):
     root, directory, config, plan, dev = paths(repo)
     if root != dev:
         raise ValueError('Run the exclusive worker in its dev worktree')
-    authority(plan, config['roles'])
+    grant=authority(plan, config['roles'])
     jobs = directory/'approved-work'
     reg = registry.load_registry(directory,config)
     writer = reg['records'].get('dev',{})
@@ -98,7 +114,7 @@ def step(repo, host, model=None):
         records = [(p,registry.read_json(p)) for p in jobs.glob('*.json')]
         if any(r['state'] in ('running','unknown') for _,r in records):
             return 'inspect interrupted work before retry'
-        records=[(p,r) for p,r in records if r['origin']==origin['identity']]
+        records=[(p,r) for p,r in records if r['origin']==origin['identity'] and r['grant']==grant]
         answer=None
         for path,job in records:
             if job['state']=='waiting':
@@ -133,7 +149,14 @@ def step(repo, host, model=None):
     if model:
         command[-1:-1] = ['--model',model]
     try:
-        result=subprocess.run(command,cwd=dev,stdin=subprocess.DEVNULL,timeout=1800)
+        try:
+            result=subprocess.run(command,cwd=dev,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                                  stderr=subprocess.DEVNULL,timeout=1800)
+        except FileNotFoundError:
+            job['startup_failures']=job.get('startup_failures',0)+1
+            job['state']=('waiting' if answer else 'pending') if job['startup_failures']<2 else 'unknown'
+            job['reason']='Host executable unavailable; check installation'
+            return job['state']
         import result_inbox
         head=registry.git(dev,'rev-parse','HEAD')
         complete=(result_inbox.completed_card(dev,head,job['document'])
@@ -156,10 +179,6 @@ def step(repo, host, model=None):
                             job.update(state='waiting',question_key=row['key'],question_version=row['version'],
                                        question_path=row['document'],result_epoch=grants.result_choice(plan)['epoch'])
                             break
-    except FileNotFoundError:
-        job['startup_failures']=job.get('startup_failures',0)+1
-        job['state']=('waiting' if answer else 'pending') if job['startup_failures']<2 else 'unknown'
-        job['reason']='Host executable unavailable; check installation'
     finally:
         if job['state']=='running':
             job['state']='unknown'
@@ -187,7 +206,7 @@ def main():
             print(registry.read_json(current)['status'])
         for path in sorted((directory/'approved-work').glob('*.json')):
             row=registry.read_json(path)
-            print(row['task'],row['event'],row['state'])
+            print(row['task'],row['event'],row['state'],row.get('reason',''),row.get('result_commit',''))
     else:
         _,directory,_,_,_=paths(repo)
         with registry.locked(directory/'exclusive-worker'):
