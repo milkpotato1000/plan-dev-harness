@@ -7,12 +7,17 @@
   "document": "docs/planning/plans/P033.md",
   "summary": "P033 v0.2.16 정식 발행",
   "next_action": "후보 검증 후 main·태그·GitHub Release 발행 및 양쪽 공개 설치 검증",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-22T08:22:11.870938+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-22T08:22:35.761024+00:00",
+      "evidence": "기존 dev 채팅에 P033 검토 SHA와 정식 발행 요청 전달 성공"
     }
   ]
 }
