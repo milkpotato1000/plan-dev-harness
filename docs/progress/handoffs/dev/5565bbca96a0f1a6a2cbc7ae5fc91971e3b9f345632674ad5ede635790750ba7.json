@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P033-v0.2.16-release.md",
   "summary": "P033 public release and verified marketplace installation results",
   "next_action": "Review public release and verification evidence.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-22T08:32:57.539306+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-22T08:33:38.347748+00:00",
+      "evidence": "Delivered public release, exact SHAs and verification manifest to existing plan chat."
     }
   ]
 }
