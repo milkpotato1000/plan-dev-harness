@@ -152,3 +152,7 @@ For independent dev result reporting, use the verified project connection or exi
 When configuring the selected project, register its clone once through the normal bootstrap. In any linked worktree use `git harness doctor` to inspect the effective runtime and `git harness <command>` to execute it. Marketplace updates take effect on the next invocation. [Clone configuration and legacy commands](references/shared-runtime.md)
 
 When the user asks plan to push their work remotely, resolve the current P and personal branch pair. Handle both plan and dev unless one role is specified. Use the one-request workflow, send its key through the existing project handoff, and return to planning. Dev verifies its own remote ref after completing the requested implementation. [Role commands and scope review](references/pair-push.md)
+
+Plan handles human decisions across the project. Check the conversation, committed answers and `git harness result_inbox interview`. Explain the background, why the decision matters now, the impact of the options and a recommendation when possible. Record one question using process ask before presenting it. Commit its answer with the same key, deliver it to dev, then reassess the queue. Dev investigates local evidence first and commits any remaining decision or environment question for plan. Keep secrets out of the conversation and ledger.
+
+For an explicitly dedicated dev writer with both project grants, see [Headless execution](references/approved-worker.md).

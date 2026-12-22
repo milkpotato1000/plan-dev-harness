@@ -259,6 +259,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
     req = sub.add_parser('decision'); req.add_argument('--task', required=True); req.add_argument('--question-file', required=True)
+    req.add_argument('--key',help='Stable question key beginning with the P number')
+    req.add_argument('--impact',help='Affected work and why the answer is needed')
     classify = sub.add_parser('classify'); classify.add_argument('path'); classify.add_argument('--scope', choices=('all', 'tasks'), required=True)
     classify.add_argument('--tasks', nargs='*', default=[]); classify.add_argument('--reason', required=True); classify.add_argument('--review-reference', required=True)
     resolve = sub.add_parser('resolve'); resolve.add_argument('path'); resolve.add_argument('--plan-commit', required=True)
@@ -284,6 +286,19 @@ def main():
         question = require(Path(a.question_file).read_text(), 'question/impact')
         path = DECISIONS + '/' + a.task + '-decision-' + uuid.uuid4().hex[:12] + '.md'
         text = '# Decision request\n\n> 유형: PLAN_DECISION\n> 상태: OPEN\n> 작업: ' + a.task + '\n> 결정 plan: -\n\n' + question + '\n'
+        if a.key:
+            if not re.fullmatch(a.task+r'[-_.][A-Za-z0-9_-]+',a.key):
+                raise ValueError('Use a stable question key beginning with the task ID')
+            if not a.impact or len(a.impact.splitlines())!=1:
+                raise ValueError('Provide the affected scope on one line')
+            suffix=hashlib.sha256(a.key.encode()).hexdigest()[:24]
+            path=DECISIONS+'/'+a.task+'-decision-'+suffix+'.md'
+            text+='\nRequest-Key: '+a.key+'\nVerification-Scope: '+a.impact+'\n'
+            if Path(path).exists():
+                if Path(path).read_text()==text:
+                    print(path)
+                    return
+                raise ValueError('Review the existing decision for this key before changing scope')
         # Do not permit the question to inject duplicate protocol fields.
         for key in ('유형', '상태', '작업', '결정 plan'): field(text, key)
         write(path, text, create=True)

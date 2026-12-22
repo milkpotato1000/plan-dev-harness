@@ -228,3 +228,9 @@ If the project owns a custom post-commit hook, dev runs `python3 scripts/result_
 ## Personal remote push requested in plan
 
 On a request to push the current P, plan records one clone-local request using `git harness pair_push request`. Include both personal roles unless the human specified one. Each writer reviews the exact outgoing history using `pair_push inspect`, publishes only its own scoped commits with the returned review digest, and checks `pair_push status`. Carry the common request key in the existing plan→dev delivery. Dev processes it at verified completion and reports the remote SHA to plan. Preserve unresolved requests through pauses and offline periods.
+
+## Plan interviews and approved work
+
+Dev first checks committed answers and locally verifiable facts. For a human-only decision use `git harness workflow_control decision --task P001 --key P001-output --impact "affected work and reason" --question-file FILE`, commit it, and use the existing authorized result path. Keep secret values outside questions, reports and commits. Plan checks `git harness result_inbox interview`, existing conversation and review records. Explain the context, reason, consequences and recommended choice when available. Record one ask before presenting it. Commit the answer or reuse record and deliver a reviewed DECISION_READY that points to its exact committed inbox ledger. Reevaluate remaining questions after each answer. The original plan handles the interview if native delivery is delayed.
+
+A dedicated worker can opt in with approved_worker serve. For that worker use approved_worker submit from plan for each exact committed WORK_READY. The worker observes the queue without invoking a model while idle. An existing interactive dev keeps its current work and rechecks the approved queue after each outcome.

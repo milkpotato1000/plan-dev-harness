@@ -132,6 +132,23 @@ def inspect(repo, role, key=None):
     return rows
 
 
+def open_question(repo, epoch):
+    """The plan worktree contains one interview ledger per common question key."""
+    pending = []
+    for file in sorted((Path(repo)/LEDGER).glob('*.inbox.json')):
+        by_version = {}
+        for event in entries(ledger_path(repo, file.name[:-len('.inbox.json')])):
+            if event['epoch'] != epoch:
+                continue
+            identity = (event['epoch'], event['version'])
+            if event['mode'] == 'ask':
+                by_version[identity] = event
+            elif event['mode'] in ('answer', 'reuse'):
+                by_version.pop(identity, None)
+        pending.extend(by_version.values())
+    return min(pending, key=lambda event: event['at']) if pending else None
+
+
 def process(repo, key, version, mode, note):
     with registry.locked(grants.location(repo)):
         grant=active(repo,'plan')
@@ -165,6 +182,9 @@ def process(repo, key, version, mode, note):
                         ((e['key']==key and e['version']==version) or
                          (e['task']==row['task'] and e['question']==note.strip() and e['material']==row['sha256']))):
                         return dict(new=False,existing=e)
+            outstanding = open_question(repo, grant['epoch'])
+            if outstanding:
+                return dict(new=False, pending=outstanding)
         for e in previous:
             if (e['mode']==mode and e['note']==note and e.get('legacy_sha256')==legacy_hash) or (mode in ('notify','include','defer') and
                     any(x['mode'] in ('notify','include','answer','reply','reuse') for x in previous)):
@@ -248,6 +268,7 @@ def main():
     p.add_argument('--repo',default='.')
     sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('after-commit')
+    sub.add_parser('interview')
     for cmd in ('list','status','evidence','replies'):
         parser=sub.add_parser(cmd)
         parser.add_argument('key',nargs='?' if cmd in ('list','replies') else None)
@@ -275,6 +296,14 @@ def main():
             for row in rows:
                 row['transport']=transport(repo,row['version'],'codex',observed,enqueue=True)
         result=dict(available_in_plan_inbox=rows,next_action='At dev turn end use result_inbox.py transport for each version with the current authorized native host. Offline plan reads list on next turn.')
+    elif a.cmd=='interview':
+        grant=active(repo,'plan')
+        outstanding=open_question(repo,grant['epoch'])
+        rows=inspect(repo,'plan')
+        latest={row['key']:row for row in rows if row['kind']=='decision'}
+        next_row=next((row for row in latest.values() if not any(
+            e['mode'] in ('answer','reuse') for e in row['review'])),None)
+        result=dict(pending=outstanding, next=None if outstanding else next_row)
     elif a.cmd=='process':
         result=process(repo,a.key,a.version,a.mode,a.note)
     elif a.cmd=='transport':
