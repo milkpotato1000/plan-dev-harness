@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "plan",
+  "source_role": "dev",
+  "commit": "38ba45104913945aaf724e19a4a9326dae3575e3",
+  "document": "docs/feedback/dev/reviews/P032-plan-interview-queue.md",
+  "summary": "P032 verified scope and host limitations",
+  "next_action": "Review committed results using the common request key.",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-22T07:27:27.465947+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
