@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "a7cc7069a5a7e466dbf722f87d059c2137c75be6",
+  "document": "docs/planning/plans/P033.md",
+  "summary": "P033 v0.2.16 정식 발행",
+  "next_action": "후보 검증 후 main·태그·GitHub Release 발행 및 양쪽 공개 설치 검증",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-22T08:22:11.870938+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
