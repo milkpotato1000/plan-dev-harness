@@ -7,12 +7,17 @@
   "document": "docs/feedback/dev/reviews/P032-plan-interview-queue.md",
   "summary": "P032 verified scope and host limitations",
   "next_action": "Review committed results using the common request key.",
-  "status": "PENDING",
+  "status": "SENT",
   "history": [
     {
       "status": "PENDING",
       "at": "2026-12-22T07:27:27.465947+00:00",
       "evidence": "Created locally; not sent"
+    },
+    {
+      "status": "SENT",
+      "at": "2026-12-22T07:28:21.938676+00:00",
+      "evidence": "Delivered exact P032 source, result and host verification limits to the existing plan chat."
     }
   ]
 }
