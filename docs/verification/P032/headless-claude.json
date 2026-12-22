@@ -1,0 +1,7 @@
+{
+  "host": "Claude Code",
+  "result": "unknown",
+  "scope": "intermediate host integration probe",
+  "reason": "Noninteractive file writes declined under existing permissions; no verified commit",
+  "retry": false
+}

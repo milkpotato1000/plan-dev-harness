@@ -1,0 +1,13 @@
+{
+  "commit": "84db984c8ab22c4c21e12801dc42cdf61838e383",
+  "host": "claude",
+  "version": "0.2.16",
+  "previous": "0.2.15",
+  "local_git_marketplace": true,
+  "plan_interview": {
+    "pending": null,
+    "next": null
+  },
+  "dev_pause": "enforced",
+  "connection_and_work": "preserved"
+}

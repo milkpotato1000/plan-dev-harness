@@ -1,0 +1,10 @@
+{
+  "source": "84db984c8ab22c4c21e12801dc42cdf61838e383",
+  "host": "codex",
+  "state": "completed",
+  "origin": "simulated registered plan",
+  "receipt_in_plan_inbox": true,
+  "marker_verified": true,
+  "commit": "1901f8c08e70da5cfa5a5f503ac523479e8c5543",
+  "exit_code": 0
+}
