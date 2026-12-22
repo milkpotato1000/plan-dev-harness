@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "WORK_READY",
+  "target_role": "dev",
+  "source_role": "plan",
+  "commit": "8b68edc5cda5a15fd4ed35c29ecc5117dadc3c96",
+  "document": "docs/planning/plans/P032.md",
+  "summary": "P032 plan 단일 질문과 승인 큐 연속 실행",
+  "next_action": "정확 채택 후 두 설치형 구현 및 검증",
+  "status": "PENDING",
+  "history": [
+    {
+      "status": "PENDING",
+      "at": "2026-12-22T07:11:56.272199+00:00",
+      "evidence": "Created locally; not sent"
+    }
+  ]
+}
