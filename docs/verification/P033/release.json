@@ -1,0 +1,15 @@
+{
+  "commit": "7b1b30ee4e6a50b5856739655fbc99e899601b8c",
+  "refs": {
+    "refs/heads/main": "7b1b30ee4e6a50b5856739655fbc99e899601b8c",
+    "refs/tags/v0.2.16": "b3c19b2f2a4c62822939f1932cbaeeef9f565136",
+    "refs/tags/v0.2.16^{}": "7b1b30ee4e6a50b5856739655fbc99e899601b8c"
+  },
+  "release": {
+    "isDraft": false,
+    "isPrerelease": false,
+    "publishedAt": "2026-12-22T08:32:47Z",
+    "tagName": "v0.2.16",
+    "url": "https://github.com/milkpotato1000/plan-dev-harness/releases/tag/v0.2.16"
+  }
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "commit": "7b1b30ee4e6a50b5856739655fbc99e899601b8c",
+    "host": "claude",
+    "version": "0.2.16",
+    "previous": "0.2.15",
+    "local_git_marketplace": true,
+    "plan_interview": {
+      "pending": null,
+      "next": null
+    },
+    "dev_pause": "enforced",
+    "connection_and_work": "preserved"
+  },
+  {
+    "host": "claude",
+    "cli": "2.1.333 (Claude Code)",
+    "stage": "old",
+    "version": "0.2.15",
+    "public_https": true,
+    "skill_files": null
+  },
+  {
+    "host": "claude",
+    "cli": "2.1.333 (Claude Code)",
+    "stage": "fresh",
+    "version": "0.2.16",
+    "public_https": true,
+    "skill_files": 85
+  },
+  {
+    "host": "claude",
+    "cli": "2.1.333 (Claude Code)",
+    "stage": "upgrade",
+    "version": "0.2.16",
+    "public_https": true,
+    "skill_files": 85
+  },
+  {
+    "commit": "7b1b30ee4e6a50b5856739655fbc99e899601b8c",
+    "host": "codex",
+    "version": "0.2.16",
+    "previous": "0.2.15",
+    "local_git_marketplace": true,
+    "plan_interview": {
+      "pending": null,
+      "next": null
+    },
+    "dev_pause": "enforced",
+    "connection_and_work": "preserved"
+  },
+  {
+    "host": "codex",
+    "cli": "codex-cli 0.160.1",
+    "stage": "old",
+    "version": "0.2.15",
+    "public_https": true,
+    "skill_files": null
+  },
+  {
+    "host": "codex",
+    "cli": "codex-cli 0.160.1",
+    "stage": "fresh",
+    "version": "0.2.16",
+    "public_https": true,
+    "skill_files": 85
+  },
+  {
+    "host": "codex",
+    "cli": "codex-cli 0.160.1",
+    "stage": "upgrade",
+    "version": "0.2.16",
+    "public_https": true,
+    "skill_files": 85
+  }
+]
